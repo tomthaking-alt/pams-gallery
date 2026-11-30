@@ -22,7 +22,8 @@ function goTo(b,o){o=o||{};var d=Math.hypot(b.x-me.x,b.z-me.z),ty=d>.4?Math.atan
  glide={a:a,b:{x:b.x,z:b.z,yaw:yb,pitch:b.pitch||0},ty:nearAng(ty,a.yaw),far:d>3.2,t0:NOWS,dur:dur,then:o.then||null};glide.b.yaw=nearAng(yb,glide.far?glide.ty:a.yaw);dirty=3}
 function stopGlide(){glide=null}
 function glideStep(){var g=glide,t=g.dur?clamp((NOWS-g.t0)/g.dur,0,1):1,e=ease(t),x=mix(g.a.x,g.b.x,e),z=mix(g.a.z,g.b.z,e),l=limSoft(z);
- me.x=t<1?clamp(x,-l,l):g.b.x;me.z=z;
+ x=t<1?clamp(x,-l,l):g.b.x;if(t<1)for(var i=0;i<SOLIDS.length;i++){var s=SOLIDS[i],ex=x-s.x,ez=z-s.z,d=Math.hypot(ex,ez),r=s.r+.3;if(d<r&&d>1e-4){x=s.x+ex/d*r;z=s.z+ez/d*r}}   // step round columns and piers
+ me.x=x;me.z=z;
  if(g.far){var t1=sm(0,.22,t),t2=sm(.62,1,t);me.yaw=mix(mix(g.a.yaw,g.ty,t1),g.b.yaw,t2);me.pitch=mix(mix(g.a.pitch,0,t1),g.b.pitch,t2)}   // look where you are going, then turn to what you came for
  else{me.yaw=mix(g.a.yaw,g.b.yaw,e);me.pitch=mix(g.a.pitch,g.b.pitch,e)}
  if(t>=1){glide=null;me.yaw=nearAng(me.yaw,0);if(g.then)g.then()}}
@@ -42,7 +43,7 @@ var AIR={court:{fog:[.2,.06,.19],d:.0045,tint:[.012,.012,.03],k:.1,mote:[1,.75,.
  doors:{fog:[.05,.13,.09],d:.03,tint:[.01,.03,.02],k:.22,mote:[1,.9,.6,.5]},stars:{fog:[.012,.008,.04],d:.016,tint:[.008,.006,.02],k:.1,mote:[.8,.6,1,1]},stairs:{fog:[.03,.06,.3],d:.012,tint:[.01,.015,.06],k:.14,mote:[1,.8,.7,.45]},
  ripple:{fog:[.86,.82,.88],d:.01,tint:[.5,.46,.5],k:.17,mote:[1,1,1,0]}};AIR.balcony=AIR.court;
 var curSec=-1,curTwin=null;
-function showRooms(force){var S=secAt(me.z);if(S.i===curSec&&curTwin===Q.twin&&!force)return;curSec=S.i;curTwin=Q.twin;
+function showRooms(force){var S=secAt(me.z);if(S.i===curSec&&curTwin===Q.twin&&!force)return;curSec=S.i;curTwin=Q.twin;G.uSolid.value=Q.twin?0:1;
  SECM.forEach(function(L,i){var on=Math.abs(i-S.i)<=1;if(L)L.forEach(function(x){x.visible=on&&(Q.twin||!x.userData.twin)})});
  HANGS.forEach(function(h){if(h.T&&Math.abs(h.sec-S.i)<=1)h.T.load()});   // the paintings of this room and its neighbours
  SKY.visible=true;var lab=$('where');if(lab)lab.textContent=S.name}

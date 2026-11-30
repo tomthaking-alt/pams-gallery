@@ -15,7 +15,7 @@ function degrade(){if(Q.level>=6)return false;Q.level++;
 var S3=new THREE.Scene(),C3=new THREE.PerspectiveCamera(50,1,.06,900);C3.matrixAutoUpdate=false;
 var LIN=THREE.LinearSRGBColorSpace;function c3(h){var a=typeof h==='string'?lin(h):h;return new THREE.Vector3(a[0],a[1],a[2])}
 /* shared by every material: time, mist, and how quickly a mirror image fades with depth */
-var G={uTime:{value:0},uFog:{value:new THREE.Vector3(.05,.03,.12)},uFogD:{value:.012},uTint:{value:new THREE.Vector3(.02,.02,.05)},uTwinK:{value:.16}};
+var G={uSolid:{value:0},uTime:{value:0},uFog:{value:new THREE.Vector3(.05,.03,.12)},uFogD:{value:.012},uTint:{value:new THREE.Vector3(.02,.02,.05)},uTwinK:{value:.16}};
 
 var NOISE='float hsh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\n'+
  'float nse(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hsh(i),hsh(i+vec2(1.,0.)),f.x),mix(hsh(i+vec2(0.,1.)),hsh(i+vec2(1.,1.)),f.x),f.y);}\n'+
@@ -23,7 +23,7 @@ var NOISE='float hsh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.54
 var SURFV='attribute vec3 aLit;attribute float aDep;varying vec2 vU;varying vec3 vL,vW,vN;varying float vD;\n'+
  'void main(){vU=uv;vL=aLit;vD=aDep;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*w;}';
 /* the patterns. Each is smoothed over the width of one screen dot (fwidth), so checks and stripes never shimmer in the distance */
-var SURFF='uniform float uTime,uFogD,uTwinK,uGlow,uSheen;uniform vec3 uFog,uTint,uA,uB;uniform vec2 uAl;varying vec2 vU;varying vec3 vL,vW,vN;varying float vD;\n'+NOISE+
+var SURFF='uniform float uTime,uFogD,uTwinK,uGlow,uSheen,uSolid;uniform vec3 uFog,uTint,uA,uB;uniform vec2 uAl;varying vec2 vU;varying vec3 vL,vW,vN;varying float vD;\n'+NOISE+
  'float sq(float x){return floor(x)*.5+min(fract(x),.5);}\n'+
  'float stripe(float x){float w=max(fwidth(x),1e-4);return (sq(x+.5*w)-sq(x-.5*w))/w;}\n'+
  'float checker(vec2 p){vec2 w=max(fwidth(p),vec2(1e-4));vec2 i=2.*(abs(fract((p-.5*w)*.5)-.5)-abs(fract((p+.5*w)*.5)-.5))/w;return .5-.5*i.x*i.y;}\n'+
@@ -51,13 +51,13 @@ var SURFF='uniform float uTime,uFogD,uTwinK,uGlow,uSheen;uniform vec3 uFog,uTint
  ' float dist=length(vW-cameraPosition),fg=1.-exp(-dist*uFogD);\n'+
  '#ifdef FLOOR\n vec3 V=normalize(cameraPosition-vW);float fr=pow(1.-abs(dot(normalize(vN),V)),2.2),al=mix(uAl.x,uAl.y,k);\n'+
  ' #if PAT==6\n al=mix(uAl.x,1.,em);\n #endif\n'+
- ' #ifdef WATER\n float rp=fbm(vW.xz*.55+vec2(uTime*.05,uTime*.03));al*=.9+.25*rp;c+=uFog*.25*fr*rp;\n #endif\n'+
+ ' #ifdef WATER\n float rp=fbm(vW.xz*.55+vec2(uTime*.05,uTime*.03));al*=.9+.25*rp;c+=uFog*.25*fr*rp;\n #else\n al=mix(al,1.,uSolid);fr*=1.-uSolid;\n #endif\n'+
  ' al=mix(al,al*.42,fr);c+=uFog*uSheen*fr*.35;c=mix(c,uFog,fg);gl_FragColor=vec4(c,clamp(al+fg*.6,0.,1.));\n'+
  '#else\n if(vD>0.)c=mix(c,uTint,clamp(vD*uTwinK,0.,.92));c=mix(c,uFog,fg);gl_FragColor=vec4(c,1.);\n#endif\n}';
 var PATS={flat:0,checker:1,stripeU:2,stripeV:3,clouds:4,stars:5,grid:6,squiggle:7,marble:8,dado:9};
 function surfMat(m){var pat=PATS[m.pat||'flat']||0,glow=m.glow,un=!!(m.unlit||glow),a=m.a?c3(m.a):c3(m.col),b=m.b?c3(m.b):c3(m.col),D={PAT:pat,OCT:mobile||LOWGPU?3:5};
  if(un)D.UNLIT='';if(m.floor){D.FLOOR='';if(m.floor.water)D.WATER=''}
- var o={uniforms:{uTime:G.uTime,uFog:G.uFog,uFogD:G.uFogD,uTint:G.uTint,uTwinK:G.uTwinK,uA:{value:a},uB:{value:b},uGlow:{value:glow||1},uSheen:{value:m.floor?m.floor.sheen||0:0},uAl:{value:new THREE.Vector2(m.floor?m.floor.aA:1,m.floor?m.floor.aB:1)}},
+ var o={uniforms:{uSolid:G.uSolid,uTime:G.uTime,uFog:G.uFog,uFogD:G.uFogD,uTint:G.uTint,uTwinK:G.uTwinK,uA:{value:a},uB:{value:b},uGlow:{value:glow||1},uSheen:{value:m.floor?m.floor.sheen||0:0},uAl:{value:new THREE.Vector2(m.floor?m.floor.aA:1,m.floor?m.floor.aB:1)}},
   defines:D,vertexShader:SURFV,fragmentShader:SURFF,side:THREE.DoubleSide};
  if(m.floor){o.transparent=true;o.depthWrite=true}
  var mm3=new THREE.ShaderMaterial(o);mm3.extensions={derivatives:true};return mm3}
@@ -146,11 +146,11 @@ function soonCanvas(){return textCanvas(512,720,function(x,W,H){var g=x.createLi
  x.strokeStyle='rgba(255,255,255,.07)';for(var i=0;i<26;i++){x.beginPath();x.moveTo(i*22,0);x.bezierCurveTo(i*22+18,H*.3,i*22-18,H*.7,i*22+6,H);x.stroke()}
  x.fillStyle='#e9ddff';x.textAlign='center';x.font='italic 500 58px "Cormorant Garamond",Georgia,serif';x.fillText('In the studio',W/2,H/2-8);x.font='400 24px Jost,Helvetica,Arial,sans-serif';x.fillStyle='#bfb2dc';x.fillText('COMING SOON',W/2,H/2+38)})}
 var SLABS={twist:'#17122b',cloud:'#f7f7fc',doors:'#f3ead2',stars:'#0f0b22',stairs:'#f4f1fa',ripple:null};
-function hangAll(){FRAMEM=FRAMEM||rigidMat({vcol:1});var FRAMET=twinMatOf(FRAMEM,CY,1),soonT=null;
+function hangAll(){FRAMEM=FRAMEM||rigidMat({vcol:1});var soonT=null;
  HANGS.forEach(function(h){var S=SECS[h.sec],p=h.soon?null:ART[h.k],P=frameParts(h.soon?'gothic':frameOf(p),h.w,h.h),sc=SLABS[S.kind],pq=!h.soon&&!(mobile&&innerHeight>innerWidth),slab=sc?[h.ow+.56+(pq?.56:0),h.oh+.56,sc,pq?.28:0]:null;
-  var x=h.side*(S.W-(slab?.065:.004)),ry=h.side>0?-Math.PI/2:Math.PI/2;placeRigid(h.sec,new THREE.Mesh(frameGeo(P,slab),FRAMEM),x,CY,h.z,ry,FRAMET);
+  var x=h.side*(S.W-(slab?.065:.004)),ry=h.side>0?-Math.PI/2:Math.PI/2;placeRigid(h.sec,new THREE.Mesh(frameGeo(P,slab),FRAMEM),x,h.y,h.z,ry,twinMatOf(FRAMEM,h.y,1));
   var T=h.soon?null:artTex(h.k),am=artMat(h.soon?(soonT=soonT||canvasTex(soonCanvas())):T.tex,{on:h.soon||T.ok?1:0,col:p?p.bg:'#1a1430'});if(T)T.users.push(am);
-  var L=new THREE.Matrix4().makeTranslation(0,0,P.z).multiply(_m4b.makeScale(h.w,h.h,1)),q=placeRigid(h.sec,new THREE.Mesh(QUAD,am),x,CY,h.z,ry,twinMatOf(am,CY,h.h),L);
+  var L=new THREE.Matrix4().makeTranslation(0,0,P.z).multiply(_m4b.makeScale(h.w,h.h,1)),q=placeRigid(h.sec,new THREE.Mesh(QUAD,am),x,h.y,h.z,ry,twinMatOf(am,h.y,h.h),L);
   // where it is in the world, for pointing at it and for King George
   var e=q.matrix.elements;h.c=new THREE.Vector3(e[12],e[13],e[14]);h.ax=new THREE.Vector3(e[0],e[1],e[2]).normalize();h.ay=new THREE.Vector3(e[4],e[5],e[6]).normalize();h.n=new THREE.Vector3(e[8],e[9],e[10]).normalize();
   h.hw=h.ow/2;h.hh=h.oh/2;h.x=x;h.ry=ry;h.T=T;h.tris=P.parts.reduce(function(t,q){return t+q.v.length/24},0)})}
@@ -161,7 +161,7 @@ function plaqueCanvas(p){var k=mobile||LITE?.4:.55;return textCanvas(Math.round(
 /* the things that need the site's typefaces (plaques, signs) are drawn once the fonts have arrived */
 function labelAll(){
  HANGS.forEach(function(h){if(h.soon||(mobile&&innerHeight>innerWidth))return;var p=ART[h.k],am=artMat(canvasTex(plaqueCanvas(p))),w=.46,hh=.26;
-  var q=placeRigid(h.sec,new THREE.Mesh(QUAD,am),h.x,CY,h.z,h.ry,null,new THREE.Matrix4().makeTranslation(h.ow/2+.4,-.4,.012).multiply(_m4b.makeScale(w,hh,1)));PLQ.push({h:h,m:am});
+  var q=placeRigid(h.sec,new THREE.Mesh(QUAD,am),h.x,h.y,h.z,h.ry,null,new THREE.Matrix4().makeTranslation(h.ow/2+.4,-.4,.012).multiply(_m4b.makeScale(w,hh,1)));PLQ.push({h:h,m:am});
   var e=q.matrix.elements;h.pl={c:new THREE.Vector3(e[12],e[13],e[14]),hw:w/2,hh:hh/2}});
  RIGID.forEach(function(r){if(r.kind!=='sign')return;var am=artMat(canvasTex(r.draw()),r.ink?{ink:1,col:r.col}:{add:1,col:r.col,glow:r.glow}),q=new THREE.Mesh(QUAD,am);q.renderOrder=3;
   placeRigid(r.sec,q,r.x,r.y,r.z,r.ry,twinMatOf(am,r.y,r.h),new THREE.Matrix4().makeScale(r.w,r.h,1));r.mesh=q});
@@ -192,7 +192,8 @@ var M_BRIGHT=fsMat('uniform sampler2D t;varying vec2 vU;void main(){vec3 c=min(t
   ' c+=(h(vU*917.+fract(uTime))-.5)/255.;gl_FragColor=vec4(c*uFade,1.);}',{t:{value:null},b:{value:null},uB:{value:.25},uFade:{value:1},uTime:G.uTime});
 function mkRT(w,h,samples,depth){var r=new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType,format:THREE.RGBAFormat,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:!!depth,samples:samples||0});r.texture.colorSpace=LIN;return r}
 function fs(mat_,target){FSQ.material=mat_;R3.setRenderTarget(target||null);R3.render(FSC,FCAM)}
-function resize(){var cap=Math.sqrt((mobile?2.4e6:4.4e6)/Math.max(1,innerWidth*innerHeight)),d=Math.min(Q.dpr,Math.max(.75,cap)),w=Math.max(2,Math.floor(innerWidth*d)),h=Math.max(2,Math.floor(innerHeight*d));   // never more dots than a large screen needs, however big the windowR3.setPixelRatio(1);R3.setSize(w,h,false);
+/* (cap: never more dots than a large screen needs, however big the window) */
+function resize(){var cap=Math.sqrt((mobile?2.4e6:4.4e6)/Math.max(1,innerWidth*innerHeight)),d=Math.min(Q.dpr,Math.max(.75,cap)),w=Math.max(2,Math.floor(innerWidth*d)),h=Math.max(2,Math.floor(innerHeight*d));R3.setPixelRatio(1);R3.setSize(w,h,false);
  if(RT)RT.dispose();BD.concat(BU).forEach(function(r){r.dispose()});BD=[];BU=[];RT=mkRT(w,h,Q.samples,true);
  if(Q.bloom){var bw=w>>1,bh=h>>1;for(var i=0;i<5&&bw>8&&bh>8;i++){BD.push(mkRT(bw,bh,0,false));if(i)BU.push(mkRT(bw<<1,bh<<1,0,false));bw>>=1;bh>>=1}}
  var as=innerWidth/Math.max(1,innerHeight);C3.fov=fovFor(as)*180/Math.PI;C3.aspect=as;C3.updateProjectionMatrix();MOTE.material.uniforms.uPx.value=h/900*1.6;dirty=3}

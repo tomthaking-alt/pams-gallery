@@ -2,7 +2,7 @@
 <html lang="en" class="world">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eg0A3CGeUoHD+7FnHvHOIZzID5zeob40o8OK2G8KqmA=' 'sha256-v0MpFBIp/2qxRDEbQDXlNf3jx20QcxBZfeEX9vzAqZA=' 'sha256-ukVjlBlHQk9FYXlcOloTmaYdTDsjdsp3qCoegzhuCSE=' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eg0A3CGeUoHD+7FnHvHOIZzID5zeob40o8OK2G8KqmA=' 'sha256-v0MpFBIp/2qxRDEbQDXlNf3jx20QcxBZfeEX9vzAqZA=' 'sha256-3Sa9GAb/31gmu1LaNuqd4kM5BDi0UbSu+Kfpwu0WchY=' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pam’s Gallery — Original Paintings</title>
 <meta name="description" content="Original oil and acrylic paintings by Pam. Browse the collections, see sizes and prices, and enquire to buy. Trade and dealer enquiries welcome.">
@@ -3211,20 +3211,20 @@ var SCALE=1.7,CY=1.66,TH=.7;            // paintings are shown at 1.7 x their ca
 var SECS=[],HANGS=[],STOPS=[];
 /* each kind of room: W = half its width, H = height, bay = wall space per painting, lead = clear floor at each end */
 var KINDS={
- twist:{name:'The Twisting Hall',W:2.2,H:4.0,bay:9.5,lead:7,min:46},
+ twist:{name:'The Twisting Hall',W:2.2,H:4.0,bay:9.5,lead:9,min:46},
  cloud:{name:'The Cloud Room',W:6.2,H:6.4,bay:4.4,lead:5,min:24},
  doors:{name:'The Hall of Doors',W:2.3,H:3.5,bay:5.2,lead:5,min:30},
  stars:{name:'The Starlit Arches',W:4.2,H:7.6,bay:5.0,lead:5.5,min:28},
  stairs:{name:'The Stair Room',W:6.0,H:7.0,bay:4.6,lead:5,min:24},
  ripple:{name:'The Ripple Room',W:5.0,H:4.4,bay:4.2,lead:4.5,min:22}};
 var ROOMS=['cloud','doors','stars','stairs','ripple'];
-function frameSize(k){var p=ART[k],F=frameStyle(frameOf(p))||frameStyle('gilt'),w=p.w*SCALE,h=p.h*SCALE;return{w:w,h:h,ow:w+2*(F.gap+F.fw),oh:h+2*(F.gap+F.fw)}}
+function frameSize(k){var p=ART[k],F=frameStyle(frameOf(p))||frameStyle('gilt'),w=Math.max(.2,p.w*SCALE),h=Math.max(.2,p.h*SCALE);return{w:w,h:h,ow:w+2*(F.gap+F.fw),oh:h+2*(F.gap+F.fw)}}
 function planWorld(){var z=0,i;SECS.length=0;HANGS.length=0;
  function add(o){o.i=SECS.length;o.z0=z;o.z1=z-o.len;z=o.z1-TH;o.hangs=[];SECS.push(o);return o}
  function hall(kind,o){var K=KINDS[kind],works=(o.works||[]).filter(function(k){return ART[k]}),soon=Math.min(o.soon||0,2),n=works.length+soon,len=Math.max(K.min,2*K.lead+K.bay*n);
   var S=add({id:o.id,kind:kind,name:K.name,title:o.title||'',desc:o.desc||'',coll:o.coll==null?null:o.coll,W:K.W,H:K.H,len:len,nsoon:o.soon||0}),bay=(len-2*K.lead)/Math.max(1,n);
-  for(var j=0;j<n;j++){var k=j<works.length?works[j]:null,side=j%2?1:-1,zz=S.z0-K.lead-bay*(j+.5),sz=k==null?{w:.85,h:1.19,ow:1.15,oh:1.49}:frameSize(k);
-   var h={k:k,soon:k==null,sec:S.i,side:side,z:zz,w:sz.w,h:sz.h,ow:sz.ow,oh:sz.oh,i:HANGS.length};HANGS.push(h);S.hangs.push(h)}
+  for(var j=0;j<n;j++){var k=j<works.length?works[j]:null,side=j%2?1:-1,zz=S.z0-K.lead-bay*(j+.5),sz=k==null?{w:.85,h:1.19,ow:1.15,oh:1.49}:frameSize(k),fit=Math.min(1,(K.H-.8)/sz.oh,(2*bay-1)/sz.ow);   // a very large work is shown a little smaller, so it always fits its wall
+   var h={k:k,soon:k==null,sec:S.i,side:side,z:zz,w:sz.w*fit,h:sz.h*fit,ow:sz.ow*fit,oh:sz.oh*fit,y:Math.max(CY,sz.oh*fit/2+.32),i:HANGS.length};HANGS.push(h);S.hangs.push(h)}
   return S}
  var inColl={},favs=FAVS.filter(function(k){return ART[k]});COLLECTIONS.forEach(function(c){c.works.forEach(function(k){inColl[k]=1})});
  var loose=ART.map(function(p,k){return k}).filter(function(k){return !inColl[k]&&favs.indexOf(k)<0});
@@ -3238,9 +3238,9 @@ function planWorld(){var z=0,i;SECS.length=0;HANGS.length=0;
  HEADS.length=0;TWISTS.length=0;
  SECS.forEach(function(S){var s0=-S.z0,s1=-S.z1;
   if(S.kind==='twist'){   // one whole turn, made between the paintings: the hall is level and still wherever a painting hangs
-   var fl=S.hangs.map(function(h){return[-h.z-1.35,-h.z+1.35]}).sort(function(p,q){return p[0]-q[0]}),kn=[[s0+2,0]],nr=fl.length+1;
+   var fl=S.hangs.map(function(h){return[-h.z-1.35,-h.z+1.35]}).sort(function(p,q){return p[0]-q[0]}),kn=[[s0+6,0]],nr=fl.length+1;   // (the first six metres stay level: the hall's name hangs there)
    fl.forEach(function(f,j){var a=Math.PI*2*(j+1)/nr;kn.push([f[0],a],[f[1],a])});kn.push([s1-2,Math.PI*2]);
-   TWISTS.push({s0:s0+2,s1:s1-2,f:function(u){var s=s0+2+u*(s1-s0-4);for(var j=0;j<kn.length-1;j++)if(s<=kn[j+1][0])return kn[j][1]+(kn[j+1][1]-kn[j][1])*sm(kn[j][0],kn[j+1][0],s);return Math.PI*2}})}
+   TWISTS.push({s0:s0+6,s1:s1-2,f:function(u){var s=s0+6+u*(s1-s0-8);for(var j=0;j<kn.length-1;j++)if(s<=kn[j+1][0])return kn[j][1]+(kn[j+1][1]-kn[j][1])*sm(kn[j][0],kn[j+1][0],s);return Math.PI*2}})}
   if(S.kind==='doors')HEADS.push({s0:s0+2,s1:s1-2,f:function(u){return .62*Math.sin(u*Math.PI*3)*Math.sin(u*Math.PI)}})});          // right, left, right, and straight again at both ends
  buildPath(-z+TH)}
 /* where to stand to look at a painting, for this screen's shape (the same rule as the earlier gallery) */
@@ -3253,7 +3253,7 @@ function planStops(){STOPS.length=0;
  SECS.forEach(function(S){
   if(S.kind==='court')STOPS.push({sec:S.i,place:1,label:'Welcome',x:0,z:S.z0-6,yaw:0,pitch:0});
   else if(S.kind==='balcony'){STOPS.push({sec:S.i,place:1,label:'The Balcony',x:0,z:S.z0-4,yaw:0,pitch:.05});STOPS.push({sec:S.i,end:1,label:'The Balcony · Enquiries',x:0,z:S.z0-11,yaw:0,pitch:.05})}
-  else{STOPS.push({sec:S.i,place:1,coll:S.coll,label:S.name+(S.title?' · <i>'+esc(S.title)+'</i>':''),x:0,z:S.z0-2.2,yaw:0,pitch:0});
+  else{STOPS.push({sec:S.i,place:1,coll:S.coll,label:S.name+(S.title?' · <i>'+esc(S.title)+'</i>':''),x:0,z:S.z0-(S.kind==='twist'?1.3:2.2),yaw:0,pitch:0});
    S.hangs.forEach(function(h){if(h.soon)return;var st=standFor(h);st.sec=S.i;st.art=h.k;st.hang=h.i;st.coll=S.coll;st.label='<i>'+esc(ART[h.k].t)+'</i>'+(S.title?' · '+esc(S.title):'');h.stop=STOPS.length;STOPS.push(st)})}})}
 function secAt(z){for(var i=0;i<SECS.length;i++)if(z>=SECS[i].z1-TH)return SECS[i];return SECS[SECS.length-1]}
 /* ---------- the rooms ----------
@@ -3368,7 +3368,7 @@ function buildTwist(S){var C=commonMats(),L=Lset([[.34,.3,.5],[.16,.13,.26]]),z0
  for(z=z0-2;z>z1+1;z-=2){var near=S.hangs.some(function(h){return Math.abs(h.z-z)<1.9});
   if(!near){box(rib,B0,[-W+.05,H/2,z],[.1,H,.16]);box(rib,B0,[W-.05,H/2,z],[.1,H,.16]);box(rib,B0,[0,H-.05,z],[2*W,.1,.16])}
   if(Math.round((z0-z)/2)%2===0){quadL(C.lamp,B0,[0,H-.012,z-1],[1,0,0],[0,0,1],.7,.28,[0,-1,0]);L.add([0,H-.5,z-1],[.75,.68,1.0],3.4)}}
- hangLights(S,L);titleSign(S,{dz:5.6,w:3.4,y:2.45});
+ hangLights(S,L);titleSign(S,{dz:5.2,w:3.2,y:2.5});
  doorway(floor,rib,z1,z1-TH,S.dOut[0],S.dOut[1]);
  flush(S,L,{dz:.5,dxy:.8})}
 
@@ -3483,7 +3483,7 @@ function degrade(){if(Q.level>=6)return false;Q.level++;
 var S3=new THREE.Scene(),C3=new THREE.PerspectiveCamera(50,1,.06,900);C3.matrixAutoUpdate=false;
 var LIN=THREE.LinearSRGBColorSpace;function c3(h){var a=typeof h==='string'?lin(h):h;return new THREE.Vector3(a[0],a[1],a[2])}
 /* shared by every material: time, mist, and how quickly a mirror image fades with depth */
-var G={uTime:{value:0},uFog:{value:new THREE.Vector3(.05,.03,.12)},uFogD:{value:.012},uTint:{value:new THREE.Vector3(.02,.02,.05)},uTwinK:{value:.16}};
+var G={uSolid:{value:0},uTime:{value:0},uFog:{value:new THREE.Vector3(.05,.03,.12)},uFogD:{value:.012},uTint:{value:new THREE.Vector3(.02,.02,.05)},uTwinK:{value:.16}};
 
 var NOISE='float hsh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\n'+
  'float nse(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hsh(i),hsh(i+vec2(1.,0.)),f.x),mix(hsh(i+vec2(0.,1.)),hsh(i+vec2(1.,1.)),f.x),f.y);}\n'+
@@ -3491,7 +3491,7 @@ var NOISE='float hsh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.54
 var SURFV='attribute vec3 aLit;attribute float aDep;varying vec2 vU;varying vec3 vL,vW,vN;varying float vD;\n'+
  'void main(){vU=uv;vL=aLit;vD=aDep;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*w;}';
 /* the patterns. Each is smoothed over the width of one screen dot (fwidth), so checks and stripes never shimmer in the distance */
-var SURFF='uniform float uTime,uFogD,uTwinK,uGlow,uSheen;uniform vec3 uFog,uTint,uA,uB;uniform vec2 uAl;varying vec2 vU;varying vec3 vL,vW,vN;varying float vD;\n'+NOISE+
+var SURFF='uniform float uTime,uFogD,uTwinK,uGlow,uSheen,uSolid;uniform vec3 uFog,uTint,uA,uB;uniform vec2 uAl;varying vec2 vU;varying vec3 vL,vW,vN;varying float vD;\n'+NOISE+
  'float sq(float x){return floor(x)*.5+min(fract(x),.5);}\n'+
  'float stripe(float x){float w=max(fwidth(x),1e-4);return (sq(x+.5*w)-sq(x-.5*w))/w;}\n'+
  'float checker(vec2 p){vec2 w=max(fwidth(p),vec2(1e-4));vec2 i=2.*(abs(fract((p-.5*w)*.5)-.5)-abs(fract((p+.5*w)*.5)-.5))/w;return .5-.5*i.x*i.y;}\n'+
@@ -3519,13 +3519,13 @@ var SURFF='uniform float uTime,uFogD,uTwinK,uGlow,uSheen;uniform vec3 uFog,uTint
  ' float dist=length(vW-cameraPosition),fg=1.-exp(-dist*uFogD);\n'+
  '#ifdef FLOOR\n vec3 V=normalize(cameraPosition-vW);float fr=pow(1.-abs(dot(normalize(vN),V)),2.2),al=mix(uAl.x,uAl.y,k);\n'+
  ' #if PAT==6\n al=mix(uAl.x,1.,em);\n #endif\n'+
- ' #ifdef WATER\n float rp=fbm(vW.xz*.55+vec2(uTime*.05,uTime*.03));al*=.9+.25*rp;c+=uFog*.25*fr*rp;\n #endif\n'+
+ ' #ifdef WATER\n float rp=fbm(vW.xz*.55+vec2(uTime*.05,uTime*.03));al*=.9+.25*rp;c+=uFog*.25*fr*rp;\n #else\n al=mix(al,1.,uSolid);fr*=1.-uSolid;\n #endif\n'+
  ' al=mix(al,al*.42,fr);c+=uFog*uSheen*fr*.35;c=mix(c,uFog,fg);gl_FragColor=vec4(c,clamp(al+fg*.6,0.,1.));\n'+
  '#else\n if(vD>0.)c=mix(c,uTint,clamp(vD*uTwinK,0.,.92));c=mix(c,uFog,fg);gl_FragColor=vec4(c,1.);\n#endif\n}';
 var PATS={flat:0,checker:1,stripeU:2,stripeV:3,clouds:4,stars:5,grid:6,squiggle:7,marble:8,dado:9};
 function surfMat(m){var pat=PATS[m.pat||'flat']||0,glow=m.glow,un=!!(m.unlit||glow),a=m.a?c3(m.a):c3(m.col),b=m.b?c3(m.b):c3(m.col),D={PAT:pat,OCT:mobile||LOWGPU?3:5};
  if(un)D.UNLIT='';if(m.floor){D.FLOOR='';if(m.floor.water)D.WATER=''}
- var o={uniforms:{uTime:G.uTime,uFog:G.uFog,uFogD:G.uFogD,uTint:G.uTint,uTwinK:G.uTwinK,uA:{value:a},uB:{value:b},uGlow:{value:glow||1},uSheen:{value:m.floor?m.floor.sheen||0:0},uAl:{value:new THREE.Vector2(m.floor?m.floor.aA:1,m.floor?m.floor.aB:1)}},
+ var o={uniforms:{uSolid:G.uSolid,uTime:G.uTime,uFog:G.uFog,uFogD:G.uFogD,uTint:G.uTint,uTwinK:G.uTwinK,uA:{value:a},uB:{value:b},uGlow:{value:glow||1},uSheen:{value:m.floor?m.floor.sheen||0:0},uAl:{value:new THREE.Vector2(m.floor?m.floor.aA:1,m.floor?m.floor.aB:1)}},
   defines:D,vertexShader:SURFV,fragmentShader:SURFF,side:THREE.DoubleSide};
  if(m.floor){o.transparent=true;o.depthWrite=true}
  var mm3=new THREE.ShaderMaterial(o);mm3.extensions={derivatives:true};return mm3}
@@ -3614,11 +3614,11 @@ function soonCanvas(){return textCanvas(512,720,function(x,W,H){var g=x.createLi
  x.strokeStyle='rgba(255,255,255,.07)';for(var i=0;i<26;i++){x.beginPath();x.moveTo(i*22,0);x.bezierCurveTo(i*22+18,H*.3,i*22-18,H*.7,i*22+6,H);x.stroke()}
  x.fillStyle='#e9ddff';x.textAlign='center';x.font='italic 500 58px "Cormorant Garamond",Georgia,serif';x.fillText('In the studio',W/2,H/2-8);x.font='400 24px Jost,Helvetica,Arial,sans-serif';x.fillStyle='#bfb2dc';x.fillText('COMING SOON',W/2,H/2+38)})}
 var SLABS={twist:'#17122b',cloud:'#f7f7fc',doors:'#f3ead2',stars:'#0f0b22',stairs:'#f4f1fa',ripple:null};
-function hangAll(){FRAMEM=FRAMEM||rigidMat({vcol:1});var FRAMET=twinMatOf(FRAMEM,CY,1),soonT=null;
+function hangAll(){FRAMEM=FRAMEM||rigidMat({vcol:1});var soonT=null;
  HANGS.forEach(function(h){var S=SECS[h.sec],p=h.soon?null:ART[h.k],P=frameParts(h.soon?'gothic':frameOf(p),h.w,h.h),sc=SLABS[S.kind],pq=!h.soon&&!(mobile&&innerHeight>innerWidth),slab=sc?[h.ow+.56+(pq?.56:0),h.oh+.56,sc,pq?.28:0]:null;
-  var x=h.side*(S.W-(slab?.065:.004)),ry=h.side>0?-Math.PI/2:Math.PI/2;placeRigid(h.sec,new THREE.Mesh(frameGeo(P,slab),FRAMEM),x,CY,h.z,ry,FRAMET);
+  var x=h.side*(S.W-(slab?.065:.004)),ry=h.side>0?-Math.PI/2:Math.PI/2;placeRigid(h.sec,new THREE.Mesh(frameGeo(P,slab),FRAMEM),x,h.y,h.z,ry,twinMatOf(FRAMEM,h.y,1));
   var T=h.soon?null:artTex(h.k),am=artMat(h.soon?(soonT=soonT||canvasTex(soonCanvas())):T.tex,{on:h.soon||T.ok?1:0,col:p?p.bg:'#1a1430'});if(T)T.users.push(am);
-  var L=new THREE.Matrix4().makeTranslation(0,0,P.z).multiply(_m4b.makeScale(h.w,h.h,1)),q=placeRigid(h.sec,new THREE.Mesh(QUAD,am),x,CY,h.z,ry,twinMatOf(am,CY,h.h),L);
+  var L=new THREE.Matrix4().makeTranslation(0,0,P.z).multiply(_m4b.makeScale(h.w,h.h,1)),q=placeRigid(h.sec,new THREE.Mesh(QUAD,am),x,h.y,h.z,ry,twinMatOf(am,h.y,h.h),L);
   // where it is in the world, for pointing at it and for King George
   var e=q.matrix.elements;h.c=new THREE.Vector3(e[12],e[13],e[14]);h.ax=new THREE.Vector3(e[0],e[1],e[2]).normalize();h.ay=new THREE.Vector3(e[4],e[5],e[6]).normalize();h.n=new THREE.Vector3(e[8],e[9],e[10]).normalize();
   h.hw=h.ow/2;h.hh=h.oh/2;h.x=x;h.ry=ry;h.T=T;h.tris=P.parts.reduce(function(t,q){return t+q.v.length/24},0)})}
@@ -3629,7 +3629,7 @@ function plaqueCanvas(p){var k=mobile||LITE?.4:.55;return textCanvas(Math.round(
 /* the things that need the site's typefaces (plaques, signs) are drawn once the fonts have arrived */
 function labelAll(){
  HANGS.forEach(function(h){if(h.soon||(mobile&&innerHeight>innerWidth))return;var p=ART[h.k],am=artMat(canvasTex(plaqueCanvas(p))),w=.46,hh=.26;
-  var q=placeRigid(h.sec,new THREE.Mesh(QUAD,am),h.x,CY,h.z,h.ry,null,new THREE.Matrix4().makeTranslation(h.ow/2+.4,-.4,.012).multiply(_m4b.makeScale(w,hh,1)));PLQ.push({h:h,m:am});
+  var q=placeRigid(h.sec,new THREE.Mesh(QUAD,am),h.x,h.y,h.z,h.ry,null,new THREE.Matrix4().makeTranslation(h.ow/2+.4,-.4,.012).multiply(_m4b.makeScale(w,hh,1)));PLQ.push({h:h,m:am});
   var e=q.matrix.elements;h.pl={c:new THREE.Vector3(e[12],e[13],e[14]),hw:w/2,hh:hh/2}});
  RIGID.forEach(function(r){if(r.kind!=='sign')return;var am=artMat(canvasTex(r.draw()),r.ink?{ink:1,col:r.col}:{add:1,col:r.col,glow:r.glow}),q=new THREE.Mesh(QUAD,am);q.renderOrder=3;
   placeRigid(r.sec,q,r.x,r.y,r.z,r.ry,twinMatOf(am,r.y,r.h),new THREE.Matrix4().makeScale(r.w,r.h,1));r.mesh=q});
@@ -3660,7 +3660,8 @@ var M_BRIGHT=fsMat('uniform sampler2D t;varying vec2 vU;void main(){vec3 c=min(t
   ' c+=(h(vU*917.+fract(uTime))-.5)/255.;gl_FragColor=vec4(c*uFade,1.);}',{t:{value:null},b:{value:null},uB:{value:.25},uFade:{value:1},uTime:G.uTime});
 function mkRT(w,h,samples,depth){var r=new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType,format:THREE.RGBAFormat,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:!!depth,samples:samples||0});r.texture.colorSpace=LIN;return r}
 function fs(mat_,target){FSQ.material=mat_;R3.setRenderTarget(target||null);R3.render(FSC,FCAM)}
-function resize(){var cap=Math.sqrt((mobile?2.4e6:4.4e6)/Math.max(1,innerWidth*innerHeight)),d=Math.min(Q.dpr,Math.max(.75,cap)),w=Math.max(2,Math.floor(innerWidth*d)),h=Math.max(2,Math.floor(innerHeight*d));   // never more dots than a large screen needs, however big the windowR3.setPixelRatio(1);R3.setSize(w,h,false);
+/* (cap: never more dots than a large screen needs, however big the window) */
+function resize(){var cap=Math.sqrt((mobile?2.4e6:4.4e6)/Math.max(1,innerWidth*innerHeight)),d=Math.min(Q.dpr,Math.max(.75,cap)),w=Math.max(2,Math.floor(innerWidth*d)),h=Math.max(2,Math.floor(innerHeight*d));R3.setPixelRatio(1);R3.setSize(w,h,false);
  if(RT)RT.dispose();BD.concat(BU).forEach(function(r){r.dispose()});BD=[];BU=[];RT=mkRT(w,h,Q.samples,true);
  if(Q.bloom){var bw=w>>1,bh=h>>1;for(var i=0;i<5&&bw>8&&bh>8;i++){BD.push(mkRT(bw,bh,0,false));if(i)BU.push(mkRT(bw<<1,bh<<1,0,false));bw>>=1;bh>>=1}}
  var as=innerWidth/Math.max(1,innerHeight);C3.fov=fovFor(as)*180/Math.PI;C3.aspect=as;C3.updateProjectionMatrix();MOTE.material.uniforms.uPx.value=h/900*1.6;dirty=3}
@@ -3709,7 +3710,8 @@ function goTo(b,o){o=o||{};var d=Math.hypot(b.x-me.x,b.z-me.z),ty=d>.4?Math.atan
  glide={a:a,b:{x:b.x,z:b.z,yaw:yb,pitch:b.pitch||0},ty:nearAng(ty,a.yaw),far:d>3.2,t0:NOWS,dur:dur,then:o.then||null};glide.b.yaw=nearAng(yb,glide.far?glide.ty:a.yaw);dirty=3}
 function stopGlide(){glide=null}
 function glideStep(){var g=glide,t=g.dur?clamp((NOWS-g.t0)/g.dur,0,1):1,e=ease(t),x=mix(g.a.x,g.b.x,e),z=mix(g.a.z,g.b.z,e),l=limSoft(z);
- me.x=t<1?clamp(x,-l,l):g.b.x;me.z=z;
+ x=t<1?clamp(x,-l,l):g.b.x;if(t<1)for(var i=0;i<SOLIDS.length;i++){var s=SOLIDS[i],ex=x-s.x,ez=z-s.z,d=Math.hypot(ex,ez),r=s.r+.3;if(d<r&&d>1e-4){x=s.x+ex/d*r;z=s.z+ez/d*r}}   // step round columns and piers
+ me.x=x;me.z=z;
  if(g.far){var t1=sm(0,.22,t),t2=sm(.62,1,t);me.yaw=mix(mix(g.a.yaw,g.ty,t1),g.b.yaw,t2);me.pitch=mix(mix(g.a.pitch,0,t1),g.b.pitch,t2)}   // look where you are going, then turn to what you came for
  else{me.yaw=mix(g.a.yaw,g.b.yaw,e);me.pitch=mix(g.a.pitch,g.b.pitch,e)}
  if(t>=1){glide=null;me.yaw=nearAng(me.yaw,0);if(g.then)g.then()}}
@@ -3729,7 +3731,7 @@ var AIR={court:{fog:[.2,.06,.19],d:.0045,tint:[.012,.012,.03],k:.1,mote:[1,.75,.
  doors:{fog:[.05,.13,.09],d:.03,tint:[.01,.03,.02],k:.22,mote:[1,.9,.6,.5]},stars:{fog:[.012,.008,.04],d:.016,tint:[.008,.006,.02],k:.1,mote:[.8,.6,1,1]},stairs:{fog:[.03,.06,.3],d:.012,tint:[.01,.015,.06],k:.14,mote:[1,.8,.7,.45]},
  ripple:{fog:[.86,.82,.88],d:.01,tint:[.5,.46,.5],k:.17,mote:[1,1,1,0]}};AIR.balcony=AIR.court;
 var curSec=-1,curTwin=null;
-function showRooms(force){var S=secAt(me.z);if(S.i===curSec&&curTwin===Q.twin&&!force)return;curSec=S.i;curTwin=Q.twin;
+function showRooms(force){var S=secAt(me.z);if(S.i===curSec&&curTwin===Q.twin&&!force)return;curSec=S.i;curTwin=Q.twin;G.uSolid.value=Q.twin?0:1;
  SECM.forEach(function(L,i){var on=Math.abs(i-S.i)<=1;if(L)L.forEach(function(x){x.visible=on&&(Q.twin||!x.userData.twin)})});
  HANGS.forEach(function(h){if(h.T&&Math.abs(h.sec-S.i)<=1)h.T.load()});   // the paintings of this room and its neighbours
  SKY.visible=true;var lab=$('where');if(lab)lab.textContent=S.name}
@@ -4062,6 +4064,7 @@ var fontReady=document.fonts&&document.fonts.load?Promise.race([Promise.all([doc
 fontReady.then(function(){labelAll()});
 window.__world={me:me,Q:Q,scene:S3,twist:function(){var m=0;for(var i=0;i<PN;i++)m=Math.max(m,PT[i]);return m},SECS:SECS,HANGS:HANGS,STOPS:STOPS,EYES:EYES,state:function(){var h=hereHang();return{sec:curSec,kind:SECS[curSec]&&SECS[curSec].kind,x:+me.x.toFixed(2),z:+me.z.toFixed(2),yaw:+me.yaw.toFixed(2),at:h?h.k:null,gliding:!!glide,auto:!!auto,started:started,eyes:eyesFound,level:Q.level}},
  go:function(i){begin(true);jumpTo(STOPS[i])},set:function(o){for(var k in o)me[k]=o[k];glide=null;dirty=3},begin:begin,step:step,draw:function(){lastT=0;dirty=3;update(.016);R3.setRenderTarget(RT);R3.clear();R3.render(S3,C3);finish()},info:function(){R3.info.autoReset=false;R3.info.reset();update(.016);R3.setRenderTarget(RT);R3.clear();R3.render(S3,C3);var o={calls:R3.info.render.calls,tris:R3.info.render.triangles,geoms:R3.info.memory.geometries,tex:R3.info.memory.textures,progs:R3.info.programs.length};R3.info.autoReset=true;finish();return o}};
+try{S3.traverse(function(o){o.visible=true});R3.compile(S3,C3)}catch(e){}   // every material made ready now, so walking into a new room never stutters
 showRooms(true);airUpdate();camUpdate();R3.setRenderTarget(RT);R3.clear();R3.render(S3,C3);finish();
 openDoors(function(){lastIn=performance.now();if(/^#art-/.test(location.hash))begin(true);else{document.documentElement.classList.add('ready');try{$('begin').focus({preventScroll:true})}catch(e){}}});
 requestAnimationFrame(frame);

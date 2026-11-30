@@ -52,6 +52,8 @@ def run(b, phone):
     pg, errs = open_page(b, phone)
     check(T + ': the world opens', wait_for(pg, "!!window.__world&&document.documentElement.classList.contains('ready')"))
     pg.screenshot(path=SH + 'world_%s_begin.png' % T)
+    check(T + ': the picture is drawn at the size of the screen', pg.evaluate("(function(){var c=document.getElementById('gl');return c.width>=innerWidth*.7&&c.height>=innerHeight*.7&&c.width<=innerWidth*3})()"),
+          pg.evaluate("document.getElementById('gl').width+'x'+document.getElementById('gl').height"))
     check(T + ': Begin is offered and nothing is walkable before it', pg.evaluate("getComputedStyle(document.getElementById('begin')).visibility==='visible'&&!__world.state().started"))
     pg.click('#begin'); time.sleep(1.5)
     s = state(pg)

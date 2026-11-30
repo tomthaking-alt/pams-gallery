@@ -234,6 +234,7 @@ var fontReady=document.fonts&&document.fonts.load?Promise.race([Promise.all([doc
 fontReady.then(function(){labelAll()});
 window.__world={me:me,Q:Q,scene:S3,twist:function(){var m=0;for(var i=0;i<PN;i++)m=Math.max(m,PT[i]);return m},SECS:SECS,HANGS:HANGS,STOPS:STOPS,EYES:EYES,state:function(){var h=hereHang();return{sec:curSec,kind:SECS[curSec]&&SECS[curSec].kind,x:+me.x.toFixed(2),z:+me.z.toFixed(2),yaw:+me.yaw.toFixed(2),at:h?h.k:null,gliding:!!glide,auto:!!auto,started:started,eyes:eyesFound,level:Q.level}},
  go:function(i){begin(true);jumpTo(STOPS[i])},set:function(o){for(var k in o)me[k]=o[k];glide=null;dirty=3},begin:begin,step:step,draw:function(){lastT=0;dirty=3;update(.016);R3.setRenderTarget(RT);R3.clear();R3.render(S3,C3);finish()},info:function(){R3.info.autoReset=false;R3.info.reset();update(.016);R3.setRenderTarget(RT);R3.clear();R3.render(S3,C3);var o={calls:R3.info.render.calls,tris:R3.info.render.triangles,geoms:R3.info.memory.geometries,tex:R3.info.memory.textures,progs:R3.info.programs.length};R3.info.autoReset=true;finish();return o}};
+try{S3.traverse(function(o){o.visible=true});R3.compile(S3,C3)}catch(e){}   // every material made ready now, so walking into a new room never stutters
 showRooms(true);airUpdate();camUpdate();R3.setRenderTarget(RT);R3.clear();R3.render(S3,C3);finish();
 openDoors(function(){lastIn=performance.now();if(/^#art-/.test(location.hash))begin(true);else{document.documentElement.classList.add('ready');try{$('begin').focus({preventScroll:true})}catch(e){}}});
 requestAnimationFrame(frame);

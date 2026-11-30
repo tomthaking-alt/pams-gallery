@@ -110,7 +110,7 @@ function buildTwist(S){var C=commonMats(),L=Lset([[.34,.3,.5],[.16,.13,.26]]),z0
  for(z=z0-2;z>z1+1;z-=2){var near=S.hangs.some(function(h){return Math.abs(h.z-z)<1.9});
   if(!near){box(rib,B0,[-W+.05,H/2,z],[.1,H,.16]);box(rib,B0,[W-.05,H/2,z],[.1,H,.16]);box(rib,B0,[0,H-.05,z],[2*W,.1,.16])}
   if(Math.round((z0-z)/2)%2===0){quadL(C.lamp,B0,[0,H-.012,z-1],[1,0,0],[0,0,1],.7,.28,[0,-1,0]);L.add([0,H-.5,z-1],[.75,.68,1.0],3.4)}}
- hangLights(S,L);titleSign(S,{dz:5.6,w:3.4,y:2.45});
+ hangLights(S,L);titleSign(S,{dz:5.2,w:3.2,y:2.5});
  doorway(floor,rib,z1,z1-TH,S.dOut[0],S.dOut[1]);
  flush(S,L,{dz:.5,dxy:.8})}
 
