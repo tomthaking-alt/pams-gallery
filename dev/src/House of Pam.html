@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pam’s Gallery — Original Paintings</title>
 <meta name="description" content="Original oil and acrylic paintings by Pam. Browse the collections, see sizes and prices, and enquire to buy. Trade and dealer enquiries welcome.">
-<meta name="theme-color" content="#f4ede1">
+<meta name="theme-color" content="#0f0828">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <meta name="apple-mobile-web-app-title" content="Pam’s Gallery">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pam’s Gallery — Original Paintings">
-<meta property="og:description" content="Unroll the scroll, walk through a marble gallery of original paintings, then step out onto a balcony under a magical sky. Enquire to buy any work.">
-<meta property="og:url" content="https://itsamepameo.com/"><meta property="og:image" content="__SHARECARD__"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pam’s Gallery: original paintings in gilded frames"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Pam’s Gallery — Original Paintings"><meta name="twitter:description" content="Walk through a 3D gallery of original paintings by Pam, and enquire to buy any work."><meta name="twitter:image" content="__SHARECARD__"><link rel="canonical" href="https://itsamepameo.com/">
+<meta property="og:description" content="Step through the rainbow door and walk a surreal world of original paintings: a hall that twists like a corkscrew, a room made of sky, a balcony under the moon. Enquire to buy any work.">
+<meta property="og:url" content="https://itsamepameo.com/"><meta property="og:image" content="__SHARECARD__"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pam’s Gallery: original paintings in gilded frames"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Pam’s Gallery — Original Paintings"><meta name="twitter:description" content="Walk a surreal 3D world of original paintings by Pam, and enquire to buy any work."><meta name="twitter:image" content="__SHARECARD__"><link rel="canonical" href="https://itsamepameo.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f4ede1'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-style='italic' font-size='38' text-anchor='middle' fill='%23a9813e'%3EP%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -846,6 +846,7 @@ body.gIntro.gBar #artBar#artBar.on{opacity:1;visibility:visible;pointer-events:n
 /* ================= the surreal world (December 2026): the controls float over a night-coloured world ================= */
 html.world,html.world body{background:#07051a;height:100%;overflow:hidden}
 html.world #gl{touch-action:none;outline:none}
+html.world #loading{background:radial-gradient(ellipse 80% 70% at 50% 52%,#2a1a4e 0%,#150c30 58%,#07051a 100%)}
 html.world #bar{background:linear-gradient(180deg,rgba(12,7,32,.82),rgba(12,7,32,.56));color:#f1e9ff;border-bottom:1px solid rgba(255,255,255,.14)}
 html.world #bar .name{color:#fff}
 html.world #bar button{border-bottom-color:rgba(217,180,92,.8)}
@@ -896,6 +897,15 @@ body.gIntro #hud{z-index:6}
 #mapBox .you{display:none}
 #mapX{margin-top:1rem;font:inherit;font-size:.74rem;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.7);border-radius:99px;min-height:44px;padding:0 2rem;cursor:pointer}
 #mapX:hover,#mapX:focus-visible{background:#fff;color:#1b0f3a;outline:none}
+/* phones: the walk bar (previous / where you are / next) sits at the foot of the screen, with King George just above it */
+html.world #pnow{display:none!important}
+@media (max-width:700px){html.world.in #walk{display:flex!important;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}html.world.in #walk #now{max-width:52vw}
+ html.world.in body:not(.abOn) #gTab{bottom:calc(env(safe-area-inset-bottom,0px) + 70px)}html.world.in body:not(.abOn) #george{bottom:calc(env(safe-area-inset-bottom,0px) + 66px)}}
+/* phones, at a painting: previous and next sit as two round buttons just above the price card (the walk bar steps aside) */
+@media (max-width:700px){html.world #artBar .abv{display:flex;position:absolute;top:-58px;width:48px;height:48px;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(184,154,98,.45);background:rgba(252,250,246,.96);font:inherit;font-size:1.5rem;line-height:1;color:var(--walnut);box-shadow:0 8px 22px rgba(20,12,8,.25);cursor:pointer}
+ html.world #artBar .abprev{right:58px}html.world #artBar .abnext{right:2px}html.world #artBar .abv.end{opacity:.4}html.world.in body.abOn #walk{display:none!important}}
+/* on wider screens a room's name hangs in the air inside it, so the card that repeats it is kept for screen readers only */
+@media (min-width:701px){html.world #wallText{position:fixed!important;left:-200vw!important;top:0!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -994,7 +1004,7 @@ body.gIntro #hud{z-index:6}
   reveal()}
  function reveal(){INTRO.up=false;window.DRAW_T0=performance.now();L.style.opacity=0;L.style.pointerEvents='none';setTimeout(function(){L.style.display='none';stop()},800);if(readyFn)try{readyFn()}catch(e){console.error(e)}}
  function ready(fn){readyFn=fn;setP(1);L.classList.add('done');var el=now(),min=RM||location.hash.length>1?1:seen?1.2:3.6;
-  if(el>=min){enter();return}if(min-el>.6){go.hidden=false}autoT=setTimeout(enter,(min-el)*1000)}
+  if(el>=min){enter();return}if(min-el>.6&&!document.documentElement.classList.contains('world')){go.hidden=false}autoT=setTimeout(enter,(min-el)*1000)}
  go.addEventListener('click',enter);
  window.INTRO={up:true,entered:false,art:setArt,progress:setP,ready:ready,stop:function(){stop();INTRO.up=false;L.style.display='none'}};
 })();
@@ -2802,7 +2812,7 @@ CATP.then(function(){var ld={"@context":"https://schema.org","@type":"ItemList",
 
 function openDoors(start){if(window.INTRO&&!INTRO.entered)INTRO.ready(function(){afterDoors();setTimeout(start,900)});else{var ld=$('loading');ld.style.opacity=0;setTimeout(function(){ld.style.display='none'},700);afterDoors();setTimeout(start,1600)}}
 function fallback(){if(window.INTRO)INTRO.stop();
- ['loading','gl','track','intro','hint','walk','where'].forEach(function(id){var e=$(id);if(e)e.style.display='none'});
+ ['loading','gl','track','intro','hint','walk','where','title','hud'].forEach(function(id){var e=$(id);if(e)e.style.display='none'});
  $('colClose').style.display='none';var n3=$('no3d');if(n3)n3.hidden=false;openCollection();
 }
 

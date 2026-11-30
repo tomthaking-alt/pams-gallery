@@ -6,7 +6,7 @@
 var OUT=[],RIGID=[],SOLIDS=[];          // drawn pieces; things that stay rigid (signs, statues); round things you can't walk through
 function M(o){return mat(o)}
 function flush(S,L,o){o=o||{};MATS.forEach(function(m){if(!m.v.length)return;var v=m.v;m.v=[];
- OUT.push({sec:S.i,m:m,d:emit(v,L,{big:!!m.big,maxLen:o.maxLen||m.maxLen||.75,twin:!(m.floor||m.noTwin),lit:!(m.unlit||m.glow)})})})}
+ OUT.push({sec:S.i,m:m,d:emit(v,L,{big:!!m.big,dz:o.dz||1.5,dxy:m.unlit||m.glow?0:o.dxy||1,twin:!(m.floor||m.noTwin),lit:!(m.unlit||m.glow)})})})}
 
 /* flat pieces */
 function wallZ(m,z,x0,x1,y0,y1,nz){quadL(m,B0,[(x0+x1)/2,(y0+y1)/2,z],[1,0,0],[0,1,0],(x1-x0)/2,(y1-y0)/2,[0,0,nz])}
@@ -68,7 +68,7 @@ var CM=null;
 function commonMats(){if(CM)return CM;
  CM={marble:M({col:'#efe9f5',pat:'marble',a:'#f4eefa',b:'#b9a9d6',uvs:[1.1,1.1]}),gold:M({col:'#d9b45c',metal:1,glow:.0}),
   neonC:M({a:'#35f2ff',glow:3.2}),neonM:M({a:'#ff3df0',glow:3.2}),neonY:M({a:'#ffd84a',glow:2.6}),neonW:M({a:'#fff6e6',glow:2.4}),
-  slab:M({col:'#141021'}),slabW:M({col:'#f6f3fa'}),lamp:M({a:'#fff1d6',glow:2.6})};
+  lamp:M({a:'#fff1d6',glow:1.7})};
  return CM}
 /* the wall behind each painting: a plain panel, so nothing busy sits next to the picture. It is part of the rigid frame, so it
    stays flat even where the hall is turning. col = its colour. */
@@ -77,7 +77,7 @@ function titleSign(S,o){o=o||{};var kick=S.name+(S.coll!=null?' · Collection '+
 
 /* ---------- the Courtyard: a checkered terrace on a mirror lake, floating columns, and the rainbow door ---------- */
 function facade(S,z,nz,o){   // a tall wall right across the world with a great arched door: ring inside ring of colour, like the mouth of a rainbow
- var dw=o.dw,dh=o.dh,Wd=170,Hh=7.2,wall=M({pat:'stripeU',a:'#2b2060',b:'#1c1444',uvs:[2.2,1],maxLen:2.2}),i;box(commonMats().gold,B0,[0,Hh+.1,z],[2*Wd,.2,.5]);tube(commonMats().neonM,[-Wd,Hh+.26,z],[Wd,Hh+.26,z],.04);
+ var dw=o.dw,dh=o.dh,Wd=170,Hh=7.2,wall=M({pat:'stripeU',a:'#2b2060',b:'#1c1444',uvs:[2.2,1]}),i;box(commonMats().gold,B0,[0,Hh+.1,z],[2*Wd,.2,.5]);tube(commonMats().neonM,[-Wd,Hh+.26,z],[Wd,Hh+.26,z],.04);
  wallZ(wall,z,-Wd,-dw,0,Hh,nz);wallZ(wall,z,dw,Wd,0,Hh,nz);wallZ(wall,z,-dw,dw,dh,Hh,nz);
  var cols=['#ff3d6e','#ff8a3d','#ffd84a','#4be38a','#35d7ff','#7a6bff','#d05cff'],r0=dw,hs=dh-dw;
  cols.forEach(function(c,k){var t=.42,m=k%2?M({col:c}):M({a:c,glow:1.15}),r=r0+k*t;   // every other ring shines
@@ -98,7 +98,7 @@ function buildCourt(S){var C=commonMats(),L=Lset([[.5,.46,.78],[.2,.16,.36]]),z0
  [-3.3,3.3].forEach(function(px,i){lathe(cm,B([px,0,z1+3.2]),[0,0,0],[[.36,0],[.36,.06],[.3,.1],[.25,.16],[.25,.86],[.3,.92],[.36,.96],[.36,1],[0,1]],40);SOLIDS.push({x:px,z:z1+3.2,r:.55});
   RIGID.push({kind:'statue',sec:S.i,name:i?'statue-blue-v2':'statue-yellow-v2',x:px,y:1,z:z1+3.2,ry:i?-.5:.45,tall:i?1.15:.64})});
  doorway(floor,M({a:'#fff3d0',glow:1.6}),z1,z1-TH,S.dOut[0],S.dOut[1]);
- flush(S,L,{maxLen:1.6})}
+ flush(S,L,{dz:2,dxy:1.2})}
 
 /* ---------- the Twisting Hall: a striped hall that turns like a corkscrew between the paintings ---------- */
 function buildTwist(S){var C=commonMats(),L=Lset([[.34,.3,.5],[.16,.13,.26]]),z0=S.z0,z1=S.z1,W=S.W,H=S.H,z;
@@ -112,11 +112,11 @@ function buildTwist(S){var C=commonMats(),L=Lset([[.34,.3,.5],[.16,.13,.26]]),z0
   if(Math.round((z0-z)/2)%2===0){quadL(C.lamp,B0,[0,H-.012,z-1],[1,0,0],[0,0,1],.7,.28,[0,-1,0]);L.add([0,H-.5,z-1],[.75,.68,1.0],3.4)}}
  hangLights(S,L);titleSign(S,{dz:5.6,w:3.4,y:2.45});
  doorway(floor,rib,z1,z1-TH,S.dOut[0],S.dOut[1]);
- flush(S,L,{maxLen:.5})}
+ flush(S,L,{dz:.5,dxy:.8})}
 
 /* ---------- the Cloud Room: walls and ceiling of drifting sky, a floor like still water, white arches and stairs to nowhere ---------- */
 function buildCloud(S){var C=commonMats(),L=Lset([[1.02,1.04,1.1],[.62,.7,.86]]),z0=S.z0,z1=S.z1,W=S.W,H=S.H;
- var sky=M({pat:'clouds',a:'#2f7fd6',b:'#bfe3ff',uvs:[7,7],unlit:1,maxLen:3}),floor=M({a:'#0a2a55',b:'#0a2a55',pat:'flat',floor:{aA:.3,aB:.3,sheen:.55,water:1}}),white=M({col:'#fbfbff',pat:'flat',a:'#fbfbff'});
+ var sky=M({pat:'clouds',a:'#2f7fd6',b:'#bfe3ff',uvs:[7,7],unlit:1}),floor=M({a:'#0a2a55',b:'#0a2a55',pat:'flat',floor:{aA:.3,aB:.3,sheen:.55,water:1}}),white=M({col:'#fbfbff',pat:'flat',a:'#fbfbff'});
  shell(S,floor,sky,sky);
  // white arches across the room, a white frame round each doorway, and steps that climb to a door in the sky
  var n=Math.max(2,Math.round(S.len/9)),i;for(i=1;i<n;i++){var az=z0-S.len*i/n;arch(white,0,az,5.2,4.9,.5,.6);SOLIDS.push({x:-2.85,z:az,r:.42},{x:2.85,z:az,r:.42})}
@@ -126,7 +126,7 @@ function buildCloud(S){var C=commonMats(),L=Lset([[1.02,1.04,1.1],[.62,.7,.86]])
  ell(white,B([W-1.6,.55,z0-3.2]),[0,0,0],[.55,.55,.55],16);ell(white,B([W-2.4,.3,z0-2.2]),[0,0,0],[.3,.3,.3],12);SOLIDS.push({x:W-1.6,z:z0-3.2,r:.65});
  L.add([0,H-1,(z0+z1)/2],[.3,.3,.3],12);hangLights(S,L,[1,.95,.85],.5);titleSign(S,{col:'#1d3f86',ink:1,y:3.1});
  doorway(floor,white,z1,z1-TH,S.dOut[0],S.dOut[1]);
- flush(S,L,{maxLen:1.2})}
+ flush(S,L,{dz:2,dxy:1.2})}
 
 /* ---------- the Hall of Doors: a winding mint-green hall, a red door opposite every painting ---------- */
 function buildDoors(S){var C=commonMats(),L=Lset([[.5,.62,.52],[.2,.3,.24]]),z0=S.z0,z1=S.z1,W=S.W,H=S.H,z,j=0;
@@ -142,11 +142,11 @@ function buildDoors(S){var C=commonMats(),L=Lset([[.5,.62,.52],[.2,.3,.24]]),z0=
  var yl=M({col:'#ffd23d',a:'#ffd23d',glow:.5});box(yl,B0,[-S.dOut[0]-.09,S.dOut[1]/2,z1+.05],[.18,S.dOut[1],.1]);box(yl,B0,[S.dOut[0]+.09,S.dOut[1]/2,z1+.05],[.18,S.dOut[1],.1]);box(yl,B0,[0,S.dOut[1]+.09,z1+.05],[2*S.dOut[0]+.36,.18,.1]);
  hangLights(S,L,[1,.9,.72],1.2);titleSign(S,{dz:7,y:2.4,w:2.7,col:'#0f3d2c',ink:1});
  doorway(floor,yl,z1,z1-TH,S.dOut[0],S.dOut[1]);
- flush(S,L,{maxLen:.6})}
+ flush(S,L,{dz:.55,dxy:.8})}
 
 /* ---------- the Starlit Arches: a tall dark nave open to the stars, columns and arches, a floor of lit lines ---------- */
 function buildStars(S){var C=commonMats(),L=Lset([[.22,.2,.4],[.1,.08,.2]]),z0=S.z0,z1=S.z1,W=S.W,H=S.H;
- var floor=M({pat:'grid',a:'#06040f',b:'#ff3df0',uvs:[1.2,1.2],floor:{aA:.46,aB:1,sheen:.4}}),wall=M({col:'#191233',pat:'flat',a:'#191233'}),stars=M({pat:'stars',a:'#050312',b:'#3a1a6a',uvs:[5,5],unlit:1,maxLen:3}),
+ var floor=M({pat:'grid',a:'#06040f',b:'#ff3df0',uvs:[1.2,1.2],floor:{aA:.46,aB:1,sheen:.4}}),wall=M({col:'#191233',pat:'flat',a:'#191233'}),stars=M({pat:'stars',a:'#050312',b:'#3a1a6a',uvs:[5,5],unlit:1}),
   cm=M({col:'#e9e3f6',pat:'marble',a:'#efe9fa',b:'#8f7fc0',uvs:[.9,.9]}),winG=M({a:'#b98cff',glow:2.4});
  shell(S,floor,wall,stars);
  // a tall arched window of stars opposite every painting, columns between the bays, and an arch of light over each pair of columns
@@ -160,11 +160,11 @@ function buildStars(S){var C=commonMats(),L=Lset([[.22,.2,.4],[.1,.08,.2]]),z0=S
  L.add([0,5,z1+2.5],[.9,.5,1.2],6);L.add([0,3,z0-3],[.4,.3,.8],6);
  hangLights(S,L,[1,.9,.76],1.5);titleSign(S,{y:3.4});
  doorway(floor,winG,z1,z1-TH,S.dOut[0],S.dOut[1]);
- flush(S,L,{maxLen:.9})}
+ flush(S,L,{dz:2,dxy:.9})}
 
 /* ---------- the Stair Room: ultramarine walls, red stairs that climb to red doorways high in the wall ---------- */
 function buildStairs(S){var C=commonMats(),L=Lset([[.5,.52,.9],[.2,.2,.42]]),z0=S.z0,z1=S.z1,W=S.W,H=S.H;
- var floor=M({pat:'checker',a:'#0a1030',b:'#dfe6ff',uvs:[1.3,1.3],floor:{aA:.5,aB:.9,sheen:.3}}),wall=M({col:'#2440c8',pat:'flat',a:'#2440c8'}),ceil=M({pat:'clouds',a:'#2f7fd6',b:'#d6ecff',uvs:[8,8],unlit:1,maxLen:3}),
+ var floor=M({pat:'checker',a:'#0a1030',b:'#dfe6ff',uvs:[1.3,1.3],floor:{aA:.5,aB:.9,sheen:.3}}),wall=M({col:'#2440c8',pat:'flat',a:'#2440c8'}),ceil=M({pat:'clouds',a:'#2f7fd6',b:'#d6ecff',uvs:[8,8],unlit:1}),
   red=M({col:'#e2372b'}),glow=M({a:'#ffe9c2',glow:1.7});
  shell(S,floor,wall,ceil);
  S.hangs.forEach(function(h,i){var x=-h.side*(W-.55),top=3.0,n=10,run=.42,zs=h.z+n*run/2;   // opposite each painting: a flight along the wall, up to a red arch with light behind it
@@ -174,7 +174,7 @@ function buildStairs(S){var C=commonMats(),L=Lset([[.5,.52,.9],[.2,.2,.42]]),z0=
  L.add([0,H-1.2,(z0+z1)/2],[.5,.5,.6],10);
  hangLights(S,L,[1,.9,.76],1.2);titleSign(S,{y:3.4});
  doorway(floor,red,z1,z1-TH,S.dOut[0],S.dOut[1]);
- flush(S,L,{maxLen:.9})}
+ flush(S,L,{dz:2,dxy:.9})}
 
 /* ---------- the Ripple Room: a white room whose floor and ceiling run with red ripples ---------- */
 function buildRipple(S){var C=commonMats(),L=Lset([[.96,.94,.98],[.6,.56,.62]]),z0=S.z0,z1=S.z1,W=S.W,H=S.H;
@@ -184,7 +184,7 @@ function buildRipple(S){var C=commonMats(),L=Lset([[.96,.94,.98],[.6,.56,.62]]),
  for(var z=z0-2;z>z1;z-=4)L.add([0,H-.4,z],[.3,.28,.3],4);
  hangLights(S,L,[1,.94,.84],.45);titleSign(S,{col:'#c2141c',ink:1,y:2.8});
  doorway(floor,red,z1,z1-TH,S.dOut[0],S.dOut[1]);
- flush(S,L,{maxLen:1})}
+ flush(S,L,{dz:2,dxy:1})}
 
 /* ---------- the Balcony: a terrace over the lake under the moon, with a marble rail and stairs that climb into the sky ---------- */
 function buildBalcony(S){var C=commonMats(),L=Lset([[.5,.46,.78],[.2,.16,.36]]),z0=S.z0,z1=S.z1,W=S.W,i;
@@ -201,7 +201,7 @@ function buildBalcony(S){var C=commonMats(),L=Lset([[.5,.46,.78],[.2,.16,.36]]),
  [[-5.6,-6],[5.6,-6],[-5.6,-13],[5.6,-13]].forEach(function(q,i){column(cm,q[0],z0+q[1],5,.34,{y0:i%2?.34:0,turn:i,ring:i%2?C.neonC:null,cap:cm});L.add([q[0]*.7,3,z0+q[1]],[.5,.42,.9],5)});
  tube(C.neonM,[-W,.03,z0],[-W,.03,z1],.03);tube(C.neonM,[W,.03,z0],[W,.03,z1],.03);
  L.add([0,4.5,z0-2],[1.4,.9,1.2],9).add([0,3,z1+3],[.5,.5,.9],9);
- flush(S,L,{maxLen:1.6})}
+ flush(S,L,{dz:2,dxy:1.2})}
 
 var BUILDERS={court:buildCourt,twist:buildTwist,cloud:buildCloud,doors:buildDoors,stars:buildStars,stairs:buildStairs,ripple:buildRipple,balcony:buildBalcony};
 function buildWorld(){OUT.length=0;RIGID.length=0;SOLIDS.length=0;

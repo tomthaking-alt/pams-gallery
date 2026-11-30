@@ -34,20 +34,23 @@ function jumpTo(b,then){if(reduce){me.x=b.x;me.z=b.z;me.yaw=b.yaw||0;me.pitch=b.
 var _F=new THREE.Matrix4(),_L=new THREE.Matrix4(),_R=new THREE.Matrix4(),CAMP=new THREE.Vector3();
 function camUpdate(){frameM(me.z,_F);var bob=reduce?0:Math.sin(bobT*7.2)*.022*clamp(Math.hypot(vel.f,vel.s)/2,0,1);
  _L.makeTranslation(me.x,EYE+bob,me.z).multiply(_R.makeRotationY(me.yaw)).multiply(_R.makeRotationX(me.pitch));
- C3.matrix.copy(_F).multiply(_L);C3.matrixWorldNeedsUpdate=true;C3.updateMatrixWorld(true);CAMP.setFromMatrixPosition(C3.matrixWorld);SKY.position.copy(CAMP);SKY.updateMatrixWorld(true)}
+ C3.matrix.copy(_F).multiply(_L);C3.matrixWorldNeedsUpdate=true;C3.updateMatrixWorld(true);MOTE.matrix.copy(_F);MOTE.matrixWorldNeedsUpdate=true;MOTE.material.uniforms.uO.value.set(me.x,0,me.z);CAMP.setFromMatrixPosition(C3.matrixWorld);SKY.position.copy(CAMP);SKY.updateMatrixWorld(true)}
 
 /* ---------- which rooms are drawn, and each room's air ---------- */
-var AIR={court:{fog:[.2,.06,.19],d:.0045,tint:[.012,.012,.03],k:.1},twist:{fog:[.02,.012,.05],d:.024,tint:[.01,.008,.02],k:.2},cloud:{fog:[.55,.74,.95],d:.007,tint:[.03,.1,.24],k:.035},
- doors:{fog:[.05,.13,.09],d:.03,tint:[.01,.03,.02],k:.22},stars:{fog:[.012,.008,.04],d:.016,tint:[.008,.006,.02],k:.1},stairs:{fog:[.03,.06,.3],d:.012,tint:[.01,.015,.06],k:.14},
- ripple:{fog:[.86,.82,.88],d:.01,tint:[.5,.46,.5],k:.17}};AIR.balcony=AIR.court;
+/* mote = the colour of the specks of light in the air, and how many show (0 = none) */
+var AIR={court:{fog:[.2,.06,.19],d:.0045,tint:[.012,.012,.03],k:.1,mote:[1,.75,.95,1]},twist:{fog:[.02,.012,.05],d:.024,tint:[.01,.008,.02],k:.2,mote:[.6,.9,1,.7]},cloud:{fog:[.55,.74,.95],d:.007,tint:[.03,.1,.24],k:.035,mote:[1,1,1,0]},
+ doors:{fog:[.05,.13,.09],d:.03,tint:[.01,.03,.02],k:.22,mote:[1,.9,.6,.5]},stars:{fog:[.012,.008,.04],d:.016,tint:[.008,.006,.02],k:.1,mote:[.8,.6,1,1]},stairs:{fog:[.03,.06,.3],d:.012,tint:[.01,.015,.06],k:.14,mote:[1,.8,.7,.45]},
+ ripple:{fog:[.86,.82,.88],d:.01,tint:[.5,.46,.5],k:.17,mote:[1,1,1,0]}};AIR.balcony=AIR.court;
 var curSec=-1,curTwin=null;
 function showRooms(force){var S=secAt(me.z);if(S.i===curSec&&curTwin===Q.twin&&!force)return;curSec=S.i;curTwin=Q.twin;
  SECM.forEach(function(L,i){var on=Math.abs(i-S.i)<=1;if(L)L.forEach(function(x){x.visible=on&&(Q.twin||!x.userData.twin)})});
+ HANGS.forEach(function(h){if(h.T&&Math.abs(h.sec-S.i)<=1)h.T.load()});   // the paintings of this room and its neighbours
  SKY.visible=true;var lab=$('where');if(lab)lab.textContent=S.name}
 function airUpdate(){var S=secAt(me.z),N=SECS[S.i+1],a=AIR[S.kind],t=0,b=a;
  if(N){t=sm(S.z1+3,S.z1-TH-3,me.z);b=AIR[N.kind]}var P=SECS[S.i-1];if(P&&me.z>S.z0-3){b=AIR[P.kind];t=1-sm(S.z0+TH+3,S.z0-3,me.z)}
  G.uFog.value.set(mix(a.fog[0],b.fog[0],t),mix(a.fog[1],b.fog[1],t),mix(a.fog[2],b.fog[2],t));G.uFogD.value=mix(a.d,b.d,t);
- G.uTint.value.set(mix(a.tint[0],b.tint[0],t),mix(a.tint[1],b.tint[1],t),mix(a.tint[2],b.tint[2],t));G.uTwinK.value=mix(a.k,b.k,t)}
+ G.uTint.value.set(mix(a.tint[0],b.tint[0],t),mix(a.tint[1],b.tint[1],t),mix(a.tint[2],b.tint[2],t));G.uTwinK.value=mix(a.k,b.k,t);
+ var mu=MOTE.material.uniforms;mu.uCol.value.set(mix(a.mote[0],b.mote[0],t),mix(a.mote[1],b.mote[1],t),mix(a.mote[2],b.mote[2],t));mu.uK.value=reduce?0:mix(a.mote[3],b.mote[3],t);MOTE.visible=mu.uK.value>.01}
 
 /* ---------- pointing: which painting (or its plaque) is under the pointer ---------- */
 var _o=new THREE.Vector3(),_d=new THREE.Vector3(),_p=new THREE.Vector3();
@@ -125,7 +128,7 @@ function update(dt){
   if(tu){me.yaw+=tu*1.7*dt;dirty=Math.max(dirty,2)}
   var kk=1-Math.exp(-dt*(f||s?7:5));if(f||s){vel.f+=(f*sp-vel.f)*kk;vel.s+=(s*sp*.8-vel.s)*kk}else{vel.f*=1-kk;vel.s*=1-kk}
   if(Math.abs(vel.f)>.02||Math.abs(vel.s)>.02){var sy=Math.sin(me.yaw),cy=Math.cos(me.yaw);tryMove((-sy*vel.f+cy*vel.s)*dt,(-cy*vel.f-sy*vel.s)*dt);bobT+=dt;dirty=Math.max(dirty,2)}else{vel.f=vel.s=0}}
- if(started)for(var i=0;i<EYES.length;i++){var E=EYES[i];if(!E.found&&E.sec===curSec&&Math.hypot(E.x-me.x,E.z-me.z)<1.3)eyeFound(E)}   // walking right up to a hidden eye finds it too
+ if(started)for(var i=0;i<EYES.length;i++){var E=EYES[i];if(!E.found&&E.y<2.3&&E.sec===curSec&&Math.hypot(E.x-me.x,E.z-me.z)<1.2)eyeFound(E)}   // walking right up to an eye at eye level finds it too
  showRooms();airUpdate();camUpdate()}
 function frame(time){requestAnimationFrame(frame);
  if(covered()){lastT=0;return}

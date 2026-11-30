@@ -6,7 +6,7 @@ var SCALE=1.7,CY=1.66,TH=.7;            // paintings are shown at 1.7 x their ca
 var SECS=[],HANGS=[],STOPS=[];
 /* each kind of room: W = half its width, H = height, bay = wall space per painting, lead = clear floor at each end */
 var KINDS={
- twist:{name:'The Twisting Hall',W:2.2,H:4.0,bay:8,lead:7,min:46},
+ twist:{name:'The Twisting Hall',W:2.2,H:4.0,bay:9.5,lead:7,min:46},
  cloud:{name:'The Cloud Room',W:6.2,H:6.4,bay:4.4,lead:5,min:24},
  doors:{name:'The Hall of Doors',W:2.3,H:3.5,bay:5.2,lead:5,min:30},
  stars:{name:'The Starlit Arches',W:4.2,H:7.6,bay:5.0,lead:5.5,min:28},
@@ -47,7 +47,7 @@ function standFor(h){var S=SECS[h.sec],as=innerWidth/Math.max(1,innerHeight),vf=
 function planStops(){STOPS.length=0;
  SECS.forEach(function(S){
   if(S.kind==='court')STOPS.push({sec:S.i,place:1,label:'Welcome',x:0,z:S.z0-6,yaw:0,pitch:0});
-  else if(S.kind==='balcony')STOPS.push({sec:S.i,place:1,end:1,label:'The Balcony · Enquiries',x:0,z:S.z0-9,yaw:0,pitch:0});
+  else if(S.kind==='balcony'){STOPS.push({sec:S.i,place:1,label:'The Balcony',x:0,z:S.z0-4,yaw:0,pitch:.05});STOPS.push({sec:S.i,end:1,label:'The Balcony · Enquiries',x:0,z:S.z0-11,yaw:0,pitch:.05})}
   else{STOPS.push({sec:S.i,place:1,coll:S.coll,label:S.name+(S.title?' · <i>'+esc(S.title)+'</i>':''),x:0,z:S.z0-2.2,yaw:0,pitch:0});
    S.hangs.forEach(function(h){if(h.soon)return;var st=standFor(h);st.sec=S.i;st.art=h.k;st.hang=h.i;st.coll=S.coll;st.label='<i>'+esc(ART[h.k].t)+'</i>'+(S.title?' · '+esc(S.title):'');h.stop=STOPS.length;STOPS.push(st)})}})}
 function secAt(z){for(var i=0;i<SECS.length;i++)if(z>=SECS[i].z1-TH)return SECS[i];return SECS[SECS.length-1]}

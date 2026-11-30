@@ -36,7 +36,7 @@ function HUD(){if(!started)return;
  var S=SECS[curSec]||SECS[0],h=glide&&tgtStop!=null&&STOPS[tgtStop].art!=null?null:hereHang(),intro=document.body.classList.contains('gIntro'),at=!!h,a=stopNear(),phone=innerWidth<=700;
  artBarSet(at?h.k:null);
  var txt=glide&&tgtStop!=null?STOPS[tgtStop].label:at?STOPS[h.stop].label:a.d<2.6?STOPS[a.i].label:esc(S.name);if(txt!==lastNow){lastNow=txt;nowEl.innerHTML=txt;$('pnow').innerHTML=txt}
- var title=!at&&!glide&&S.title&&me.z>S.z0-7&&me.z<S.z0+.2,bal=S.kind==='balcony'?sm(S.z0-3.5,S.z0-7.5,me.z):0;
+ var title=!at&&!glide&&S.title&&me.z>S.z0-7&&me.z<S.z0+.2,bal=S.kind==='balcony'?sm(S.z0-7,S.z0-9.5,me.z):0;
  if(Math.abs(bal-enqF)>.004){enqF=bal;showEnq(bal)}
  var key=[at,curSec,title,intro,phone,planStep(1)==null,planStep(-1)==null].join('|');if(key===hudKey)return;hudKey=key;
  var pn=planStep(1),pp=planStep(-1),R=pn!=null?'On to '+STOPS[pn].label.replace(/<[^>]+>/g,''):'',Lb=pp!=null?'Back to '+STOPS[pp].label.replace(/<[^>]+>/g,''):'';
@@ -79,6 +79,7 @@ var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('g
   if(st.art!=null){var b=next||[{t:'Show me details',pri:1,go:function(){close();openArt(st.art)}}];if(TOUCH&&!tour)b.push({t:'See it on my wall',go:function(){close();viewOnWall(st.art)}});say(paintingLine(st.art),b,!!tour,i)}
   else if(last){if(tour)stopTour();close()}   // the balcony: the enquiry panel takes over, so he bows out quietly
   else if(i===0)say(GL(TOUCH?'george.walkp':'george.walkc'),next||[{t:'Got it',go:close}],!!tour,i)
+  else if(SECS[st.sec].kind==='balcony')say(GL('george.balcony'),next||[{t:'Thanks',go:close}],!!tour,i)
   else say(roomLine(st),next||[{t:'Thanks',go:close}],!!tour,i)}
  function menu(){var hh=hereHang(),here=hh?hh.k:null,b=[{t:'Take me on a tour',pri:1,go:tourFrom},{t:'Open the map',go:function(){close();openMap()}}];b.push({t:'How this gallery works',go:function(){intro(1)}},{t:'How do I buy a painting?',go:buy});
   if(TOUCH)b.push({t:'See a painting on my wall',go:function(){if(here!=null){close();viewOnWall(here)}else say(GL('george.wall'),[{t:'OK',go:close}])}});
@@ -141,7 +142,7 @@ var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('g
  function toFirst(){var h=firstHang();if(h&&hereHang()!==h&&!(glide&&tgtStop===h.stop))goStop(h.stop,{speed:3.4})}
  function steps(){var s=[],T=TOUCH;
   s.push({t:GL(T?'george.walkp':'george.walkc'),ring:function(){return null}});
-  s.push({t:GL('george.tourmap'),ring:function(){return['wfm','mapBtn'].map(function(id){return rectOf($(id))})}});
+  s.push({t:GL('george.tourmap',{n:String(EYES.length)}),ring:function(){return['wfm','mapBtn'].map(function(id){return rectOf($(id))})}});
   s.push({t:GL(T?'george.tourbp':'george.tourbc'),bar:1,ring:function(){return rectOf($('artBar'))},demo:toFirst});
   s.push({t:GL(T?'george.tourpaintp':'george.tourpaintc'),ring:function(){return glide?null:paintRect(firstHang())},demo:toFirst});
   s.push({t:GL('george.tourd'),ring:function(){return['music','navCol','navPr','navAbout'].map(function(id){return rectOf($(id))})}});
@@ -204,7 +205,7 @@ function planEyes(){var T=canvasTex(eyeCanvas()),saved=0;try{saved=+sessionStora
   else if(S.kind==='doors')p=[0,S.H-.17,S.z0-.06,Math.PI];else if(S.kind==='stars')p=[-2.7,6.3,S.z0-.06,Math.PI];else if(S.kind==='stairs')p=[W-.06,5.7,(S.z0+S.z1)/2,-Math.PI/2];
   else if(S.kind==='ripple')p=[W-1.7,1.32,S.z1+3.2,.64];else if(S.kind==='balcony')p=[2.6,3.9,S.z1-9.5,-.25];
   if(!p||EYES.length>=8)return;var i=EYES.length,m=artMat(T,{add:1,col:'#c9a2ff',glow:2.4}),q=new THREE.Mesh(QUAD,m),sz=S.open?.5:.3;q.renderOrder=3;
-  placeRigid(S.i,q,p[0],p[1],p[2],p[3],null,new THREE.Matrix4().makeScale(sz,sz,1));var e=q.matrix.elements,E={i:i,sec:S.i,x:p[0],z:p[2],m:m,c:new THREE.Vector3(e[12],e[13],e[14]),found:!!(saved>>i&1),r:sz*.75};EYES.push(E);if(E.found){eyesFound++;m.uniforms.uCol.value=c3('#ffd76a')}});
+  placeRigid(S.i,q,p[0],p[1],p[2],p[3],null,new THREE.Matrix4().makeScale(sz,sz,1));var e=q.matrix.elements,E={i:i,sec:S.i,x:p[0],y:p[1],z:p[2],m:m,c:new THREE.Vector3(e[12],e[13],e[14]),found:!!(saved>>i&1),r:sz*.75};EYES.push(E);if(E.found){eyesFound++;m.uniforms.uCol.value=c3('#ffd76a')}});
  eyeCount()}
 function eyeCount(){var e=$('eyes');if(!e)return;e.hidden=!EYES.length;e.querySelector('b').textContent=eyesFound+' / '+EYES.length;e.setAttribute('aria-label','Hidden eyes found: '+eyesFound+' of '+EYES.length);e.title='Little eyes are hidden around the gallery. Tap one when you spot it.'}
 function eyeFound(E){if(E.found)return;E.found=true;eyesFound++;E.m.uniforms.uCol.value=c3('#ffd76a');E.m.uniforms.uGlow.value=5;setTimeout(function(){E.m.uniforms.uGlow.value=2.4;dirty=3},900);eyeCount();dirty=3;
@@ -231,8 +232,8 @@ resize();addEventListener('resize',function(){mobile=Math.min(innerWidth,innerHe
 document.addEventListener('visibilitychange',function(){lastT=0;dirty=3});
 var fontReady=document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load('italic 500 118px "Cormorant Garamond"'),document.fonts.load('italic 600 72px "Cormorant Garamond"'),document.fonts.load('500 30px Jost'),document.fonts.load('600 44px Jost')]),new Promise(function(r){setTimeout(r,2500)})]).catch(function(){}):Promise.resolve();
 fontReady.then(function(){labelAll()});
-window.__world={me:me,Q:Q,SECS:SECS,HANGS:HANGS,STOPS:STOPS,EYES:EYES,state:function(){var h=hereHang();return{sec:curSec,kind:SECS[curSec]&&SECS[curSec].kind,x:+me.x.toFixed(2),z:+me.z.toFixed(2),yaw:+me.yaw.toFixed(2),at:h?h.k:null,gliding:!!glide,auto:!!auto,started:started,eyes:eyesFound,level:Q.level}},
- go:function(i){begin(true);jumpTo(STOPS[i])},set:function(o){for(var k in o)me[k]=o[k];glide=null;dirty=3},begin:begin,step:step,draw:function(){lastT=0;dirty=3;update(.016);R3.setRenderTarget(RT);R3.clear();R3.render(S3,C3);finish()},info:function(){return{calls:R3.info.render.calls,tris:R3.info.render.triangles,geoms:R3.info.memory.geometries,tex:R3.info.memory.textures,progs:R3.info.programs.length}}};
+window.__world={me:me,Q:Q,scene:S3,twist:function(){var m=0;for(var i=0;i<PN;i++)m=Math.max(m,PT[i]);return m},SECS:SECS,HANGS:HANGS,STOPS:STOPS,EYES:EYES,state:function(){var h=hereHang();return{sec:curSec,kind:SECS[curSec]&&SECS[curSec].kind,x:+me.x.toFixed(2),z:+me.z.toFixed(2),yaw:+me.yaw.toFixed(2),at:h?h.k:null,gliding:!!glide,auto:!!auto,started:started,eyes:eyesFound,level:Q.level}},
+ go:function(i){begin(true);jumpTo(STOPS[i])},set:function(o){for(var k in o)me[k]=o[k];glide=null;dirty=3},begin:begin,step:step,draw:function(){lastT=0;dirty=3;update(.016);R3.setRenderTarget(RT);R3.clear();R3.render(S3,C3);finish()},info:function(){R3.info.autoReset=false;R3.info.reset();update(.016);R3.setRenderTarget(RT);R3.clear();R3.render(S3,C3);var o={calls:R3.info.render.calls,tris:R3.info.render.triangles,geoms:R3.info.memory.geometries,tex:R3.info.memory.textures,progs:R3.info.programs.length};R3.info.autoReset=true;finish();return o}};
 showRooms(true);airUpdate();camUpdate();R3.setRenderTarget(RT);R3.clear();R3.render(S3,C3);finish();
 openDoors(function(){lastIn=performance.now();if(/^#art-/.test(location.hash))begin(true);else{document.documentElement.classList.add('ready');try{$('begin').focus({preventScroll:true})}catch(e){}}});
 requestAnimationFrame(frame);

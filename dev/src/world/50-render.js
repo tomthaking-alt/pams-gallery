@@ -69,14 +69,14 @@ function capCanvas(metal){var c=cnv(256,256),x=c.getContext('2d'),g;
   g=x.createRadialGradient(92,70,2,92,70,58);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.3,'rgba(255,250,235,.6)');g.addColorStop(1,'rgba(255,250,235,0)');x.fillStyle=g;x.fillRect(0,0,256,256)}
  var t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
 var CAPS=capCanvas(false),CAPM=capCanvas(true);
-var RIGV='attribute vec3 color;attribute float aMetal;uniform float uTwin,uCY,uSY;varying vec3 vC,vNv,vW;varying float vM,vD;varying vec2 vU;\n'+
- 'void main(){vU=uv;\n#ifdef VCOL\n vC=color;vM=aMetal;\n#else\n vC=vec3(1.);vM=0.;\n#endif\n vNv=normalize(normalMatrix*normal);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vD=uTwin*max(0.,uCY+position.y*uSY);gl_Position=projectionMatrix*viewMatrix*w;}';
-var RIGF='uniform sampler2D uCapS,uCapM,map;uniform float uFogD,uTwinK,uLight;uniform vec3 uFog,uTint;varying vec3 vC,vNv,vW;varying float vM,vD;varying vec2 vU;\n'+
- 'void main(){vec3 n=normalize(vNv);if(!gl_FrontFacing)n=-n;vec2 mc=n.xy*.48+.5;vec3 c=vC*mix(texture2D(uCapS,mc).rgb*1.25,texture2D(uCapM,mc).rgb*1.5,vM)*uLight;\n'+
+var RIGV='attribute vec3 color;attribute float aMetal;uniform float uTwin,uCY,uSY;varying vec3 vC,vNv,vW,vNo;varying float vM,vD;varying vec2 vU;\n'+
+ 'void main(){vU=uv;vNo=normal;\n#ifdef VCOL\n vC=color;vM=aMetal;\n#else\n vC=vec3(1.);vM=0.;\n#endif\n vNv=normalize(normalMatrix*normal);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vD=uTwin*max(0.,uCY+position.y*uSY);gl_Position=projectionMatrix*viewMatrix*w;}';
+var RIGF='uniform sampler2D uCapS,uCapM,map;uniform float uFogD,uTwinK,uLight;uniform vec3 uFog,uTint,uLd;varying vec3 vC,vNv,vW,vNo;varying float vM,vD;varying vec2 vU;\n'+
+ 'void main(){vec3 n=normalize(vNv);if(!gl_FrontFacing)n=-n;vec2 mc=n.xy*.48+.5;vec3 no=normalize(vNo);if(!gl_FrontFacing)no=-no;float tl=clamp(dot(no,uLd),0.,1.);vec3 c=vC*mix(texture2D(uCapS,mc).rgb*1.25,texture2D(uCapM,mc).rgb*1.5,vM)*uLight*(.46+.8*tl);\n'+
  '#ifdef MAP\n c*=texture2D(map,vU).rgb;\n#endif\n'+
  ' if(vD>0.)c=mix(c,uTint,clamp(vD*uTwinK,0.,.92));float fg=1.-exp(-length(vW-cameraPosition)*uFogD);gl_FragColor=vec4(mix(c,uFog,fg),1.);}';
 function rigidMat(o){o=o||{};var D={};if(o.vcol)D.VCOL='';if(o.map)D.MAP='';
- return new THREE.ShaderMaterial({uniforms:{uCapS:{value:CAPS},uCapM:{value:CAPM},map:{value:o.map||null},uFog:G.uFog,uFogD:G.uFogD,uTint:G.uTint,uTwinK:G.uTwinK,uLight:{value:o.light||1},uTwin:{value:0},uCY:{value:0},uSY:{value:1}},defines:D,vertexShader:RIGV,fragmentShader:RIGF,side:THREE.DoubleSide})}
+ return new THREE.ShaderMaterial({uniforms:{uCapS:{value:CAPS},uCapM:{value:CAPM},map:{value:o.map||null},uFog:G.uFog,uFogD:G.uFogD,uTint:G.uTint,uTwinK:G.uTwinK,uLight:{value:o.light||1},uLd:{value:new THREE.Vector3().fromArray(o.ld||[0,.64,.77]).normalize()},uTwin:{value:0},uCY:{value:0},uSY:{value:1}},defines:D,vertexShader:RIGV,fragmentShader:RIGF,side:THREE.DoubleSide})}
 /* paintings, plaques and signs: a picture shown as it is. ADD = drawn as light (signs); the picture's own colours otherwise */
 var ARTV='uniform float uTwin,uCY,uSY;varying vec2 vU;varying vec3 vW;varying float vD;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vD=uTwin*max(0.,uCY+position.y*uSY);gl_Position=projectionMatrix*viewMatrix*w;}';
 var ARTF='uniform sampler2D map;uniform float uFogD,uTwinK,uGlow,uOn;uniform vec3 uFog,uTint,uCol;varying vec2 vU;varying vec3 vW;varying float vD;\n'+
@@ -136,9 +136,10 @@ var FRAMEM=null,ARTTEX={},PLQ=[];
 function artTex(k){if(ARTTEX[k])return ARTTEX[k];var p=ART[k],t=new THREE.Texture();t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(8,R3.capabilities.getMaxAnisotropy());t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;
  var T={tex:t,ok:false,users:[]};ARTTEX[k]=T;
  function use(src){t.image=src;t.needsUpdate=true;T.ok=true;T.users.forEach(function(m){m.uniforms.uOn.value=1});dirty=3}
- if(p.img){var im=new Image();im.decoding='async';im.onload=function(){var mx=mobile||LITE?1280:2048,s=Math.min(1,mx/Math.max(im.naturalWidth,im.naturalHeight));
-   if(s<1){var c=cnv(Math.round(im.naturalWidth*s),Math.round(im.naturalHeight*s));c.getContext('2d').drawImage(im,0,0,c.width,c.height);use(c)}else use(im)};im.src=p.img}
- else use(paintFor(k));
+ T.load=function(){if(T.asked)return;T.asked=true;
+  if(p.img){var im=new Image();im.decoding='async';im.onload=function(){var mx=mobile||LITE?1280:2048,s=Math.min(1,mx/Math.max(im.naturalWidth,im.naturalHeight));
+    if(s<1){var c=cnv(Math.round(im.naturalWidth*s),Math.round(im.naturalHeight*s));c.getContext('2d').drawImage(im,0,0,c.width,c.height);use(c)}else use(im)};im.src=p.img}
+  else use(paintFor(k))};
  return T}
 /* the veil over a frame whose painting is still in the studio */
 function soonCanvas(){return textCanvas(512,720,function(x,W,H){var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#2a2140');g.addColorStop(1,'#120d22');x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -146,13 +147,13 @@ function soonCanvas(){return textCanvas(512,720,function(x,W,H){var g=x.createLi
  x.fillStyle='#e9ddff';x.textAlign='center';x.font='italic 500 58px "Cormorant Garamond",Georgia,serif';x.fillText('In the studio',W/2,H/2-8);x.font='400 24px Jost,Helvetica,Arial,sans-serif';x.fillStyle='#bfb2dc';x.fillText('COMING SOON',W/2,H/2+38)})}
 var SLABS={twist:'#17122b',cloud:'#f7f7fc',doors:'#f3ead2',stars:'#0f0b22',stairs:'#f4f1fa',ripple:null};
 function hangAll(){FRAMEM=FRAMEM||rigidMat({vcol:1});var FRAMET=twinMatOf(FRAMEM,CY,1),soonT=null;
- HANGS.forEach(function(h){var S=SECS[h.sec],p=h.soon?null:ART[h.k],P=frameParts(h.soon?'gothic':frameOf(p),h.w,h.h),sc=SLABS[S.kind],pq=!(mobile&&innerHeight>innerWidth),slab=sc?[h.ow+.56+(pq?.56:0),h.oh+.56,sc,pq?.28:0]:null;
+ HANGS.forEach(function(h){var S=SECS[h.sec],p=h.soon?null:ART[h.k],P=frameParts(h.soon?'gothic':frameOf(p),h.w,h.h),sc=SLABS[S.kind],pq=!h.soon&&!(mobile&&innerHeight>innerWidth),slab=sc?[h.ow+.56+(pq?.56:0),h.oh+.56,sc,pq?.28:0]:null;
   var x=h.side*(S.W-(slab?.065:.004)),ry=h.side>0?-Math.PI/2:Math.PI/2;placeRigid(h.sec,new THREE.Mesh(frameGeo(P,slab),FRAMEM),x,CY,h.z,ry,FRAMET);
   var T=h.soon?null:artTex(h.k),am=artMat(h.soon?(soonT=soonT||canvasTex(soonCanvas())):T.tex,{on:h.soon||T.ok?1:0,col:p?p.bg:'#1a1430'});if(T)T.users.push(am);
   var L=new THREE.Matrix4().makeTranslation(0,0,P.z).multiply(_m4b.makeScale(h.w,h.h,1)),q=placeRigid(h.sec,new THREE.Mesh(QUAD,am),x,CY,h.z,ry,twinMatOf(am,CY,h.h),L);
   // where it is in the world, for pointing at it and for King George
   var e=q.matrix.elements;h.c=new THREE.Vector3(e[12],e[13],e[14]);h.ax=new THREE.Vector3(e[0],e[1],e[2]).normalize();h.ay=new THREE.Vector3(e[4],e[5],e[6]).normalize();h.n=new THREE.Vector3(e[8],e[9],e[10]).normalize();
-  h.hw=h.ow/2;h.hh=h.oh/2;h.x=x;h.ry=ry})}
+  h.hw=h.ow/2;h.hh=h.oh/2;h.x=x;h.ry=ry;h.T=T;h.tris=P.parts.reduce(function(t,q){return t+q.v.length/24},0)})}
 function plaqueCanvas(p){var k=mobile||LITE?.4:.55;return textCanvas(Math.round(1280*k),Math.round(720*k),function(x){x.scale(2*k,2*k);var W=640,H=360;x.fillStyle='#17122b';x.fillRect(0,0,W,H);x.strokeStyle='rgba(217,191,144,.75)';x.lineWidth=3;x.strokeRect(9,9,W-18,H-18);x.fillStyle='#f6f0ff';
  x.font='italic 600 72px "Cormorant Garamond",Georgia,serif';wrapLines(x,p.t,W-70).slice(0,2).forEach(function(l,i){x.fillText(l,38,92+i*68)});
  x.font='400 40px Jost,Helvetica,Arial,sans-serif';x.fillStyle='#d6cbe8';x.fillText(p.m||'',40,H-104);
@@ -173,7 +174,7 @@ function loadModel(name){var im=new Image();return Promise.all([fetch('/lib/'+na
   var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setIndex(new THREE.BufferAttribute(new Uint16Array(I),1));
   var sm_=mobile||LITE?Math.min(1,1024/Math.max(im.naturalWidth,im.naturalHeight)):1,c=cnv(Math.round(im.naturalWidth*sm_),Math.round(im.naturalHeight*sm_));c.getContext('2d').drawImage(im,0,0,c.width,c.height);var t=canvasTex(c);t.flipY=false;
   return{g:g,lo:lo,hi:hi,tex:t}})}
-function statuesAll(){RIGID.forEach(function(r){if(r.kind!=='statue')return;loadModel(r.name).then(function(G_){var k=r.tall/(G_.hi[1]-G_.lo[1]),m=rigidMat({map:G_.tex,light:1.25});
+function statuesAll(){RIGID.forEach(function(r){if(r.kind!=='statue')return;loadModel(r.name).then(function(G_){var k=r.tall/(G_.hi[1]-G_.lo[1]),m=rigidMat({map:G_.tex,light:1.2,ld:[.62,.7,.2]});
   // centre it, stand it on its pedestal, size it, and turn it to face the visitor (the model faces +x)
   var L=new THREE.Matrix4().makeScale(k,k,k).multiply(_m4.makeRotationY(-Math.PI/2)).multiply(_m4b.makeTranslation(-(G_.lo[0]+G_.hi[0])/2,-G_.lo[1],-(G_.lo[2]+G_.hi[2])/2));
   placeRigid(r.sec,new THREE.Mesh(G_.g,m),r.x,r.y,r.z,r.ry,twinMatOf(m,r.y,k),L);showRooms(true);dirty=3}).catch(function(){})})}
@@ -194,7 +195,7 @@ function fs(mat_,target){FSQ.material=mat_;R3.setRenderTarget(target||null);R3.r
 function resize(){var w=Math.max(2,Math.floor(innerWidth*Q.dpr)),h=Math.max(2,Math.floor(innerHeight*Q.dpr));R3.setPixelRatio(1);R3.setSize(w,h,false);
  if(RT)RT.dispose();BD.concat(BU).forEach(function(r){r.dispose()});BD=[];BU=[];RT=mkRT(w,h,Q.samples,true);
  if(Q.bloom){var bw=w>>1,bh=h>>1;for(var i=0;i<5&&bw>8&&bh>8;i++){BD.push(mkRT(bw,bh,0,false));if(i)BU.push(mkRT(bw<<1,bh<<1,0,false));bw>>=1;bh>>=1}}
- var as=innerWidth/Math.max(1,innerHeight);C3.fov=fovFor(as)*180/Math.PI;C3.aspect=as;C3.updateProjectionMatrix();dirty=3}
+ var as=innerWidth/Math.max(1,innerHeight);C3.fov=fovFor(as)*180/Math.PI;C3.aspect=as;C3.updateProjectionMatrix();MOTE.material.uniforms.uPx.value=h/900*1.6;dirty=3}
 var FADE=1;
 /* the bright parts of the picture are shrunk step by step (each step spreads them wider), then added back together: that is the glow */
 function finish(){var n=BD.length,i;
@@ -204,3 +205,15 @@ function finish(){var n=BD.length,i;
   M_OUT.uniforms.b.value=cur.texture;M_OUT.uniforms.uB.value=.25}
  else{M_OUT.uniforms.b.value=RT.texture;M_OUT.uniforms.uB.value=0}
  M_OUT.uniforms.t.value=RT.texture;M_OUT.uniforms.uFade.value=FADE;fs(M_OUT,null)}
+
+/* ---------- motes: specks of light drifting in the air around you, like fireflies ----------
+   A few hundred points that live in a box round the visitor and wrap round its edges, so there are always some near. They ride
+   on the ribbon with you (so they stay level in the Twisting Hall). col and amount change with the room. */
+var MOTE=(function(){var N=mobile||LOWGPU?140:320,p=new Float32Array(N*3),s=new Float32Array(N);for(var i=0;i<N;i++){p[i*3]=rnd();p[i*3+1]=rnd();p[i*3+2]=rnd();s[i]=rnd()}
+ var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('aS',new THREE.BufferAttribute(s,1));g.boundingSphere=new THREE.Sphere(new THREE.Vector3(),1e5);
+ var m=new THREE.ShaderMaterial({uniforms:{uTime:G.uTime,uO:{value:new THREE.Vector3()},uCol:{value:new THREE.Vector3(1,.8,1)},uK:{value:1},uPx:{value:1}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  vertexShader:'attribute float aS;uniform float uTime,uPx;uniform vec3 uO;varying float vA;const vec3 B=vec3(14.,4.6,18.);\n'+
+   'void main(){vec3 q=position*B+vec3(sin(uTime*.11+aS*40.)*.6,uTime*(.02+aS*.05),cos(uTime*.09+aS*31.)*.6);q=mod(q-uO,B)-B*.5+uO;q.y=mod(position.y*B.y+uTime*(.02+aS*.05),B.y)+.15;\n'+
+   ' vec4 mv=viewMatrix*modelMatrix*vec4(q,1.);gl_Position=projectionMatrix*mv;float d=-mv.z;vA=smoothstep(.4,1.6,d)*(1.-smoothstep(6.,9.,d))*(.45+.55*sin(uTime*(.7+aS*2.)+aS*50.));gl_PointSize=uPx*(3.+aS*5.)/max(d,.5);}',
+  fragmentShader:'uniform vec3 uCol;uniform float uK;varying float vA;void main(){vec2 c=gl_PointCoord-.5;float r=length(c);float a=smoothstep(.5,0.,r);gl_FragColor=vec4(uCol*uK*a*a*vA*1.6,1.);}'});
+ var x=new THREE.Points(g,m);x.frustumCulled=false;x.matrixAutoUpdate=false;x.renderOrder=4;S3.add(x);return x})();

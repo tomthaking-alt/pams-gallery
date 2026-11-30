@@ -1,6 +1,26 @@
-# Pam's Gallery: where things stand (9 November 2026)
+# Pam's Gallery: where things stand (30 November 2026)
 
-## What the site does today (all live at itsamepameo.com)
+## The surreal world (branch `surreal-world`: a preview, not yet live)
+
+Pam asked for the gallery to look and navigate like pamsaviary.com, in a surreal style taken from her Pinterest board
+"Art exhibition": above all a trippy twisting hallway and a glossy, faintly mirrored floor. King George and every shop
+feature stay. The branch replaces the Greek hall with a walk-around world:
+
+- **The walk**: the Courtyard (a rainbow door on a mirror lake) → the Twisting Hall (this month's favourites) → one room per
+  collection (the Cloud Room, the Hall of Doors, the Starlit Arches, the Stair Room, the Ripple Room, then round again) →
+  the Balcony (enquiries, under the moon). Rooms are made from the catalogue, so new works and collections appear by themselves.
+- **Getting about**: Begin; drag to look; W A S D or arrow keys; click or tap the floor; press and hold on a phone; the mouse
+  wheel; Walk for me; the Map; previous / next; King George's tour.
+- **Also new**: eight little hidden eyes to find (just for fun), specks of light in the air, room names hanging in the air.
+- **Unchanged**: the price bar, painting windows, zoom, View on your wall, enquiries, offers, auctions, prints, commissions,
+  accounts and early access, the dashboard, the plain pages (`/works`, `/art/…`), the fallback for browsers without 3D.
+- **Checked**: 37 browser checks (`dev/test/ui/world.py`) and the server tests pass on the local copy.
+- **Not done yet / to decide with Pam**: her look at the preview on her own phone and computer; real-device speed on an older
+  phone; whether to keep the hidden eyes; wording of King George's new lines (Dashboard → Site text); the phones' AR models
+  and the share picture still show the earlier look.
+- **To put it live**: merge `surreal-world` into `main` (Vercel publishes `main`). To go back: revert that merge.
+
+## What the site does today (live at itsamepameo.com: the earlier gallery, until the world above is approved)
 
 **For visitors**
 - A walk-through 3D gallery: sunlit Greek halls, an opening film, King George the guide bird and a balcony.

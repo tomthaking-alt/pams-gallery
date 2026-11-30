@@ -30,16 +30,21 @@ function frameM(z0,M){M=M||new THREE.Matrix4();warp(0,0,z0,_w3,0);warpDir(1,0,0,
  M.set(_wa[0],_wb[0],_wc[0],_w3[0]-_wc[0]*z0, _wa[1],_wb[1],_wc[1],_w3[1]-_wc[1]*z0, _wa[2],_wb[2],_wc[2],_w3[2]-_wc[2]*z0, 0,0,0,1);return M}
 
 /* ---------- triangles: cut finely enough to bend smoothly and to hold soft light ----------
-   Any side longer than maxLen is halved, again and again. A side is cut at its middle whichever triangle it belongs to, so
-   neighbouring triangles always meet exactly. */
-function subdivide(v,maxLen){var out=[],m2=maxLen*maxLen,st=[];
- function d2(a,b){var x=v2[a]-v2[b],y=v2[a+1]-v2[b+1],z=v2[a+2]-v2[b+2];return x*x+y*y+z*z}
- var v2=Array.prototype.slice.call(v),i;   // grows as new corners are added
- function mid(a,b){var o=v2.length;for(var k=0;k<8;k++)v2.push((v2[a+k]+v2[b+k])/2);var l=Math.hypot(v2[o+3],v2[o+4],v2[o+5])||1;v2[o+3]/=l;v2[o+4]/=l;v2[o+5]/=l;return o}
- for(i=0;i<v.length;i+=24)st.push(i,i+8,i+16);
- while(st.length){var c=st.pop(),b=st.pop(),a=st.pop(),ab=d2(a,b),bc=d2(b,c),ca=d2(c,a),mx=Math.max(ab,bc,ca);
-  if(mx<=m2){for(var k=0;k<8;k++)out.push(v2[a+k]);for(k=0;k<8;k++)out.push(v2[b+k]);for(k=0;k<8;k++)out.push(v2[c+k]);continue}
-  var m;if(mx===ab){m=mid(a,b);st.push(a,m,c,m,b,c)}else if(mx===bc){m=mid(b,c);st.push(a,b,m,a,m,c)}else{m=mid(c,a);st.push(a,b,m,m,b,c)}}
+   Every triangle is sliced along a grid: every dz metres along the walk (so a hall can bend and twist smoothly) and every dxy
+   metres across and up (so pools of light have somewhere to live). Slicing on a fixed grid means neighbouring triangles are
+   always cut at the same places, so no cracks open between them, and long thin things (a line of light) stay cheap. */
+function slicePoly(P,ax,val,A,Bv){var n=P.length,E=1e-6;for(var i=0;i<n;i++){var a=P[i],b=P[(i+1)%n],da=a[ax]-val,db=b[ax]-val;
+  if(da<=E)A.push(a);if(da>=-E)Bv.push(a);
+  if((da<-E&&db>E)||(da>E&&db<-E)){var t=da/(da-db),m=[0,0,0,0,0,0,0,0];for(var k=0;k<8;k++)m[k]=a[k]+(b[k]-a[k])*t;var l=Math.hypot(m[3],m[4],m[5])||1;m[3]/=l;m[4]/=l;m[5]/=l;A.push(m);Bv.push(m)}}}
+function sliceAll(L,ax,step){var out=[];for(var q=0;q<L.length;q++){var P=L[q],mn=1e9,mx=-1e9,i;for(i=0;i<P.length;i++){mn=Math.min(mn,P[i][ax]);mx=Math.max(mx,P[i][ax])}
+  var k0=Math.floor(mn/step+1e-4)+1,k1=Math.ceil(mx/step-1e-4)-1,rest=P;
+  for(var k=k0;k<=k1&&rest.length>=3;k++){var A=[],Bv=[];slicePoly(rest,ax,k*step,A,Bv);if(A.length>=3)out.push(A);rest=Bv}
+  if(rest.length>=3)out.push(rest)}return out}
+function subdivide(v,dz,dxy){var L=[],i,k;for(i=0;i<v.length;i+=24)L.push([v.slice(i,i+8),v.slice(i+8,i+16),v.slice(i+16,i+24)]);
+ L=sliceAll(L,2,dz);if(dxy){L=sliceAll(L,0,dxy);L=sliceAll(L,1,dxy)}
+ var out=[];for(i=0;i<L.length;i++){var P=L[i];for(k=1;k<P.length-1;k++){var a=P[0],b=P[k],c=P[k+1];
+   var ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],wx=c[0]-a[0],wy=c[1]-a[1],wz=c[2]-a[2],cx=uy*wz-uz*wy,cy=uz*wx-ux*wz,cz=ux*wy-uy*wx;if(cx*cx+cy*cy+cz*cz<1e-14)continue;   // (a sliver with no area)
+   for(var j=0;j<8;j++)out.push(a[j]);for(j=0;j<8;j++)out.push(b[j]);for(j=0;j<8;j++)out.push(c[j])}}
  return out}
 
 /* ---------- light, worked out once per room ----------
@@ -54,7 +59,7 @@ function Lset(amb){return{amb:amb,pts:[],add:function(p,c,r,spot){this.pts.push(
 
 /* one material's triangles, as they lie on the ribbon -> bent world triangles ready to draw, plus their upside-down twin under the
    floor. Returns {pos,nor,uv,lit,dep} (and the same again in .twin). dep = how far under the floor a twin's point is (0 above it). */
-function emit(v,L,o){o=o||{};var src=o.big?v:subdivide(v,o.maxLen||.7),n=src.length/8,pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2),lit=new Float32Array(n*3),dep=new Float32Array(n),T=null;
+function emit(v,L,o){o=o||{};var src=o.big?v:subdivide(v,o.dz||1.5,o.dxy||1.5),n=src.length/8,pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2),lit=new Float32Array(n*3),dep=new Float32Array(n),T=null;
  if(o.twin!==false)T={pos:new Float32Array(n*3),nor:new Float32Array(n*3),uv:uv,lit:lit,dep:new Float32Array(n)};
  for(var i=0;i<n;i++){var q=i*8,x=src[q],y=src[q+1],z=src[q+2],nx=src[q+3],ny=src[q+4],nz=src[q+5];
   warp(x,y,z,pos,i*3);warpDir(nx,ny,nz,z,nor,i*3);uv[i*2]=src[q+6];uv[i*2+1]=src[q+7];
