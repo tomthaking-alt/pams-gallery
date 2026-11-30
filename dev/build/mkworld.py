@@ -14,4 +14,11 @@ s = s.replace('/*__WORLD__*/', world)
 assert s.count('</head>') == 1
 s = s.replace('</head>', '<script type="module">import * as T from "/lib/three-r160.module.min.js";window.THREE=T;dispatchEvent(new Event("three-ready"))</script>\n</head>')
 open(out, 'w').write(s)
+# every script in the page must at least read as JavaScript (a slip in the master page would otherwise only show in a browser)
+import re, subprocess, tempfile
+for m in re.finditer(r'<script(?![^>]*\bsrc=)([^>]*)>(.*?)</script>', s, re.S):
+    if 'ld+json' in m.group(1): continue
+    with tempfile.NamedTemporaryFile('w', suffix='.mjs' if 'module' in m.group(1) else '.js', delete=False) as f: f.write(m.group(2))
+    r = subprocess.run(['node', '--check', f.name], capture_output=True, text=True); os.unlink(f.name)
+    assert r.returncode == 0, 'a script in the page does not parse:\n' + r.stderr[:600]
 print('world: %d files, %d KB' % (len(files), len(world) // 1024))

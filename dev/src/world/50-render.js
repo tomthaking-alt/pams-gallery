@@ -3,7 +3,7 @@
    glow is spread a little and the result is put on the screen (finish(), at the end). Paintings are drawn in their true
    colours, untouched by any of it. */
 var R3;try{R3=new THREE.WebGLRenderer({canvas:canvas,antialias:false,alpha:false,depth:true,stencil:false,powerPreference:'high-performance'})}catch(e){fallback();return}
-if(!R3.capabilities.isWebGL2||!R3.getContext().getExtension('EXT_color_buffer_float')){fallback();return}
+if(!R3.capabilities.isWebGL2||!(R3.getContext().getExtension('EXT_color_buffer_float')||R3.getContext().getExtension('EXT_color_buffer_half_float'))){fallback();return}
 R3.outputColorSpace=THREE.LinearSRGBColorSpace;R3.toneMapping=THREE.NoToneMapping;R3.autoClear=true;R3.setClearColor(0x000000,1);R3.debug.checkShaderErrors=/[?&]debug/.test(location.search);
 var GPU='';try{var dri=R3.getContext().getExtension('WEBGL_debug_renderer_info');GPU=dri?String(R3.getContext().getParameter(dri.UNMASKED_RENDERER_WEBGL)):''}catch(e){}
 var LOWGPU=/[?&]q=high/.test(location.search)?false:/[?&]q=low/.test(location.search)||/Intel|Mali-(T\d+|G[1-6]\d\b)|Adreno[^\d]*[3-5]\d\d|PowerVR|SwiftShader|llvmpipe|Software/i.test(GPU)&&!/Iris\(R\) Xe|Arc/i.test(GPU);
@@ -192,7 +192,7 @@ var M_BRIGHT=fsMat('uniform sampler2D t;varying vec2 vU;void main(){vec3 c=min(t
   ' c+=(h(vU*917.+fract(uTime))-.5)/255.;gl_FragColor=vec4(c*uFade,1.);}',{t:{value:null},b:{value:null},uB:{value:.25},uFade:{value:1},uTime:G.uTime});
 function mkRT(w,h,samples,depth){var r=new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType,format:THREE.RGBAFormat,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:!!depth,samples:samples||0});r.texture.colorSpace=LIN;return r}
 function fs(mat_,target){FSQ.material=mat_;R3.setRenderTarget(target||null);R3.render(FSC,FCAM)}
-function resize(){var w=Math.max(2,Math.floor(innerWidth*Q.dpr)),h=Math.max(2,Math.floor(innerHeight*Q.dpr));R3.setPixelRatio(1);R3.setSize(w,h,false);
+function resize(){var cap=Math.sqrt((mobile?2.4e6:4.4e6)/Math.max(1,innerWidth*innerHeight)),d=Math.min(Q.dpr,Math.max(.75,cap)),w=Math.max(2,Math.floor(innerWidth*d)),h=Math.max(2,Math.floor(innerHeight*d));   // never more dots than a large screen needs, however big the windowR3.setPixelRatio(1);R3.setSize(w,h,false);
  if(RT)RT.dispose();BD.concat(BU).forEach(function(r){r.dispose()});BD=[];BU=[];RT=mkRT(w,h,Q.samples,true);
  if(Q.bloom){var bw=w>>1,bh=h>>1;for(var i=0;i<5&&bw>8&&bh>8;i++){BD.push(mkRT(bw,bh,0,false));if(i)BU.push(mkRT(bw<<1,bh<<1,0,false));bw>>=1;bh>>=1}}
  var as=innerWidth/Math.max(1,innerHeight);C3.fov=fovFor(as)*180/Math.PI;C3.aspect=as;C3.updateProjectionMatrix();MOTE.material.uniforms.uPx.value=h/900*1.6;dirty=3}
