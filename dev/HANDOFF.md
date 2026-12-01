@@ -1,4 +1,4 @@
-# Pam's Gallery: where things stand (30 November 2026)
+# Pam's Gallery: where things stand (1 December 2026)
 
 ## The surreal world (branch `surreal-world`: a preview, not yet live)
 
@@ -9,15 +9,34 @@ feature stay. The branch replaces the Greek hall with a walk-around world:
 - **The walk**: the Courtyard (a rainbow door on a mirror lake) → the Twisting Hall (this month's favourites) → one room per
   collection (the Cloud Room, the Hall of Doors, the Starlit Arches, the Stair Room, the Ripple Room, then round again) →
   the Balcony (enquiries, under the moon). Rooms are made from the catalogue, so new works and collections appear by themselves.
-- **Getting about**: Begin; drag to look; W A S D or arrow keys; click or tap the floor; press and hold on a phone; the mouse
-  wheel; Walk for me; the Map; previous / next; King George's tour.
+- **Getting about**: Begin; W A S D or arrow keys (Shift to hurry); the on-screen joystick, on computers and phones; drag to
+  look; click or tap the floor; Walk for me; the Map; previous / next; King George's tour. Everything walks faster than in the
+  first preview, and the mouse wheel no longer walks (Pam's request, 1 December).
+- **Second round (1 December, Pam's requests)**:
+  - *No frames*: paintings hang as bare canvases. The frames remain in 'View on your wall', on the plain pages and in the
+    dashboard's chooser; ask Pam whether she wants them gone there too.
+  - *The showcase*: walk past a painting and the camera turns to it, glides in and holds, with dark bars top and bottom and
+    the painting's sharpest picture; a fresh key press walks on. Once per painting per visit (ask Pam if she wants it every
+    time). Never for visitors who ask for less motion.
+  - *The welcome to the realm*: on a first visit King George greets the "traveller" to Pameo, "the realm between waking and
+    dreaming" (a name Claude made up at Pam's request: it is the first box under Site text → King George — the welcome to the
+    realm), and teaches the controls a step at a time, aloud. E inspects a painting, Z opens its close-up, T calls him.
+  - *His voice*: the visitor's browser reads his words aloud; a speaker button turns it off. How he sounds depends on the
+    visitor's device (a deep British voice is chosen where there is one).
+  - *Questions (AI)*: built and tested against a pretend AI, but **switched off until Pam adds `ANTHROPIC_API_KEY` in
+    Vercel**. Then a question box (and a microphone button, where the browser can listen) appears in his bubble. He answers
+    only from the catalogue and her confirmed buying details, in a sentence or three, and can offer buttons (take me to a
+    painting, enquire, map, …). Nothing asked is stored; a daily ceiling (400 questions unless `GEORGE_DAILY_MAX` is set)
+    caps the cost. The Privacy page explains it by itself once the key is there. Not yet tried with the real AI service.
 - **Also new**: eight little hidden eyes to find (just for fun), specks of light in the air, room names hanging in the air.
 - **Unchanged**: the price bar, painting windows, zoom, View on your wall, enquiries, offers, auctions, prints, commissions,
   accounts and early access, the dashboard, the plain pages (`/works`, `/art/…`), the fallback for browsers without 3D.
-- **Checked**: 37 browser checks (`dev/test/ui/world.py`) and the server tests pass on the local copy.
-- **Not done yet / to decide with Pam**: her look at the preview on her own phone and computer; real-device speed on an older
-  phone; whether to keep the hidden eyes; wording of King George's new lines (Dashboard → Site text); the phones' AR models
-  and the share picture still show the earlier look.
+- **Checked**: the browser checks (`dev/test/ui/world.py`), King George's questions (`dev/test/george.js`) and the server
+  tests pass on the local copy.
+- **Not done yet / to decide with Pam**: her look at the preview on her own phone and computer (walking speed, the feel of
+  the joystick and the showcase, and how King George sounds, can only be judged on a real device); real-device speed on an
+  older phone; whether to keep the hidden eyes; the realm's name and the wording of King George's lines (Dashboard → Site
+  text); whether to switch his questions on; the phones' AR models and the share picture still show the earlier look.
 - **To put it live**: merge `surreal-world` into `main` (Vercel publishes `main`). To go back: revert that merge.
 
 ## What the site does today (live at itsamepameo.com: the earlier gallery, until the world above is approved)
@@ -57,6 +76,8 @@ feature stay. The branch replaces the Greek hall with a walk-around world:
 2. Check the buying details Claude filled in as placeholders (Settings → Buying & delivery). Most important:
    the certificate of authenticity. There is a printable certificate template in her Claude artifacts.
 3. Switch on email in Vercel (`RESEND_API_KEY` + `MAIL_FROM`), and Stripe (`STRIPE_SECRET_KEY`) for card payments.
+   To let visitors ask King George questions: make an Anthropic account at platform.claude.com, add a little credit, create
+   an API key, and add it in Vercel as `ANTHROPIC_API_KEY` (then redeploy). It is pay-as-you-go: a fraction of a penny a question.
 4. Read the Privacy page once (it was written as a draft).
 5. Optional: add a site credit (Site text → About this site), and real testimonials and press when she has them.
 

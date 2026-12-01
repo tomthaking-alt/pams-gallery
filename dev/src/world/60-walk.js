@@ -1,7 +1,9 @@
 /* ---------- walking and looking ----------
    me = where the visitor stands on the ribbon (x across, z along) and where they look (yaw = turned left of straight ahead,
-   pitch = up). Drag to look; W A S D or the arrow keys to walk; tap or click the floor to walk there, a painting to walk up to
-   it; on a phone, press and hold to keep walking. glide = a walk the gallery is doing for you (to a painting, on a tour). */
+   pitch = up). Drag to look; W A S D, the arrow keys or the joystick in the corner (62-stick.js) to walk, Shift to hurry; tap or
+   click the floor to walk there, a painting to walk up to it. E opens the painting you are standing at (or walks you to the
+   nearest one), Z its close-up. glide = a walk the gallery is doing for you (to a painting, on a tour, or the showcase in
+   64-show.js). The mouse wheel does not walk (Pam's choice, December 2026). */
 var me={x:0,z:-6,yaw:0,pitch:0},vel={f:0,s:0},dirty=3,NOWS=0,glide=null,keys={},lastIn=performance.now(),bobT=0,started=false;
 var ZMAX=0,ZMIN=0;
 function covered(){return !col.hidden||!prs.hidden||anyPage()||(window.INTRO&&INTRO.up)||!!document.querySelector('dialog[open]')||(window.wallEl&&!wallEl.hidden)||!$('lost').hidden}   // a page, a window, the wall view or the opening covers the 3D
@@ -17,9 +19,10 @@ function tryMove(dx,dz){var nx=me.x+dx,nz=clamp(me.z+dz,ZMIN,ZMAX),l=limAt(nz),i
 function limSoft(z){var l=limAt(z);for(var d=.25;d<=2;d+=.25)l=Math.min(l,limAt(z+d)+d*1.15,limAt(z-d)+d*1.15);return l}
 function nearAng(a,ref){while(a-ref>Math.PI)a-=Math.PI*2;while(ref-a>Math.PI)a+=Math.PI*2;return a}
 /* walk there for the visitor. b = {x,z,yaw,pitch}; o.then runs on arrival; o.turn=false keeps looking the way you already are */
-function goTo(b,o){o=o||{};var d=Math.hypot(b.x-me.x,b.z-me.z),ty=d>.4?Math.atan2(-(b.x-me.x),-(b.z-me.z)):me.yaw;
- var a={x:me.x,z:me.z,yaw:me.yaw,pitch:me.pitch},yb=b.yaw==null?ty:b.yaw,dur=reduce?0:o.dur||clamp(d/(o.speed||3.1)+.5,.9,9);
- glide={a:a,b:{x:b.x,z:b.z,yaw:yb,pitch:b.pitch||0},ty:nearAng(ty,a.yaw),far:d>3.2,t0:NOWS,dur:dur,then:o.then||null};glide.b.yaw=nearAng(yb,glide.far?glide.ty:a.yaw);dirty=3}
+/* (o.direct = turn straight to it, without first looking where you are going; o.keep = this walk belongs to the showcase) */
+function goTo(b,o){o=o||{};if(!o.keep)showEnd(true);turnBack=null;var d=Math.hypot(b.x-me.x,b.z-me.z),ty=d>.4?Math.atan2(-(b.x-me.x),-(b.z-me.z)):me.yaw;
+ var a={x:me.x,z:me.z,yaw:me.yaw,pitch:me.pitch},yb=b.yaw==null?ty:b.yaw,dur=reduce?0:o.dur||clamp(d/(o.speed||5.2)+.45,.7,6.5);
+ glide={a:a,b:{x:b.x,z:b.z,yaw:yb,pitch:b.pitch||0},ty:nearAng(ty,a.yaw),far:!o.direct&&d>3.2,t0:NOWS,dur:dur,then:o.then||null};glide.b.yaw=nearAng(yb,glide.far?glide.ty:a.yaw);dirty=3}
 function stopGlide(){glide=null}
 function glideStep(){var g=glide,t=g.dur?clamp((NOWS-g.t0)/g.dur,0,1):1,e=ease(t),x=mix(g.a.x,g.b.x,e),z=mix(g.a.z,g.b.z,e),l=limSoft(z);
  x=t<1?clamp(x,-l,l):g.b.x;if(t<1)for(var i=0;i<SOLIDS.length;i++){var s=SOLIDS[i],ex=x-s.x,ez=z-s.z,d=Math.hypot(ex,ez),r=s.r+.3;if(d<r&&d>1e-4){x=s.x+ex/d*r;z=s.z+ez/d*r}}   // step round columns and piers
@@ -29,7 +32,7 @@ function glideStep(){var g=glide,t=g.dur?clamp((NOWS-g.t0)/g.dur,0,1):1,e=ease(t
  if(t>=1){glide=null;me.yaw=nearAng(me.yaw,0);if(g.then)g.then()}}
 /* jump there with a quick fade (the map) */
 var fadeTo=null;
-function jumpTo(b,then){if(reduce){me.x=b.x;me.z=b.z;me.yaw=b.yaw||0;me.pitch=b.pitch||0;glide=null;dirty=3;if(then)then();return}fadeTo={b:b,t0:NOWS,then:then||null,done:false};dirty=3}
+function jumpTo(b,then){showEnd(true);turnBack=null;if(reduce){me.x=b.x;me.z=b.z;me.yaw=b.yaw||0;me.pitch=b.pitch||0;glide=null;dirty=3;if(then)then();return}fadeTo={b:b,t0:NOWS,then:then||null,done:false};dirty=3}
 
 /* ---------- the camera ---------- */
 var _F=new THREE.Matrix4(),_L=new THREE.Matrix4(),_R=new THREE.Matrix4(),CAMP=new THREE.Vector3();
@@ -78,37 +81,47 @@ function goStop(i,o){if(i==null||!STOPS[i])return;tgtStop=i;var s=STOPS[i];goTo(
 function step(dir){if(window.__G)window.__G.stopTour();stopAuto();var i=planStep(dir);if(i!=null)goStop(i)}
 
 /* ---------- hands on: mouse, touch, keys, wheel ---------- */
-var drag=null,holdT=0,walking=false;
+var drag=null;
 function touched(){lastIn=performance.now();dirty=Math.max(dirty,2)}
-function userTook(){if(window.__G)window.__G.stopTour();stopAuto();if(glide)stopGlide();tgtStop=null}
+function userTook(){if(window.__G)window.__G.stopTour();stopAuto();if(glide)stopGlide();tgtStop=null;turnBack=null}
 canvas.style.touchAction='none';
 canvas.addEventListener('pointerdown',function(e){if(e.button>0||!started)return;touched();try{canvas.setPointerCapture(e.pointerId)}catch(_){}
- drag={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now(),moved:false,touch:e.pointerType!=='mouse'};
- clearTimeout(holdT);if(drag.touch)holdT=setTimeout(function(){if(drag&&!drag.moved){userTook();walking=true}},340)});
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now(),moved:false,touch:e.pointerType!=='mouse'}});
 canvas.addEventListener('pointermove',function(e){touched();
  if(!drag||e.pointerId!==drag.id){if(e.pointerType==='mouse'&&started){var q=pickAt(e.clientX,e.clientY);canvas.style.cursor=q?'pointer':'grab';var tip=$('tip');if(q){tip.innerHTML='<i>'+esc(ART[q.k].t)+'</i> · '+esc(ART[q.k].p);tip.style.left=(e.clientX+16)+'px';tip.style.top=(e.clientY+16)+'px';tip.style.opacity=1}else tip.style.opacity=0}return}
  var dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
- if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>7){drag.moved=true;if(!walking)userTook();canvas.style.cursor='grabbing'}
+ if(showLocked())return;
+ if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>7){drag.moved=true;showEnd(true);userTook();canvas.style.cursor='grabbing'}
  if(drag.moved){var k=(C3.fov*Math.PI/180)/Math.max(1,innerHeight)*1.15;me.yaw+=dx*k;me.pitch=clamp(me.pitch+dy*k,-1.05,1.05)}});
-function pointerEnd(e){if(!drag||e.pointerId!==drag.id)return;var d=drag;drag=null;clearTimeout(holdT);canvas.style.cursor='grab';
- if(walking){walking=false;return}if(d.moved||e.type==='pointercancel'||performance.now()-d.t>600)return;
+function pointerEnd(e){if(!drag||e.pointerId!==drag.id)return;var d=drag;drag=null;canvas.style.cursor='grab';
+ if(d.moved||e.type==='pointercancel'||performance.now()-d.t>600||showLocked())return;
  $('tip').style.opacity=0;var ey=eyeAt(e.clientX,e.clientY);if(ey&&!ey.found){eyeFound(ey);return}var q=pickAt(e.clientX,e.clientY);
  if(q){userTook();var st=STOPS[q.stop],at=Math.hypot(st.x-me.x,st.z-me.z)<1.3&&Math.cos(me.yaw-st.yaw)>.8;if(at)openArt(q.k);else goStop(q.stop);return}
- var f=floorAt(e.clientX,e.clientY);if(f){userTook();var l=limAt(clamp(f.z,ZMIN,ZMAX));goTo({x:clamp(f.x,-l,l),z:clamp(f.z,ZMIN,ZMAX)},{speed:3.4})}}
+ var f=floorAt(e.clientX,e.clientY);if(f){userTook();var l=limAt(clamp(f.z,ZMIN,ZMAX));goTo({x:clamp(f.x,-l,l),z:clamp(f.z,ZMIN,ZMAX)},{speed:5.6})}}
 canvas.addEventListener('pointerup',pointerEnd);canvas.addEventListener('pointercancel',pointerEnd);
+/* the wheel does not walk; a trackpad pinch at a painting still opens the close-up viewer */
 canvas.addEventListener('wheel',function(e){if(!started)return;e.preventDefault();touched();
- if(e.ctrlKey){var k=hereArt();if(k!=null&&e.deltaY<0&&!zv.open)openZoom(k);return}   // a trackpad pinch at a painting opens the close-up viewer
- userTook();vel.f=clamp(vel.f+clamp(e.deltaY,-120,120)*.022,-3.2,3.2)},{passive:false});
+ if(e.ctrlKey){var k=hereArt();if(k!=null&&e.deltaY<0&&!zv.open)openZoom(k)}},{passive:false});
 function typing(e){var t=e.target;return t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable)}
-var WALKKEYS={KeyW:1,KeyA:1,KeyS:1,KeyD:1,KeyQ:1,KeyE:1,ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1};
+var WALKKEYS={KeyW:1,KeyA:1,KeyS:1,KeyD:1,ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1};
+/* a walking key that is really down: one held since before a showcase began does not count until it is pressed afresh */
+function K(c){return keys[c]&&!(show&&show.held[c])?1:0}
+/* the painting nearest to where you stand in this room (for E) */
+function nearHang(){var best=null,bd=14;HANGS.forEach(function(h){if(h.soon||h.sec!==curSec)return;var st=STOPS[h.stop],d=Math.hypot(st.x-me.x,st.z-me.z);if(d<bd){bd=d;best=h}});return best}
+function inspect(){var h=hereHang();if(h&&!document.body.classList.contains('gIntro')){openArt(h.k);return}var n=nearHang();if(n){userTook();goStop(n.stop)}}
 addEventListener('keydown',function(e){if(!started||covered()||typing(e)||e.metaKey||e.ctrlKey||e.altKey)return;touched();
- if(WALKKEYS[e.code]){if(e.target&&e.target.closest&&e.target.closest('#gBub,#mapD'))return;e.preventDefault();if(!keys[e.code]){keys[e.code]=1;userTook()}return}
+ if(e.code==='ShiftLeft'||e.code==='ShiftRight'){keys[e.code]=1;return}
+ if(WALKKEYS[e.code]){e.preventDefault();if(!keys[e.code]){keys[e.code]=1;if(!showLocked()){userTook();showEnd()}}return}   // (pressed while a showcase has the camera: it lets go as soon as it can)
  if(e.target!==document.body&&e.target!==canvas&&e.target!==document.documentElement)return;   // a focused button keeps its own keys
  if(e.key==='n'||e.key==='N'||e.key==='PageDown'||e.key===']'){e.preventDefault();step(1)}
  else if(e.key==='p'||e.key==='P'||e.key==='PageUp'||e.key==='['){e.preventDefault();step(-1)}
  else if(e.key==='m'||e.key==='M'){e.preventDefault();openMap()}
- else if(e.key==='Enter'||e.key===' '){var k=hereArt();if(k!=null){e.preventDefault();openArt(k)}}});
-addEventListener('keyup',function(e){delete keys[e.code]});addEventListener('blur',function(){keys={};walking=false});
+ else if(e.key==='e'||e.key==='E'){e.preventDefault();inspect()}
+ else if(e.key==='z'||e.key==='Z'){var kz=hereArt();if(kz!=null){e.preventDefault();openZoom(kz,null)}}
+ else if(e.key==='t'||e.key==='T'){if(window.__G){e.preventDefault();window.__G.talk()}}
+ else if(e.key==='Escape'){if(show&&!showLocked())showEnd()}
+ else if(e.key==='Enter'||e.key===' '){if(window.__G&&window.__G.next()){e.preventDefault();return}var k=hereArt();if(k!=null){e.preventDefault();openArt(k)}}});
+addEventListener('keyup',function(e){delete keys[e.code];if(show)delete show.held[e.code]});addEventListener('blur',function(){keys={};if(show)show.held={}});
 
 /* ---------- walk for me: the gallery walks you from painting to painting, pausing at each ---------- */
 var auto=null;
@@ -116,19 +129,21 @@ function autoBtn(){var b=$('wfm');if(b){b.setAttribute('aria-pressed',auto?'true
 function stopAuto(){if(!auto)return;clearTimeout(auto.t);auto=null;autoBtn()}
 function startAuto(){if(window.__G)window.__G.stopTour();stopAuto();auto={t:0};autoBtn();
  (function next(){if(!auto)return;var i=planStep(1);if(i==null){stopAuto();return}var s=STOPS[i];
-  goStop(i,{speed:2.1,then:function(){if(!auto)return;auto.t=setTimeout(next,s.art!=null?(reduce?7000:5200):s.end?0:1400);if(s.end)stopAuto()}})})()}
+  goStop(i,{speed:3.3,then:function(){if(!auto)return;auto.t=setTimeout(next,s.art!=null?(reduce?7000:4800):s.end?0:1100);if(s.end)stopAuto()}})})()}
 
 /* ---------- each frame ---------- */
 var lastT=0,ema=16,slowN=0,frameN=0;
 function update(dt){
  if(!started&&!reduce){me.yaw=Math.sin(NOWS*.13)*.07;me.pitch=.04+Math.sin(NOWS*.1)*.015}   // before Begin: the view breathes a little
- if(fadeTo){var ft=(NOWS-fadeTo.t0)/.28;if(!fadeTo.done){FADE=clamp(1-ft,0,1);if(ft>=1){var b=fadeTo.b;me.x=b.x;me.z=b.z;me.yaw=b.yaw||0;me.pitch=b.pitch||0;glide=null;vel.f=vel.s=0;fadeTo.done=true;fadeTo.t0=NOWS}}
+ if(fadeTo){var ft=(NOWS-fadeTo.t0)/.22;if(!fadeTo.done){FADE=clamp(1-ft,0,1);if(ft>=1){var b=fadeTo.b;me.x=b.x;me.z=b.z;me.yaw=b.yaw||0;me.pitch=b.pitch||0;glide=null;vel.f=vel.s=0;fadeTo.done=true;fadeTo.t0=NOWS}}
   else{FADE=clamp(ft,0,1);if(ft>=1){var th=fadeTo.then;fadeTo=null;FADE=1;if(th)th()}}dirty=3}
  if(glide){glideStep();dirty=Math.max(dirty,2)}
- else{var f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)+(walking?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0),tu=(keys.ArrowLeft||keys.KeyQ?1:0)-(keys.ArrowRight||keys.KeyE?1:0),sp=keys.ShiftLeft||keys.ShiftRight?3.6:2.1;
-  if(tu){me.yaw+=tu*1.7*dt;dirty=Math.max(dirty,2)}
-  var kk=1-Math.exp(-dt*(f||s?7:5));if(f||s){vel.f+=(f*sp-vel.f)*kk;vel.s+=(s*sp*.8-vel.s)*kk}else{vel.f*=1-kk;vel.s*=1-kk}
-  if(Math.abs(vel.f)>.02||Math.abs(vel.s)>.02){var sy=Math.sin(me.yaw),cy=Math.cos(me.yaw);tryMove((-sy*vel.f+cy*vel.s)*dt,(-cy*vel.f-sy*vel.s)*dt);bobT+=dt;dirty=Math.max(dirty,2)}else{vel.f=vel.s=0}}
+ else{var jo=joy.on&&!(show&&show.joyHeld),f=(K('KeyW')||K('ArrowUp'))-(K('KeyS')||K('ArrowDown')),s=K('KeyD')-K('KeyA'),tu=K('ArrowLeft')-K('ArrowRight')-(jo?joy.x:0),sp=keys.ShiftLeft||keys.ShiftRight?6.4:3.5;
+  var tf=f*sp-(jo?joy.y*5.4:0),ts=s*sp*.8;   // the joystick: up = forward (the further, the faster), sideways = turn
+  if(tu){me.yaw+=tu*2.2*dt;dirty=Math.max(dirty,2)}
+  var kk=1-Math.exp(-dt*(tf||ts?8:6));if(tf||ts){vel.f+=(tf-vel.f)*kk;vel.s+=(ts-vel.s)*kk}else{vel.f*=1-kk;vel.s*=1-kk}
+  if(Math.abs(vel.f)>.02||Math.abs(vel.s)>.02){var sy=Math.sin(me.yaw),cy=Math.cos(me.yaw);tryMove((-sy*vel.f+cy*vel.s)*dt,(-cy*vel.f-sy*vel.s)*dt);bobT+=dt*clamp(Math.hypot(vel.f,vel.s)/2.8,.7,1.5);dirty=Math.max(dirty,2)}else{vel.f=vel.s=0}}
+ showTick(dt);
  if(started)for(var i=0;i<EYES.length;i++){var E=EYES[i];if(!E.found&&E.y<2.3&&E.sec===curSec&&Math.hypot(E.x-me.x,E.z-me.z)<1.2)eyeFound(E)}   // walking right up to an eye at eye level finds it too
  showRooms();airUpdate();camUpdate()}
 function frame(time){requestAnimationFrame(frame);

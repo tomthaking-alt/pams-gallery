@@ -1,7 +1,7 @@
 /* ====================================================================================================================
    THE SURREAL WORLD (December 2026)
    A walk-around world, like pamsaviary.com: a courtyard on a mirror lake, a hall that twists like a corkscrew, a room
-   made of sky, a winding hall of doors, a starlit nave, and a balcony. Every hall hangs paintings in Pam's vintage frames.
+   made of sky, a winding hall of doors, a starlit nave, and a balcony. Paintings hang as bare canvases (no frames).
 
    How it is built. The whole world is first laid out along one straight line ("the ribbon": x = sideways, y = up,
    z = along the walk, getting smaller as you go forward). Then every point is bent and twisted on to the real path
@@ -11,9 +11,11 @@
 
    Files (joined in this order by dev/build/mkworld.py, inside boot3D() in dev/src/House of Pam.html):
      00-core.js   maths, triangles, shapes          30-plan.js    which painting hangs where
-     10-frames.js Pam's vintage frames              40-build.js   the rooms themselves
-     20-path.js   the path, bending and twisting    50-render.js  drawing: materials, glow, the sky
-     60-walk.js   walking, looking, the map, tours  70-ui.js      price bar, King George, start-up
+     10-frames.js Pam's vintage frames (wall view)  40-build.js   the rooms themselves
+     20-path.js   the path, bending and twisting    50-render.js  drawing: materials, glow, the sky, hanging
+     60-walk.js   walking, looking, keys            62-stick.js   the joystick
+     64-show.js   the showcase (cut-scene)          66-voice.js   King George's voice; the microphone
+     70-ui.js     price bar, King George, map, eyes 90-start.js   start-up
    ==================================================================================================================== */
 var THREE=window.THREE;if(!THREE){fallback();return}
 var canvas=$('gl'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;

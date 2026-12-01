@@ -13,7 +13,8 @@ function artBarSet(k){if(k!=null&&!ART[k])k=null;var p=k!=null?ART[k]:null,au=p&
  abEl.querySelector('.abs').hidden=SITE.share===false;
  abFit(); requestAnimationFrame(function(){document.documentElement.style.setProperty('--abh',abEl.offsetHeight+'px')})}
 function abFit(){abEl.classList.remove('abWrap','abStack');var t=abEl.querySelector('.abt'),c=getComputedStyle(t),f=parseFloat(c.fontSize);if(abEl.scrollWidth>abEl.clientWidth+1||t.clientWidth<(c.whiteSpace=='nowrap'?4:3)*f){abEl.classList.add('abWrap');if(abEl.scrollWidth>abEl.clientWidth+1||t.clientWidth<3*f||t.scrollWidth>t.clientWidth+1)abEl.classList.add('abStack')}abLift()}   // the price bar: .abWrap when something would stick out of it or the title would show fewer than about 8 letters; .abStack (the price under the title) when even that is not enough, or a word of the title does not fit
-function abLift(){var on=abK!=null&&innerWidth>=1200;if(on){var L=abEl.offsetLeft,g=$('gTab'),r=g.getBoundingClientRect();if(!r.width){g.style.display='inline-flex';r=g.getBoundingClientRect();g.style.display=''}on=L<r.right+12||L<400&&abEl.offsetHeight>74}document.body.classList.toggle('abLift',on)}   // from 1200 px: .abLift when the bar reaches King George's corner (his tab, or the bubble over a taller bar), so he and his tab move up above it
+function abLift(){document.body.classList.toggle('joyLift',abK!=null&&innerWidth>700&&abEl.getBoundingClientRect().right>innerWidth-168);   // wider screens: the joystick steps up when the bar reaches its corner
+ var on=abK!=null&&innerWidth>=1200;if(on){var L=abEl.offsetLeft,g=$('gTab'),r=g.getBoundingClientRect();if(!r.width){g.style.display='inline-flex';r=g.getBoundingClientRect();g.style.display=''}on=L<r.right+12||L<400&&abEl.offsetHeight>74}document.body.classList.toggle('abLift',on)}   // from 1200 px: .abLift when the bar reaches King George's corner (his tab, or the bubble over a taller bar), so he and his tab move up above it
 function abFitNow(){if(abK!=null){abFit();document.documentElement.style.setProperty('--abh',abEl.offsetHeight+'px')}}   // after turning the phone, resizing the window or late fonts: refit, and keep King George's tab clear of the bar
 addEventListener('resize',abFitNow);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(abFitNow);
 window.abRefresh=function(){if(abK!=null){abEl.dataset.v='';artBarSet(abK)}};window.abOn=function(){return abK!=null};
@@ -37,7 +38,7 @@ function HUD(){if(!started)return;
  artBarSet(at?h.k:null);
  var txt=glide&&tgtStop!=null?STOPS[tgtStop].label:at?STOPS[h.stop].label:a.d<2.6?STOPS[a.i].label:esc(S.name);if(txt!==lastNow){lastNow=txt;nowEl.innerHTML=txt;$('pnow').innerHTML=txt}
  var title=!at&&!glide&&S.title&&me.z>S.z0-7&&me.z<S.z0+.2,bal=S.kind==='balcony'?sm(S.z0-7,S.z0-9.5,me.z):0;
- if(Math.abs(bal-enqF)>.004){enqF=bal;showEnq(bal)}
+ if(Math.abs(bal-enqF)>.004){enqF=bal;showEnq(bal);document.body.classList.toggle('enqOn',bal>.5)}
  var key=[at,curSec,title,intro,phone,planStep(1)==null,planStep(-1)==null].join('|');if(key===hudKey)return;hudKey=key;
  var pn=planStep(1),pp=planStep(-1),R=pn!=null?'On to '+STOPS[pn].label.replace(/<[^>]+>/g,''):'',Lb=pp!=null?'Back to '+STOPS[pp].label.replace(/<[^>]+>/g,''):'';
  nxEl.title=R;nxEl.setAttribute('aria-label',R||'Next');nxEl.classList.toggle('end',!R);pvEl.title=Lb;pvEl.setAttribute('aria-label',Lb||'Back');pvEl.classList.toggle('end',!Lb);
@@ -47,30 +48,36 @@ function HUD(){if(!started)return;
   wt.querySelector('.wn').textContent=n?n+(n>1?' paintings':' painting')+(S.nsoon?' · more on the way':''):'Coming soon'}
  wt.classList.toggle('on',!!title);$('pnow').hidden=!!title||at}
 
-/* ---------- King George the wood pigeon: a friendly guide who offers tours and tips ---------- */
+/* ---------- King George the wood pigeon: keeper of the realm, a guide who welcomes visitors, teaches the controls, offers
+   tours and tips, speaks aloud (66-voice.js) and, when Pam has switched it on, answers questions (the server's 'ask') ---------- */
 var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('gTxt'),opts=$('gOpts'),tab=$('gTab'),typing=null,hideT=null,touring=false,tourI=0,tourT=null,seen={},started=false,present=false,leaveT=null,muted=false,bubAt=null,moving=false,introOn=false,iStep=0,STEPS=null,ringFn=null,ringOn=false;
+ var askEl=$('gAsk'),qEl=$('gQ'),micEl=$('gMic'),aiEl=$('gAi'),vEl=$('gVoice'),hist=[],asking=false,askN=0,lastSaid='';
+ function aiOn(){return !!(window.CFG&&CFG.ai)}
+ function RV(){return{realm:'<b>'+esc(siteT('realm.name'))+'</b>',n:String(EYES.length)}}   // the words that fill themselves in
  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
  function act(c,ms){svg.classList.add(c);setTimeout(function(){svg.classList.remove(c)},ms)}
  (function blink(){setTimeout(function(){act('blink',140);blink()},2200+Math.random()*3800)})();
  (function idle(){setTimeout(function(){if(!bub.classList.contains('on')){var r=Math.random();act(r<.4?'tilt':r<.7?'peck':'hop',r<.7?700:500)}idle()},3500+Math.random()*4000)})();
  function enter(cb){clearTimeout(leaveT);tab.classList.remove('on');if(present){cb();return}present=true;root.classList.add('in');act('hop',500);setTimeout(cb,reduce?0:700)}
  function leave(){if(touring||bub.classList.contains('on'))return;present=false;root.classList.remove('in');setTimeout(function(){if(!present&&started)tab.classList.add('on')},600)}
- function say(html,buttons,stay,at){clearTimeout(hideT);clearInterval(typing);enter(function(){speak(html,buttons,stay,at)})}
- function speak(html,buttons,stay,at){clearTimeout(hideT);clearInterval(typing);bubAt={x:me.x,z:me.z};moving=false;bub.classList.add('on');opts.innerHTML='';
-  var tmp=document.createElement('div');tmp.innerHTML=html;var full=tmp.textContent,n=0;txt.textContent='';
+ /* o.ask = show the question box under his words; o.quiet = not read aloud; o.busy = he is thinking about a question */
+ function say(html,buttons,stay,at,o){clearTimeout(hideT);clearInterval(typing);enter(function(){speak(html,buttons,stay,at,o)})}
+ function speak(html,buttons,stay,at,o){o=o||{};clearTimeout(hideT);clearInterval(typing);bubAt={x:me.x,z:me.z};moving=false;bub.classList.add('on');opts.innerHTML='';if(!o.busy)askN++;askRow(o.ask);
+  var tmp=document.createElement('div');tmp.innerHTML=html.replace(/<br>/g,' ');var full=tmp.textContent,n=0;txt.textContent='';bub.classList.toggle('think',!!o.busy);
+  if(o.quiet)Voice.stop();else{lastSaid=full;Voice.say(full)}
   if(reduce){txt.innerHTML=html;done()}else{svg.classList.add('talk');typing=setInterval(function(){n+=2;txt.textContent=full.slice(0,n);if(n>=full.length){clearInterval(typing);txt.innerHTML=html;done()}},16)}
   function done(){svg.classList.remove('talk');(buttons||[]).forEach(function(b){var el=document.createElement(b.href?'a':'button');el.textContent=b.t;if(b.pri)el.className='pri';if(b.skip)el.className='skip';if(b.href){el.href=b.href}else{el.type='button';el.addEventListener('click',b.go)}opts.appendChild(el)});
    if(!stay)hideT=setTimeout(close,Math.max(4500,full.length*60)+(buttons&&buttons.length?8000:0))}}
- function close(){clearTimeout(hideT);clearInterval(typing);svg.classList.remove('talk');bub.classList.remove('on');clearTimeout(leaveT);leaveT=setTimeout(leave,1500)}
+ function close(){clearTimeout(hideT);clearInterval(typing);askN++;Voice.stop();micOff();svg.classList.remove('talk');bub.classList.remove('on');clearTimeout(leaveT);leaveT=setTimeout(leave,1500)}
  function hide(){muted=true;store('georgeAway','1');stopTour();close()}
  function show(){muted=false;store('georgeAway','0');menu()}
  function paintingLine(i){var v={painting:'<i>'+esc(ART[i].t)+'</i>'},L=['george.arta','george.artb','george.artc','george.artd'];
   return GL(L[i%L.length],v)+(TOUCH&&siteT('george.artwall')?' '+GL('george.artwall'):'')}
  function stopTour(){touring=false;clearTimeout(tourT)}
- function hush(){clearTimeout(hideT);clearInterval(typing);svg.classList.remove('talk');bub.classList.remove('on')}
+ function hush(){clearTimeout(hideT);clearInterval(typing);askN++;Voice.stop();micOff();svg.classList.remove('talk');bub.classList.remove('on')}
  /* a tour: he walks you to each stop in turn and says a word about it; "Onward" moves on */
  function tourAt(i){if(!touring)return;if(i>=STOPS.length){stopTour();close();return}tourI=i;moving=true;hush();
-  goStop(i,{speed:2.5,then:function(){if(!touring)return;moving=false;speakStop(i,true)}})}
+  goStop(i,{speed:4.2,then:function(){if(!touring)return;moving=false;speakStop(i,true)}})}
  function tourFrom(){stopAuto();touring=true;var h=hereHang(),a=stopNear();tourAt(h?h.stop:a.d<2.5&&a.i>0&&a.i<STOPS.length-1?a.i:1)}
  function collLine(ci){var c=COLLECTIONS[ci];return GL('george.coll',{number:roman(ci),collection:'<i>'+esc(c.t)+'</i>',description:esc(c.d||'')})}
  function roomLine(st){var S=SECS[st.sec];return GL('george.room',{room:'<b>'+esc(S.name)+'</b>',title:S.title?'<i>'+esc(S.title)+'</i>':''})}
@@ -78,24 +85,23 @@ var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('g
   if(st.art==null&&st.coll!=null){say(collLine(st.coll),next||[{t:'See the whole collection',pri:1,go:function(){close();openCollectionAt(st.coll)}},{t:'Thanks',go:close}],!!tour,i);return}
   if(st.art!=null){var b=next||[{t:'Show me details',pri:1,go:function(){close();openArt(st.art)}}];if(TOUCH&&!tour)b.push({t:'See it on my wall',go:function(){close();viewOnWall(st.art)}});say(paintingLine(st.art),b,!!tour,i)}
   else if(last){if(tour)stopTour();close()}   // the balcony: the enquiry panel takes over, so he bows out quietly
-  else if(i===0)say(GL(TOUCH?'george.walkp':'george.walkc'),next||[{t:'Got it',go:close}],!!tour,i)
+  else if(i===0)say(GL(TOUCH?'realm.walkp':'realm.walkc',RV()),next||[{t:'Got it',go:close}],!!tour,i)
   else if(SECS[st.sec].kind==='balcony')say(GL('george.balcony'),next||[{t:'Thanks',go:close}],!!tour,i)
   else say(roomLine(st),next||[{t:'Thanks',go:close}],!!tour,i)}
- function menu(){var hh=hereHang(),here=hh?hh.k:null,b=[{t:'Take me on a tour',pri:1,go:tourFrom},{t:'Open the map',go:function(){close();openMap()}}];b.push({t:'How this gallery works',go:function(){intro(1)}},{t:'How do I buy a painting?',go:buy});
+ function menu(){var hh=hereHang(),here=hh?hh.k:null,b=[{t:'Take me on a tour',pri:1,go:tourFrom},{t:'Open the map',go:function(){close();openMap()}}];b.push({t:'Teach me the controls',go:function(){intro(1)}},{t:'How do I buy a painting?',go:buy});
   if(TOUCH)b.push({t:'See a painting on my wall',go:function(){if(here!=null){close();viewOnWall(here)}else say(GL('george.wall'),[{t:'OK',go:close}])}});
   b.push({t:'Can I buy a print?',go:function(){if(PRINTS.length)say(GL('george.prints'),[{t:'See the prints',pri:1,go:function(){close();openPrints()}},{t:'Thanks',go:close}]);else say(GL('george.noprints'),[{t:'Ask Pam',pri:1,go:function(){close();window.openMsg()}},{t:'Thanks',go:close}])}});
   b.push({t:'Can Pam paint something for me?',go:function(){say(GL('george.comm'),[{t:'Commission a painting',pri:1,go:function(){close();openPage('commission')}},{t:'Thanks',go:close}])}});
   b.push({t:'I’m a gallery, dealer or journalist',go:function(){say(GL('george.trade'),[{t:'For galleries & press',pri:1,go:function(){close();openPage('press')}},{t:'Thanks',go:close}])}});
   b.push({t:'The collectors’ circle',go:function(){say(GL('george.members'),[{t:'Join or sign in',pri:1,go:function(){close();window.openAcct()}},{t:'Not now',go:close}])}});
   b.push({t:'Contact Pam',go:function(){say(GL('george.contact'),[{t:'Send a message',pri:1,go:function(){close();window.openMsg()}},{t:'Thanks',go:close}])}});
-  b.push({t:'Only come when I call',go:hide});say(GL('george.menu'),b,true)}
+  b.push({t:'Only come when I call',go:hide});say(GL(aiOn()?'george.askme':'george.menu'),b,true,null,{ask:1})}
  function buy(){say(GL('george.buy'),[{t:'Become a member',pri:1,go:function(){close();window.openAcct()}},{t:'Thanks',go:close}])}
  $('gBtn').addEventListener('click',function(){if(introOn)return;if(bub.classList.contains('on')&&!touring){close()}else{stopTour();menu()}});
  $('gX').addEventListener('click',function(){if(introOn){endIntro('skip');return}stopTour();close()});tab.addEventListener('click',show);
  /* walked away while he was talking about something: he stops */
  setInterval(function(){if(!bub.classList.contains('on')||moving||introOn||touring||!bubAt)return;if(Math.hypot(me.x-bubAt.x,me.z-bubAt.z)>4.5)close()},400);
- var GREET=GL('george.greet');
- /* ---- the royal welcome: a short, skippable tour of everything a visitor can do ---- */
+ /* ---- the welcome to the realm: King George greets the traveller and teaches the controls, a step at a time (skippable) ---- */
  var dimEl=$('gDim'),ringEl=$('gRing'),dotsEl=$('gDots');
  function seen3(el){if(el.checkVisibility)return el.checkVisibility({opacityProperty:true,visibilityProperty:true});for(var e=el;e&&e.nodeType===1;e=e.parentElement){var cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.05)return false}return true}
  function rectOf(el){if(!el||!seen3(el))return null;var r=el.getBoundingClientRect(),x1=Math.max(0,r.left),y1=Math.max(0,r.top),x2=Math.min(innerWidth,r.right),y2=Math.min(innerHeight,r.bottom);return x2-x1>2&&y2-y1>2?{x:x1,y:y1,w:x2-x1,h:y2-y1}:null}   // hidden or off-screen things are never ringed
@@ -124,7 +130,7 @@ var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('g
   var e0=ext(H);(rs.length>1&&u.h<140?[u,rs[0]]:[rs[0],u]).forEach(function(q){c.push({L:hx(q),T:q.y+q.h+gap-e0.t,t:'tailUp',q:q});c.push({L:hx(q),T:q.y-gap-e0.b,t:'tailDown',q:q})});   // below it, or above it
   if(!phone){var q=rs[0],cy=q.y+q.h/2;   // beside it (a big painting): a narrower bubble to its right with George nearest the painting, or to its left
    var side=function(L,w,t){root.style.width=w+'px';var h=root.offsetHeight,e=ext(h);c.push({L:L,T:Math.min(Math.max(cy-h/2,tb+8-e.t),vh-8-e.b),w:w,h:h,t:t,q:q})};
-   var Lr=q.x+q.w+14+gap-gx,wr=Math.min(W,vw-16-Lr);if(wr>=380)side(Lr,wr,'');var Ll=Math.max(24,12-gx),wl=Math.min(W,q.x-14-gap-Ll);if(wl>=380)side(Ll,wl,'tailR');root.style.width=''}
+   var Ll=Math.max(24,12-gx),wl=Math.min(W,q.x-14-gap-Ll);if(wl>=320)side(Ll,wl,'tailR');var Lr=q.x+q.w+14+gap-gx,wr=Math.min(W,vw-16-Lr);if(wr>=320)side(Lr,wr,'');root.style.width=''}
   c.push({L:0,T:vh-(phone?12:92)-H,t:'',home:1});   // or his usual corner
   function hit(a,b){var x=Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)),y=Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));return x*y}
   function cost(k){var h=k.h||H,w=k.w||W,e=ext(h),L=k.home?(phone?12:Math.min(80,Math.max(16,vw-W-16))):k.L,s=(k.T+e.t<tb+4||k.T+e.b>vh-4)?1e7:0;
@@ -139,23 +145,23 @@ var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('g
  function unplace(){root.classList.remove('gPlaced','tailUp','tailDown','tailR');root.style.left=root.style.top=root.style.bottom=root.style.width='';root.style.removeProperty('--gtx');root.style.removeProperty('--gty');plKey=''}
  function dots(i,n){dotsEl.innerHTML='';dotsEl.classList.toggle('on',i>=0);for(var k=0;k<n&&i>=0;k++){var d=document.createElement('span');if(k<=i)d.className='on';dotsEl.appendChild(d)}}
  function firstHang(){for(var i=0;i<HANGS.length;i++)if(!HANGS[i].soon)return HANGS[i];return null}
- function toFirst(){var h=firstHang();if(h&&hereHang()!==h&&!(glide&&tgtStop===h.stop))goStop(h.stop,{speed:3.4})}
- function steps(){var s=[],T=TOUCH;
-  s.push({t:GL(T?'george.walkp':'george.walkc'),ring:function(){return null}});
-  s.push({t:GL('george.tourmap',{n:String(EYES.length)}),ring:function(){return['wfm','mapBtn'].map(function(id){return rectOf($(id))})}});
-  s.push({t:GL(T?'george.tourbp':'george.tourbc'),bar:1,ring:function(){return rectOf($('artBar'))},demo:toFirst});
-  s.push({t:GL(T?'george.tourpaintp':'george.tourpaintc'),ring:function(){return glide?null:paintRect(firstHang())},demo:toFirst});
-  s.push({t:GL('george.tourd'),ring:function(){return['music','navCol','navPr','navAbout'].map(function(id){return rectOf($(id))})}});
+ function toFirst(){var h=firstHang();if(h&&hereHang()!==h&&!(glide&&tgtStop===h.stop))goStop(h.stop,{speed:4.6})}
+ function steps(){var s=[],T=TOUCH,R=RV();
+  s.push({t:GL(T?'realm.walkp':'realm.walkc',R),ring:function(){return rectOf($('joy'))}});
+  s.push({t:GL(T?'realm.artp':'realm.artc',R),ring:function(){return glide?null:paintRect(firstHang())},demo:toFirst});
+  s.push({t:GL('realm.bar',R),bar:1,ring:function(){return rectOf($('artBar'))},demo:toFirst});
+  s.push({t:GL('realm.ways',R),ring:function(){return['wfm','eyes','mapBtn'].map(function(id){return rectOf($(id))})}});
+  s.push({t:GL(aiOn()?'realm.ask':'realm.call',R),ring:function(){return null}});
   s.push({t:GL('george.toure'),ring:function(){return rectOf($('navAcct'))}});
   return s}
- function intro(from){if(introOn)return;introOn=true;stopTour();STEPS=steps();hush();clearTimeout(leaveT);
+ function intro(from){if(introOn)return;introOn=true;stopTour();showEnd(true);STEPS=steps();hush();clearTimeout(leaveT);
   document.body.classList.add('gIntro');dimEl.classList.add('on');root.style.transition='none';root.classList.add('stage','in');present=true;void root.offsetWidth;root.style.transition='';
   setTimeout(function(){act('peck',700)},700);showStep(from||0)}
  function showStep(i){if(!introOn)return;iStep=i;var n=STEPS.length;ring(null);document.body.classList.remove('gBar');
-  if(i===0){dots(-1,0);say(GREET,[{t:'Show me around',pri:1,go:function(){showStep(1)}},{t:'I’ll explore alone',go:function(){endIntro('alone')}}],true);return}
-  if(i>n){dots(n-1,n);act('hop',500);say(GL('george.tourend'),[{t:'Take me on a tour',pri:1,go:function(){endIntro('lead')}},{t:'I’ll explore alone',go:function(){endIntro('alone')}}],true);return}
+  if(i===0){dots(-1,0);say(GL('realm.greet',RV()),[{t:'Teach me the ways',pri:1,go:function(){showStep(1)}},{t:'I’ll find my own way',go:function(){endIntro('alone')}}],true);return}
+  if(i>n){dots(n-1,n);act('hop',500);say(GL('realm.end',RV()),[{t:'Take me on a tour',pri:1,go:function(){endIntro('lead')}},{t:'I’ll explore alone',go:function(){endIntro('alone')}}],true);return}
   var st=STEPS[i-1];dots(i-1,n);act(i%2?'tilt':'hop',600);document.body.classList.toggle('gBar',!!st.bar);
-  say(st.t,[{t:i===n?'Finish':'Next',pri:1,go:function(){showStep(i+1)}},{t:'Skip the tour',skip:1,go:function(){endIntro('skip')}}],true);
+  say(st.t,[{t:i===n?'Finish':'Next',pri:1,go:function(){showStep(i+1)}},{t:'Skip the welcome',skip:1,go:function(){endIntro('skip')}}],true);
   if(st.demo)st.demo();ring(st.ring||null)}
  function endIntro(mode){if(!introOn)return;introOn=false;store('georgeIntro','done');ring(null);document.body.classList.remove('gBar');dimEl.classList.remove('on');hush();dots(-1,0);
   root.classList.add('fly');setTimeout(function(){root.style.transition='none';unplace();root.classList.remove('stage','fly','in');present=false;void root.offsetWidth;root.style.transition='';document.body.classList.remove('gIntro');
@@ -164,11 +170,45 @@ var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('g
     else{say(GL(mode==='alone'?'george.alone':'george.skip'),[],false);ring(function(){return rectOf($('gBtn'))});setTimeout(function(){if(!introOn)ring(null)},2600)}})},120)},360)}
  function start(){if(started)return;started=true;if(store('georgeAway')==='1'){muted=true;tab.classList.add('on');return}
   if(/^#art-/.test(location.hash)||store('georgeIntro')==='done'){tab.classList.add('on');return}   // returning visitors and shared links: he waits quietly on his tab
-  setTimeout(function(){store('georgeIntro','done');if(Math.hypot(me.x-STOPS[0].x,me.z-STOPS[0].z)>3||auto){tab.classList.add('on');return}   // already off exploring: he waits on his tab
-   var d=GDEF['george.greet'],hi=siteT('george.greet')===d?d.split('. ').slice(0,2).join('. ')+'.':GREET;   // a short hello (if Pam has written her own greeting, all of it)
-   say(hi,[{t:'Show me the paintings',pri:1,go:tourFrom},{t:'How do I walk?',go:function(){intro(1)}},{t:'I’ll explore',go:close}],false)},1800)}
+  setTimeout(function(){store('georgeIntro','done');if(auto||covered()||Math.hypot(me.x-STOPS[0].x,me.z-STOPS[0].z)>14){tab.classList.add('on');return}   // already far off exploring: he waits on his tab
+   intro(0)},reduce?300:1300)}
  function cheer(html){if(muted||introOn||touring)return;say(html,[{t:'Thank you',go:close}],false)}
- return{start:start,stopTour:stopTour,intro:intro,cheer:cheer,touring:function(){return touring}}})();window.__G=George;
+ /* ---- questions: the visitor types (or speaks) one, the server asks the AI, and he gives the answer ---- */
+ function askRow(v){var on=!!v&&aiOn()&&!introOn;askEl.hidden=!on;aiEl.hidden=!on;micEl.hidden=!Voice.hears;if(!on)micOff()}
+ function micSet(v){micEl.setAttribute('aria-pressed',v?'true':'false');micEl.classList.toggle('on',!!v);qEl.placeholder=v?'Listening…':'Ask me anything…'}
+ function micOff(){if(Voice.listening()){Voice.hush()}micSet(false)}
+ function kOf(id){for(var i=0;i<ART.length;i++)if(ART[i].id===id)return i;return -1}
+ function toArt(k){var h=null;HANGS.forEach(function(q){if(!q.soon&&q.k===k&&(!h||SECS[q.sec].kind!=='twist'&&SECS[h.sec].kind==='twist'))h=q});if(!h)return;stopTour();stopAuto();if(Math.abs(h.sec-curSec)<=1)goStop(h.stop);else jumpTo(STOPS[h.stop])}
+ /* the buttons under an answer: only things the gallery already offers, and only when the visitor presses one */
+ function actBtns(acts){var b=[],T=function(k){return '“'+ART[k].t+'”'};(acts||[]).slice(0,3).forEach(function(a){var k=a.id?kOf(a.id):-1;
+   if(a.k==='go'&&k>=0){var hh=hereHang();if(!hh||hh.k!==k)b.push({t:'Take me to '+T(k),pri:!b.length,go:function(){close();toArt(k)}})}   // (not offered when you are already standing at it)
+   else if(a.k==='details'&&k>=0)b.push({t:'Details of '+T(k),pri:!b.length,go:function(){close();openArt(k)}});
+   else if(a.k==='enquire'&&k>=0)b.push({t:(isSold(ART[k])?'Ask about ':'Enquire about ')+T(k),pri:!b.length,go:function(){close();window.act(k)}});
+   else if(a.k==='tour')b.push({t:'Take me on a tour',pri:!b.length,go:tourFrom});
+   else if(a.k==='map')b.push({t:'Open the map',pri:!b.length,go:function(){close();openMap()}});
+   else if(a.k==='prints')b.push({t:PRINTS.length?'See the prints':'Ask Pam about prints',pri:!b.length,go:function(){close();if(PRINTS.length)openPrints();else window.openMsg()}});
+   else if(a.k==='commission')b.push({t:'Commission a painting',pri:!b.length,go:function(){close();openPage('commission')}});
+   else if(a.k==='buying')b.push({t:'Delivery & returns',pri:!b.length,go:function(){close();openPage('buying')}});
+   else if(a.k==='members')b.push({t:'Join or sign in',pri:!b.length,go:function(){close();window.openAcct()}});
+   else if(a.k==='contact')b.push({t:'Ask Pam',pri:!b.length,go:function(){close();window.openMsg()}})});return b}
+ function ask(q){q=String(q||'').replace(/\s+/g,' ').trim().slice(0,300);if(!q||asking||!aiOn())return;asking=true;stopTour();stopAuto();qEl.value='';micOff();
+  var hh=hereHang(),S=SECS[curSec],body={a:'ask',q:q,hist:hist.slice(-8),at:hh&&ART[hh.k]?ART[hh.k].id:'',room:S?S.name:''};
+  say('<span class="gThink">'+GL('george.think')+'</span>',[],true,null,{ask:1,quiet:1,busy:1});var my=askN;
+  api(body).then(function(j){asking=false;if(my!==askN)return;   // he was sent away, or asked something else, while he thought
+   if(!j||j.error||!j.text){say(j&&j.error&&(j._s===429||j._s===503)?esc(j.error):GL('george.askfail'),[{t:'Ask Pam',pri:1,go:function(){close();window.openMsg()}},{t:'OK',go:close}],true,null,{ask:1});return}
+   hist.push({r:'u',t:q},{r:'a',t:String(j.text).slice(0,700)});if(hist.length>12)hist=hist.slice(-12);
+   say(esc(String(j.text)).replace(/\n+/g,'<br>'),actBtns(j.acts),true,null,{ask:1})})}
+ askEl.addEventListener('submit',function(e){e.preventDefault();ask(qEl.value)});
+ micEl.addEventListener('click',function(){if(Voice.listening()){micOff();return}clearTimeout(hideT);
+  micSet(Voice.listen({text:function(t){qEl.value=t},done:function(t){micSet(false);if(t)ask(t)},err:function(k){micSet(false);if(k==='not-allowed'||k==='service-not-allowed')say(GL('george.nomic'),[],true,null,{ask:1,quiet:1})}}))});
+ $('gAiPam').addEventListener('click',function(){close();window.openMsg()});
+ function vShow(){vEl.hidden=!Voice.ok;vEl.setAttribute('aria-pressed',Voice.on()?'true':'false');vEl.classList.toggle('off',!Voice.on())}
+ vEl.addEventListener('click',function(){Voice.set(!Voice.on());vShow();if(Voice.on()&&lastSaid&&bub.classList.contains('on'))Voice.say(lastSaid)});vShow();
+ /* T (or his tab): call him over, ready for a question */
+ function talk(){if(introOn)return;stopTour();muted=false;menu();if(aiOn())setTimeout(function(){try{qEl.focus({preventScroll:true})}catch(e){}},reduce?60:820)}
+ /* Enter or Space during the welcome = its main button */
+ function next(){if(!introOn)return false;var b=opts.querySelector('.pri');if(!b)return false;b.click();return true}
+ return{start:start,stopTour:stopTour,intro:intro,cheer:cheer,talk:talk,next:next,ask:ask,touring:function(){return touring},introOn:function(){return introOn}}})();window.__G=George;
 
 /* ---------- the map: the whole walk on one card; tap a place to go there ---------- */
 var mapD=$('mapD');
@@ -218,23 +258,8 @@ function eyeAt(cx,cy){rayAt(cx,cy);var best=null,bt=16;EYES.forEach(function(E){
 var titleEl=$('title');
 function begin(quiet){if(started)return;started=true;document.documentElement.classList.add('in');titleEl.setAttribute('aria-hidden','true');$('begin').tabIndex=-1;canvas.style.cursor='grab';lastIn=performance.now();
  if(!quiet){goTo(STOPS[0],{dur:reduce?0:2.6});George.start()}else George.start()}
-$('begin').addEventListener('click',function(){begin(false);try{canvas.focus({preventScroll:true})}catch(e){}});
-$('beginHow').textContent=TOUCH?'Drag to look · tap the floor to walk · press and hold to keep walking · or choose “Walk for me”':'Drag to look · W A S D or the arrow keys to walk · click the floor to walk there · or choose “Walk for me”';
+$('begin').addEventListener('click',function(){Voice.prime();begin(false);try{canvas.focus({preventScroll:true})}catch(e){}});
+$('beginHow').textContent=TOUCH?'Push the joystick to walk · drag to look · tap a painting to inspect it · or choose “Walk for me”':'W A S D or the arrow keys to walk (or drag the joystick) · Shift to hurry · drag to look · E to inspect a painting';
 /* a shared link to one painting: step straight to it */
 window.goArt=function(k){var h=null;HANGS.forEach(function(q){if(!q.soon&&q.k===k&&(!h||SECS[q.sec].kind!=='twist'&&SECS[h.sec].kind==='twist'))h=q});if(!h)return false;begin(true);jumpTo(STOPS[h.stop]);return true};
 window.goSide=function(){begin(true);var S=null;SECS.forEach(function(q){if(!S&&q.coll!=null)S=q});if(S)jumpTo(STOPS[entryStop(S.i)])};
-
-/* ---------- start-up: plan the rooms, build them, hang the paintings, open the doors ---------- */
-planWorld();buildWorld();meshWorld();planStops();hangAll();statuesAll();planEyes();
-ZMAX=SECS[0].z0+2.2;ZMIN=SECS[SECS.length-1].z1+.75;me.x=0;me.z=SECS[0].z0-1.5;me.yaw=0;me.pitch=.04;
-canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();try{sessionStorage.setItem('pgLite','1')}catch(_){}var L=$('lost');if(L&&L.hidden){L.hidden=false;var b=$('lostGo');if(b)b.focus()}},false);
-resize();addEventListener('resize',function(){mobile=Math.min(innerWidth,innerHeight)<700||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);resize();planStops();hudKey=''});
-document.addEventListener('visibilitychange',function(){lastT=0;dirty=3});
-var fontReady=document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load('italic 500 118px "Cormorant Garamond"'),document.fonts.load('italic 600 72px "Cormorant Garamond"'),document.fonts.load('500 30px Jost'),document.fonts.load('600 44px Jost')]),new Promise(function(r){setTimeout(r,2500)})]).catch(function(){}):Promise.resolve();
-fontReady.then(function(){labelAll()});
-window.__world={me:me,Q:Q,scene:S3,twist:function(){var m=0;for(var i=0;i<PN;i++)m=Math.max(m,PT[i]);return m},SECS:SECS,HANGS:HANGS,STOPS:STOPS,EYES:EYES,state:function(){var h=hereHang();return{sec:curSec,kind:SECS[curSec]&&SECS[curSec].kind,x:+me.x.toFixed(2),z:+me.z.toFixed(2),yaw:+me.yaw.toFixed(2),at:h?h.k:null,gliding:!!glide,auto:!!auto,started:started,eyes:eyesFound,level:Q.level}},
- go:function(i){begin(true);jumpTo(STOPS[i])},set:function(o){for(var k in o)me[k]=o[k];glide=null;dirty=3},begin:begin,step:step,draw:function(){lastT=0;dirty=3;update(.016);R3.setRenderTarget(RT);R3.clear();R3.render(S3,C3);finish()},info:function(){R3.info.autoReset=false;R3.info.reset();update(.016);R3.setRenderTarget(RT);R3.clear();R3.render(S3,C3);var o={calls:R3.info.render.calls,tris:R3.info.render.triangles,geoms:R3.info.memory.geometries,tex:R3.info.memory.textures,progs:R3.info.programs.length};R3.info.autoReset=true;finish();return o}};
-try{S3.traverse(function(o){o.visible=true});R3.compile(S3,C3)}catch(e){}   // every material made ready now, so walking into a new room never stutters
-showRooms(true);airUpdate();camUpdate();R3.setRenderTarget(RT);R3.clear();R3.render(S3,C3);finish();
-openDoors(function(){lastIn=performance.now();if(/^#art-/.test(location.hash))begin(true);else{document.documentElement.classList.add('ready');try{$('begin').focus({preventScroll:true})}catch(e){}}});
-requestAnimationFrame(frame);

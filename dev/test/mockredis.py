@@ -9,6 +9,7 @@ class Refused(Exception): pass
 def run(c):
     c=[str(x) for x in c];op=c[0].upper();a=c[1:]
     if op=='MOCK.FAILWRITES': FAILW[0]=a[0] if a else '';return 'OK'
+    if op=='MOCK.FIND': return sum(1 for k,v in D.items() if a[0] in k or a[0] in json.dumps(v,default=list))   # test-only: how many keys mention this text (to prove something was NOT stored)
     f=FAILW[0]
     if f and op in WRITES and (f=='*' or (a[0].startswith(f[:-1]) if f.endswith('*') else a[0]==f)): raise Refused('ERR DB capacity quota exceeded')   # Upstash's own words
     [alive(k) for k in list(E)]

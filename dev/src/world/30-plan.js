@@ -13,12 +13,14 @@ var KINDS={
  stairs:{name:'The Stair Room',W:6.0,H:7.0,bay:4.6,lead:5,min:24},
  ripple:{name:'The Ripple Room',W:5.0,H:4.4,bay:4.2,lead:4.5,min:22}};
 var ROOMS=['cloud','doors','stars','stairs','ripple'];
-function frameSize(k){var p=ART[k],F=frameStyle(frameOf(p))||frameStyle('gilt'),w=Math.max(.2,p.w*SCALE),h=Math.max(.2,p.h*SCALE);return{w:w,h:h,ow:w+2*(F.gap+F.fw),oh:h+2*(F.gap+F.fw)}}
+/* a painting's size on the wall. Paintings hang as bare canvases (no frames in the world), so w,h = ow,oh; the two pairs are
+   kept because the rest of the code speaks of a painting's 'outer' size */
+function frameSize(k){var p=ART[k],w=Math.max(.2,p.w*SCALE),h=Math.max(.2,p.h*SCALE);return{w:w,h:h,ow:w,oh:h}}
 function planWorld(){var z=0,i;SECS.length=0;HANGS.length=0;
  function add(o){o.i=SECS.length;o.z0=z;o.z1=z-o.len;z=o.z1-TH;o.hangs=[];SECS.push(o);return o}
  function hall(kind,o){var K=KINDS[kind],works=(o.works||[]).filter(function(k){return ART[k]}),soon=Math.min(o.soon||0,2),n=works.length+soon,len=Math.max(K.min,2*K.lead+K.bay*n);
   var S=add({id:o.id,kind:kind,name:K.name,title:o.title||'',desc:o.desc||'',coll:o.coll==null?null:o.coll,W:K.W,H:K.H,len:len,nsoon:o.soon||0}),bay=(len-2*K.lead)/Math.max(1,n);
-  for(var j=0;j<n;j++){var k=j<works.length?works[j]:null,side=j%2?1:-1,zz=S.z0-K.lead-bay*(j+.5),sz=k==null?{w:.85,h:1.19,ow:1.15,oh:1.49}:frameSize(k),fit=Math.min(1,(K.H-.8)/sz.oh,(2*bay-1)/sz.ow);   // a very large work is shown a little smaller, so it always fits its wall
+  for(var j=0;j<n;j++){var k=j<works.length?works[j]:null,side=j%2?1:-1,zz=S.z0-K.lead-bay*(j+.5),sz=k==null?{w:.95,h:1.33,ow:.95,oh:1.33}:frameSize(k),fit=Math.min(1,(K.H-.8)/sz.oh,(2*bay-1)/sz.ow);   // a very large work is shown a little smaller, so it always fits its wall
    var h={k:k,soon:k==null,sec:S.i,side:side,z:zz,w:sz.w*fit,h:sz.h*fit,ow:sz.ow*fit,oh:sz.oh*fit,y:Math.max(CY,sz.oh*fit/2+.32),i:HANGS.length};HANGS.push(h);S.hangs.push(h)}
   return S}
  var inColl={},favs=FAVS.filter(function(k){return ART[k]});COLLECTIONS.forEach(function(c){c.works.forEach(function(k){inColl[k]=1})});
@@ -38,11 +40,12 @@ function planWorld(){var z=0,i;SECS.length=0;HANGS.length=0;
    TWISTS.push({s0:s0+6,s1:s1-2,f:function(u){var s=s0+6+u*(s1-s0-8);for(var j=0;j<kn.length-1;j++)if(s<=kn[j+1][0])return kn[j][1]+(kn[j+1][1]-kn[j][1])*sm(kn[j][0],kn[j+1][0],s);return Math.PI*2}})}
   if(S.kind==='doors')HEADS.push({s0:s0+2,s1:s1-2,f:function(u){return .62*Math.sin(u*Math.PI*3)*Math.sin(u*Math.PI)}})});          // right, left, right, and straight again at both ends
  buildPath(-z+TH)}
-/* where to stand to look at a painting, for this screen's shape (the same rule as the earlier gallery) */
+/* where to stand to look at a painting, for this screen's shape: close enough that the painting fills most of the height
+   of a wide screen (its little plaque still in view beside it), or most of the width of a phone held upright */
 function fovFor(as){var deg=as>=1.2?50:as>=.8?58:68;return deg*Math.PI/180}
 function standFor(h){var S=SECS[h.sec],as=innerWidth/Math.max(1,innerHeight),vf=fovFor(as),hf=2*Math.atan(Math.tan(vf/2)*as),wide=as>1.05;
- var need=Math.max((h.ow+(wide?1.3:.35))/2/Math.tan(hf/2),(h.oh+(wide?1.5:2.1))/2/Math.tan(vf/2)),d=clamp(need,1.7,Math.min(5.6,2*S.W-.75));
- return{x:h.side*(S.W-.1-d),z:h.z,yaw:h.side>0?-Math.PI/2:Math.PI/2,pitch:as<.9?-.06:0}}
+ var need=Math.max((h.ow+(wide?1.5:.3))/2/Math.tan(hf/2),(wide?h.oh*1.52+.1:h.oh+1.7)/2/Math.tan(vf/2)),d=clamp(need,1.25,Math.min(5.6,2*S.W-.75));
+ return{x:h.side*(S.W-.1-d),z:h.z,yaw:h.side>0?-Math.PI/2:Math.PI/2,pitch:as<.9?-.07:0}}
 /* the stops along the walk, in order: places, collection titles and every painting */
 function planStops(){STOPS.length=0;
  SECS.forEach(function(S){

@@ -2,7 +2,7 @@
 <html lang="en" class="world">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eg0A3CGeUoHD+7FnHvHOIZzID5zeob40o8OK2G8KqmA=' 'sha256-v0MpFBIp/2qxRDEbQDXlNf3jx20QcxBZfeEX9vzAqZA=' 'sha256-3Sa9GAb/31gmu1LaNuqd4kM5BDi0UbSu+Kfpwu0WchY=' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eg0A3CGeUoHD+7FnHvHOIZzID5zeob40o8OK2G8KqmA=' 'sha256-v0MpFBIp/2qxRDEbQDXlNf3jx20QcxBZfeEX9vzAqZA=' 'sha256-zeDuMUQFYaiLE1shTQE6jnyRSoDhNjk0zBCNFAsOoIo=' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pam’s Gallery — Original Paintings</title>
 <meta name="description" content="Original oil and acrylic paintings by Pam. Browse the collections, see sizes and prices, and enquire to buy. Trade and dealer enquiries welcome.">
@@ -907,17 +907,61 @@ html.world #pnow{display:none!important}
  html.world #artBar .abprev{right:58px}html.world #artBar .abnext{right:2px}html.world #artBar .abv.end{opacity:.4}html.world.in body.abOn #walk{display:none!important}}
 /* on wider screens a room's name hangs in the air inside it, so the card that repeats it is kept for screen readers only */
 @media (min-width:701px){html.world #wallText{position:fixed!important;left:-200vw!important;top:0!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:1!important;transform:none!important}}
+/* the joystick: a round pad in the corner (62-stick.js) */
+#joy{position:fixed;right:max(24px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 26px);z-index:4;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),rgba(20,10,48,.55) 72%);border:1px solid rgba(255,255,255,.6);box-shadow:0 0 24px rgba(190,120,255,.3),inset 0 0 22px rgba(255,255,255,.08);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);touch-action:none;cursor:grab;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s,bottom .3s;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html.world.in #joy{opacity:.92;visibility:visible}
+#joy.on{cursor:grabbing;opacity:1}
+#joyKnob{position:absolute;left:50%;top:50%;width:46%;height:46%;margin:-23% 0 0 -23%;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff,#eadcff 45%,#b79cf0);box-shadow:0 4px 14px rgba(10,4,30,.5),0 0 18px rgba(255,140,240,.55);transition:transform .18s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+#joy.on #joyKnob{transition:none}
+#joy .ja{position:absolute;width:9px;height:9px;border:solid rgba(255,255,255,.85);border-width:2px 2px 0 0;pointer-events:none}
+#joy .ju{left:50%;top:10px;margin-left:-5px;transform:rotate(-45deg)}#joy .jd{left:50%;bottom:10px;margin-left:-5px;transform:rotate(135deg)}
+#joy .jl{top:50%;left:10px;margin-top:-5px;transform:rotate(-135deg)}#joy .jr{top:50%;right:10px;margin-top:-5px;transform:rotate(45deg)}
+body.joyLift #joy{bottom:calc(env(safe-area-inset-bottom,0px) + var(--abh,67px) + 34px)}
+@media (min-width:1100px){html.world #artBar{max-width:calc(100vw - 372px)}}   /* on a wide screen the price bar keeps clear of both corners (King George's, and the joystick's) */
+body.gIntro #joy{z-index:6}
+@media (max-width:1060px){body.enqOn #joy:not(.on){opacity:0;pointer-events:none}}   /* on the balcony the enquiry card takes the middle of a smaller screen: the joystick steps aside (previous, the Map and King George still lead away) */
+@media (max-width:700px){#joy{width:104px;height:104px;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 74px)}
+ body.abOn #joy{bottom:calc(env(safe-area-inset-bottom,0px) + var(--abh,150px) + 22px)}
+ html.world #artBar .abprev{right:170px}html.world #artBar .abnext{right:114px}}
+@media (max-width:389px){html.world.in body.abOn #gTab span{display:none}}
+/* the showcase: dark bars close in at the top and foot of the screen while a painting is shown (64-show.js) */
+#cine{position:fixed;inset:0;z-index:3;pointer-events:none}
+#cine i{position:absolute;left:0;right:0;height:0;background:#04020d;transition:height .6s cubic-bezier(.3,.8,.3,1)}
+#cine .ct{top:0}#cine .cb{bottom:0}
+html.cine #cine .ct{height:calc(var(--barh,56px) + 30px)}html.cine #cine .cb{height:5vh}
+#cineHint{position:absolute;left:0;right:0;top:calc(var(--barh,56px) + 8px);text-align:center;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#f3eaff;opacity:0;transition:opacity .4s;white-space:nowrap}
+html.cine #cineHint{opacity:.95;transition:opacity .5s .9s}
+body.hasBanner #cineHint{display:none}
+@media (max-width:900px){#cineHint{display:none}}
+/* King George: his voice button, the question box and its small print */
+#gVoice{position:absolute;top:.35rem;right:2.35rem;border:0;background:none;color:#6b5a4c;cursor:pointer;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:0}
+#gVoice[hidden]{display:none}#gVoice.off .wv,#gVoice:not(.off) .mu{display:none}
+#gVoice:hover,#gVoice:focus-visible,#gBub .x:hover{background:rgba(28,18,12,.08)}
+#gAsk{display:flex;gap:.35rem;margin-top:.7rem;align-items:center}#gAsk[hidden]{display:none}
+#gAsk .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#gQ{flex:1;min-width:0;font:inherit;font-size:16px;padding:.45rem .85rem;min-height:42px;border:1px solid rgba(28,18,12,.4);border-radius:99px;background:#fff;color:#1c120c}
+#gQ:focus{outline:2px solid #8a6a36;outline-offset:1px}
+#gAsk button{flex:none;width:42px;height:42px;padding:0;border-radius:50%;border:1px solid rgba(28,18,12,.3);background:#fff;color:#1c120c;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+#gAsk button[hidden]{display:none}
+#gAsk #gSend{background:#1c120c;color:#fbf8f2;border-color:#1c120c}
+#gAsk #gMic.on{background:#a3271c;color:#fff;border-color:#a3271c;animation:micPulse 1.2s ease-in-out infinite}
+@keyframes micPulse{50%{box-shadow:0 0 0 6px rgba(163,39,28,.22)}}
+#gAi{margin:.5rem 0 0;font-size:.74rem;line-height:1.4;color:#5f5247}#gAi[hidden]{display:none}
+#gAi button{font:inherit;color:#5a4320;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+#gBub.think #gTxt{font-style:italic;color:#5f5247}
+@media (prefers-reduced-motion:reduce){#cine i,#cineHint,#joy,#joyKnob{transition:none}#gAsk #gMic.on{animation:none}}
 </style>
 <script type="module">import * as T from "/lib/three-r160.module.min.js";window.THREE=T;dispatchEvent(new Event("three-ready"))</script>
 </head>
 <body>
 <a class="skiplink" href="/works">Skip to a simple list of all works</a>
-<canvas id="gl" role="img" tabindex="-1" aria-label="A walk-around 3D world of Pam’s paintings. Drag to look around and use the arrow keys or W A S D to walk; or use the Walk for me, Map, and previous and next painting buttons."></canvas>
+<canvas id="gl" role="img" tabindex="-1" aria-label="A walk-around 3D world of Pam’s paintings. Use the arrow keys or W A S D to walk and drag to look around; press E at a painting for its details. Or use the Walk for me, Map, and previous and next painting buttons."></canvas>
 <div id="banner" hidden><span id="bannerT"></span><button type="button" id="bannerX" aria-label="Hide this message">&times;</button></div>
 <header id="bar"><span class="name">Pam’s Gallery</span><span id="where" aria-live="polite">Welcome</span><nav aria-label="Site"><button id="music" aria-label="Music" aria-pressed="false" title="Play or pause the music">&#9834;<span class="mw"> Music</span></button><button id="navCol">Collections</button><button id="navPr">Prints</button><button id="navCom" class="bigonly" type="button">Commissions</button><button id="navAbout">About<span class="wide"> &amp; Contact</span></button><button id="navAcct" aria-label="Your account"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="6.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 18c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="wide" id="navAcctTxt"> Account</span></button></nav></header>
 <div id="title"><h1>Pam’s Gallery</h1><p>Welcome · come in and look around</p><button id="begin" type="button">Begin</button><div id="beginHow"></div></div>
 <div id="hud"><button id="wfm" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.5s-7-4.4-9.2-8.6C1.2 8.8 3 5.2 6.4 4.8c2-.2 3.7.8 4.6 2.4l1 1.4 1-1.4c.9-1.6 2.6-2.6 4.6-2.4 3.4.4 5.2 4 3.6 7.1-2.2 4.2-9.2 8.6-9.2 8.6z"/></svg><span class="tx">Walk for me</span></button><span class="sp"></span><span id="eyes" role="status" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg><b>0 / 8</b></span><button id="mapBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4 3 6.5v13.5L9 17.5l6 2.5 6-2.5V4L15 6.5 9 4zM9 4v13.5M15 6.5V20"/></svg><span class="tx">Map</span></button></div>
-<div id="gDim" aria-hidden="true"></div><div id="gRing" aria-hidden="true"></div><div id="george" aria-live="polite"><button id="gBtn" type="button" aria-label="King George the wood pigeon, your gallery guide"><span id="gSvg" aria-hidden="true"><span class="bob"><span class="pose"><img class="gf" src="/lib/george-idle-v1.webp" alt="" draggable="false"><img class="gf gbl" src="/lib/george-blink-v1.webp" alt="" draggable="false"><img class="gf gtk" src="/lib/george-talk-v1.webp" alt="" draggable="false"></span></span></span></button><div id="gBub" role="dialog" aria-label="King George says"><button class="x" id="gX" aria-label="Close">&times;</button><div class="who">King George</div><div id="gTxt"></div><div class="dots" id="gDots" aria-hidden="true"></div><div class="opts" id="gOpts"></div></div></div><button id="gTab" type="button" aria-label="Call King George"><svg viewBox="0 0 24 16" width="22" height="15" aria-hidden="true"><path d="M2 14 L3 3 L8 8 L12 1 L16 8 L21 3 L22 14 Z" fill="#c99a3c" stroke="#8f6a22" stroke-width="1" stroke-linejoin="round"/></svg><span>King George</span></button><div id="wall" hidden><video id="wallV" playsinline muted autoplay></video><img id="wallBg" alt="" hidden><div id="wallArt"><img id="wallImg" alt=""><canvas id="wall3d" hidden aria-hidden="true"></canvas></div><div id="wallMsg" hidden></div><div class="wtop"><span id="wallHint">Point at your wall · drag to move · pinch or use the slider to resize</span><button id="wallX" type="button">Done</button></div><div class="wbot"><div class="wframes" id="wallFrames" role="group" aria-label="Choose a frame" hidden></div><div class="wrow"><label class="wlab">Size <input type="range" id="wallSize" min="15" max="85" value="42" aria-label="Painting size"></label><label class="wlab" id="wallTurnL" hidden>Turn <input type="range" id="wallTurn" min="-35" max="35" value="0" aria-label="Turn the painting to match the wall"></label></div><button id="wallCamB" type="button">Use camera</button><label id="wallPhotoL">Use a photo<input type="file" accept="image/*" id="wallFile" hidden></label></div></div><div id="walk" role="group" aria-label="Previous and next stop"><button id="prev" aria-label="Back" class="end">&#8249;</button><span id="now" aria-live="polite">Welcome</span><button id="wzoom" type="button" aria-label="Zoom in on this painting" title="Zoom in on this painting" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button><button id="next" aria-label="Next">&#8250;</button></div>
+<div id="cine" aria-hidden="true"><i class="ct"></i><i class="cb"></i><span id="cineHint"></span></div><div id="joy" aria-hidden="true"><i class="ja ju"></i><i class="ja jd"></i><i class="ja jl"></i><i class="ja jr"></i><span id="joyKnob"></span></div>
+<div id="gDim" aria-hidden="true"></div><div id="gRing" aria-hidden="true"></div><div id="george" aria-live="polite"><button id="gBtn" type="button" aria-label="King George the wood pigeon, your gallery guide"><span id="gSvg" aria-hidden="true"><span class="bob"><span class="pose"><img class="gf" src="/lib/george-idle-v1.webp" alt="" draggable="false"><img class="gf gbl" src="/lib/george-blink-v1.webp" alt="" draggable="false"><img class="gf gtk" src="/lib/george-talk-v1.webp" alt="" draggable="false"></span></span></span></button><div id="gBub" role="dialog" aria-label="King George says"><button class="x" id="gX" aria-label="Close">&times;</button><button id="gVoice" type="button" aria-pressed="true" aria-label="King George’s voice" title="Turn King George’s voice on or off" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="wv" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="mu" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><div class="who">King George</div><div id="gTxt"></div><div class="dots" id="gDots" aria-hidden="true"></div><form id="gAsk" autocomplete="off" hidden><label class="sr" for="gQ">Ask King George a question</label><input id="gQ" name="q" type="text" maxlength="300" placeholder="Ask me anything…" enterkeyhint="send"><button type="button" id="gMic" aria-pressed="false" aria-label="Speak your question" title="Speak your question" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button><button type="submit" id="gSend" aria-label="Ask King George" title="Ask"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></button></form><p id="gAi" hidden>These answers are written by an AI and can be wrong. For anything that matters, <button type="button" id="gAiPam">ask Pam</button>.</p><div class="opts" id="gOpts"></div></div></div><button id="gTab" type="button" aria-label="Call King George"><svg viewBox="0 0 24 16" width="22" height="15" aria-hidden="true"><path d="M2 14 L3 3 L8 8 L12 1 L16 8 L21 3 L22 14 Z" fill="#c99a3c" stroke="#8f6a22" stroke-width="1" stroke-linejoin="round"/></svg><span>King George</span></button><div id="wall" hidden><video id="wallV" playsinline muted autoplay></video><img id="wallBg" alt="" hidden><div id="wallArt"><img id="wallImg" alt=""><canvas id="wall3d" hidden aria-hidden="true"></canvas></div><div id="wallMsg" hidden></div><div class="wtop"><span id="wallHint">Point at your wall · drag to move · pinch or use the slider to resize</span><button id="wallX" type="button">Done</button></div><div class="wbot"><div class="wframes" id="wallFrames" role="group" aria-label="Choose a frame" hidden></div><div class="wrow"><label class="wlab">Size <input type="range" id="wallSize" min="15" max="85" value="42" aria-label="Painting size"></label><label class="wlab" id="wallTurnL" hidden>Turn <input type="range" id="wallTurn" min="-35" max="35" value="0" aria-label="Turn the painting to match the wall"></label></div><button id="wallCamB" type="button">Use camera</button><label id="wallPhotoL">Use a photo<input type="file" accept="image/*" id="wallFile" hidden></label></div></div><div id="walk" role="group" aria-label="Previous and next stop"><button id="prev" aria-label="Back" class="end">&#8249;</button><span id="now" aria-live="polite">Welcome</span><button id="wzoom" type="button" aria-label="Zoom in on this painting" title="Zoom in on this painting" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button><button id="next" aria-label="Next">&#8250;</button></div>
 <button id="pnow" type="button"></button>
 <div id="wallText" aria-live="polite"><p class="wk"></p><h3 class="wt"></h3><p class="wd"></p><p class="wn"></p></div>
 <div id="artBar" aria-live="polite"><button class="abv abprev" type="button" aria-label="Previous painting">&#8249;</button><button class="abi" type="button" aria-label="About this painting"><span class="abt"></span><span class="abm"></span></button><div class="abp"></div><div class="aba"><button class="abz" type="button" aria-label="Zoom in on this painting"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button><button class="abl" type="button" aria-pressed="false" aria-label="Like this painting"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.5s-7-4.4-9.2-8.6C1.2 8.8 3 5.2 6.4 4.8c2-.2 3.7.8 4.6 2.4l1 1.4 1-1.4c.9-1.6 2.6-2.6 4.6-2.4 3.4.4 5.2 4 3.6 7.1-2.2 4.2-9.2 8.6-9.2 8.6z"/></svg><b></b></button><button class="abs" type="button" aria-label="Share this painting"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button class="abd" type="button">Details</button><button class="abg" type="button">Enquire to buy</button></div><button class="abv abnext" type="button" aria-label="Next painting">&#8250;</button></div>
@@ -1318,15 +1362,23 @@ var CATP=new Promise(function(res){var done=false,t=setTimeout(function(){done=t
 function $(id){return document.getElementById(id)}
 /* ---------- the site's words, contact details, links and selling options: all set from Pam's dashboard ---------- */
 var SITE={email:EMAIL,phone:'',place:'',social:{},banner:{on:false,text:''},commissions:true,offers:true,share:true,likes:true,cur:'GBP'},CFG={google:'',pay:false},TXT={},TXD=null;
-var GREET_DEF='Greetings, I am King George II, guardian of the gallery. We have been expecting you. Beyond the rainbow door lie the Twisting Hall and a room for each of Pam’s collections, and at the far end, the balcony. Come — perhaps you will find the next masterpiece for your private collection.';
-var GDEF={'george.greet':GREET_DEF,
- 'george.tourbp':'Stop at any painting and its price appears below it, with **Enquire to buy** — Pam replies to every enquiry personally. The **magnifier** beside it zooms right in on every brushstroke.',
- 'george.tourbc':'Stop at any painting and its price appears below it, with **Enquire to buy** — Pam replies to every enquiry personally. The **magnifier** beside it zooms right in on every brushstroke.',
- 'george.tourpaintp':'**Tap** a painting for its details, and “View on your wall” shows it hanging in your own home.',
- 'george.tourpaintc':'**Click** any painting for its details.',
- 'george.tourd':'Up here, **Collections** shows every collection on one page, **Prints** offers prints in a choice of sizes, **About** tells you all about Pam, and **Music** sets the mood.',
+var GDEF={
+ 'realm.name':'Pameo',
+ 'realm.greet':'Greetings, traveller. Welcome to {realm}, the realm between waking and dreaming, where painted visions hang upon the air. I am King George, keeper of these halls, and we have been expecting you.',
+ 'realm.walkc':'To walk these halls, press **W A S D** or the **arrow keys**, or drag the **joystick** in the corner. Hold **Shift** to hurry, and **drag** anywhere to look about you.',
+ 'realm.walkp':'To walk these halls, push the **joystick** in the corner, or **tap** the floor where you wish to stand. **Drag** anywhere to look about you.',
+ 'realm.artc':'Every work here is a rare, one-of-a-kind artefact from the hand of Pam. Walk past one and it will reveal itself to you. Press **E** to inspect it, and **Z** to study every brushstroke.',
+ 'realm.artp':'Every work here is a rare, one-of-a-kind artefact from the hand of Pam. Walk past one and it will reveal itself to you. **Tap** it to inspect it, or to see it upon your own wall.',
+ 'realm.bar':'When an artefact calls to you, its price appears below it, with **Enquire to buy**. Pam answers every enquiry herself. The **magnifier** beside it shows every brushstroke.',
+ 'realm.ways':'Should your feet grow weary, **Walk for me** will carry you past every work, and the **Map** will whisk you to any hall. Keep watch, too: {n} little eyes are hidden about the realm.',
+ 'realm.ask':'And should you have a question, about an artefact, its price, or the way, simply **ask me**. Type it, or speak it aloud.',
+ 'realm.call':'And should you need me, {tap} me in my corner. I am never far.',
+ 'realm.end':'That is all you need, traveller. Now go: the Twisting Hall awaits. Where shall we begin?',
+ 'george.askme':'King George, at your service. Ask me anything about the gallery, or choose below.',
+ 'george.think':'Hmm, let me think…',
+ 'george.askfail':'Forgive me, my thoughts have flown off for a moment. Do try again shortly, or ask Pam herself.',
+ 'george.nomic':'I cannot hear you: the microphone is switched off for this site in your browser. You can still type your question.',
  'george.toure':'And do join our **collectors’ circle**, free: members see new paintings first and receive a signed print for completing a collection.',
- 'george.tourend':'That is everything! I shall be in the corner whenever you need me — {tap} me any time. Where shall we begin?',
  'george.alone':'Very well. I shall be right here in the corner — {tap} me whenever you need me.',
  'george.skip':'As you wish. I am right here if you need me.',
  'george.back':'Welcome back to the gallery! {Tap} me whenever you would like a guide.',
@@ -1335,10 +1387,7 @@ var GDEF={'george.greet':GREET_DEF,
  'george.artc':'Ah, {painting}. One of my favourites. {Tap} it for the details.',
  'george.artd':'And this is {painting}. {Tap} the painting to enquire about it.',
  'george.artwall':'You can even see it on your own wall!',
- 'george.coll':'Collection {number}: {collection}. {description} Walk on and I shall take you up close to each painting — the frames marked “in the studio” are new works still in Pam’s studio.',
-'george.walkc':'**Drag** to look around, and walk with the **arrow keys** or **W A S D** — or simply **click** the floor where you would like to stand. Click a painting and I shall walk you up to it.',
-'george.walkp':'**Drag** to look around, and **tap** the floor where you would like to stand — or press and hold to keep walking. Tap a painting and I shall walk you up to it.',
-'george.tourmap':'Rather not walk? **Walk for me** strolls you past every painting, and the **Map** carries you straight to any room. And do keep an eye out: {n} little eyes are hidden around the gallery.',
+ 'george.coll':'Collection {number}: {collection}. {description} Walk on and I shall take you up close to each painting — the canvases marked “in the studio” are new works still in Pam’s studio.',
 'george.room':'This is {room}. {title}',
 'george.eyes':'You have found all {n} hidden eyes! Not even I had spotted them all. Pam would be delighted.',
  'george.balcony':'Out here is the balcony. If a painting has caught your eye, you can write to Pam right here.',
@@ -1377,7 +1426,7 @@ var PDEF={'press.kick':'For galleries, dealers & press','press.title':'Pam — p
  'prot.note':'Pam’s artwork is protected by copyright, so saving images is switched off. Would you like a print, or permission to use an image? Just ask Pam.',
  'george.comm':'Indeed she can! Pam paints original commissions in her own style — tell her your idea, and she will reply personally with thoughts and a quote.',
  'george.trade':'Welcome! Galleries, dealers and the press will find Pam’s statement, background, selected works and a press kit on one page.'};
-var TXN={'King George — the welcome tour':'Words in {curly brackets} fill themselves in, so keep them as they are: {tap} becomes “tap” on phones and “click” on computers ({Tap} with a capital); {n} is the number of hidden eyes. Put **two stars** around words to make them bold.',
+var TXN={'King George — the welcome to the realm':'King George says these aloud to first-time visitors, so write them as you would speak them. Words in {curly brackets} fill themselves in, so keep them as they are: {realm} is the realm’s name (the first box); {tap} becomes “tap” on phones and “click” on computers ({Tap} with a capital); {n} is the number of hidden eyes. Put **two stars** around words to make them bold.',
  'King George — around the gallery':'Words in {curly brackets} fill themselves in, so keep them as they are: {painting} is the painting’s name; {number}, {collection} and {description} are the collection’s number, name and description; {room} and {title} are a room’s name and what hangs in it; {n} is the number of hidden eyes; {tap} becomes “tap” or “click”. Put **two stars** around words to make them bold.',
  'King George — when visitors tap him':'{email} is your email address. Put **two stars** around words to make them bold.',
  'Delivery, returns & authenticity page':'Please check these match what you actually offer — especially delivery and returns.'};
@@ -1393,15 +1442,14 @@ var TX=[['film.title','Opening film','Title','#loading .lt'],['film.sub','Openin
  ['enq.title','The balcony','Heading','#enqTitle'],['enq.lead','The balcony','Text','#enqPanel .lead',1],
  ['buy.done','Forms','Thank-you after an enquiry','#buyDone .note',1],['msg.done','Forms','Thank-you after a message','#msgDone .note',1],
  ['george.name','King George — his name','His name (shown above his speech and on his button)','#gBub .who'],
- ['george.greet','King George — the welcome tour','His first greeting',null,1],
- ['george.walkp','King George — the welcome tour','Step 1 (how to walk) — on phones',null,1],['george.walkc','King George — the welcome tour','Step 1 (how to walk) — on computers',null,1],
- ['george.tourmap','King George — the welcome tour','Step 2 (Walk for me, the Map and the hidden eyes)',null,1],
- ['george.tourbp','King George — the welcome tour','Step 3 (the price bar) — on phones',null,1],['george.tourbc','King George — the welcome tour','Step 3 (the price bar) — on computers',null,1],
- ['george.tourpaintp','King George — the welcome tour','Step 4 (the painting) — on phones',null,1],['george.tourpaintc','King George — the welcome tour','Step 4 (the painting) — on computers',null,1],
- 
- ['george.tourd','King George — the welcome tour','Step 5 (the menu at the top)',null,1],['george.toure','King George — the welcome tour','Step 6 (collectors’ circle)',null,1],
- ['george.tourend','King George — the welcome tour','At the end of the tour',null,1],['george.alone','King George — the welcome tour','If the visitor would rather explore alone',null,1],
- ['george.skip','King George — the welcome tour','If the visitor skips the tour',null,1],['george.back','King George — the welcome tour','Welcome back (returning visitors)',null,1],
+ ['realm.name','King George — the welcome to the realm','The realm’s name',null],['realm.greet','King George — the welcome to the realm','His greeting',null,1],
+ ['realm.walkc','King George — the welcome to the realm','Step 1 (how to walk) — on computers',null,1],['realm.walkp','King George — the welcome to the realm','Step 1 (how to walk) — on phones',null,1],
+ ['realm.artc','King George — the welcome to the realm','Step 2 (the paintings) — on computers',null,1],['realm.artp','King George — the welcome to the realm','Step 2 (the paintings) — on phones',null,1],
+ ['realm.bar','King George — the welcome to the realm','Step 3 (the price bar)',null,1],['realm.ways','King George — the welcome to the realm','Step 4 (Walk for me, the Map and the hidden eyes)',null,1],
+ ['realm.ask','King George — the welcome to the realm','Step 5 — when visitors can ask him questions',null,1],['realm.call','King George — the welcome to the realm','Step 5 — when they cannot',null,1],
+ ['george.toure','King George — the welcome to the realm','Step 6 (collectors’ circle)',null,1],['realm.end','King George — the welcome to the realm','At the end of the welcome',null,1],
+ ['george.alone','King George — the welcome to the realm','If the visitor would rather explore alone',null,1],
+ ['george.skip','King George — the welcome to the realm','If the visitor skips the welcome',null,1],['george.back','King George — the welcome to the realm','Welcome back (returning visitors)',null,1],
  ['george.room','King George — around the gallery','At the start of a room (on a tour)',null,1],['george.eyes','King George — around the gallery','When a visitor finds every hidden eye',null,1],
  ['george.arta','King George — around the gallery','About a painting (1st way of saying it)',null,1],['george.artb','King George — around the gallery','About a painting (2nd way)',null,1],
  ['george.artc','King George — around the gallery','About a painting (3rd way)',null,1],['george.artd','King George — around the gallery','About a painting (4th way)',null,1],
@@ -1409,7 +1457,8 @@ var TX=[['film.title','Opening film','Title','#loading .lt'],['film.sub','Openin
  ['george.coll','King George — around the gallery','At the start of each collection’s room',null,1],
  
  
- ['george.menu','King George — when visitors tap him','His question',null],['george.buy','King George — when visitors tap him','“How do I buy a painting?”',null,1],
+ ['george.menu','King George — when visitors tap him','His question',null],['george.askme','King George — when visitors tap him','His question, when visitors can ask him anything',null],
+ ['george.think','King George — when visitors tap him','While he thinks about a question',null],['george.askfail','King George — when visitors tap him','If he cannot answer just now',null,1],['george.nomic','King George — when visitors tap him','If the visitor’s microphone is switched off',null,1],['george.buy','King George — when visitors tap him','“How do I buy a painting?”',null,1],
  ['george.prints','King George — when visitors tap him','“Can I buy a print?” (when you have prints)',null,1],['george.noprints','King George — when visitors tap him','“Can I buy a print?” (before you have prints)',null,1],
  ['george.members','King George — when visitors tap him','“The collectors’ circle”',null,1],['george.contact','King George — when visitors tap him','“Contact Pam”',null,1],
  ['george.wall','King George — when visitors tap him','“See a painting on my wall” (when not at a painting)',null,1],
@@ -1834,7 +1883,7 @@ document.addEventListener('submit',function(e){LASTF=e.target},true);
 function trapOf(){var f=LASTF,i=f&&f.querySelector('.hp input');return{hp:i?i.value:'',ft:Date.now()-(f&&+f.dataset.t0||PAGE_T0)}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',trapForms);else trapForms();
 // time limits for the dashboard's requests (ms), so a stalled connection never leaves it waiting for ever; none for a save sent as the page closes
-var API_MS={draftSave:20000,draftGet:60000,draftClear:30000,catSave:60000,catRestore:60000,catImport:60000,catGet:60000,catHist:60000,catVer:60000,imgUpload:90000};
+var API_MS={ask:25000,draftSave:20000,draftGet:60000,draftClear:30000,catSave:60000,catRestore:60000,catImport:60000,catGet:60000,catHist:60000,catVer:60000,imgUpload:90000};
 function api(body,o){o=o||{};var h={'Content-Type':'application/json'};if(TOK)h.Authorization='Bearer '+TOK;
  if(/^(order|message|commission|sub|signup)$/.test(body.a)){var tr=trapOf();body.hp=tr.hp;body.ft=tr.ft;if(LASTF){LASTF.dataset.t0=''}}
  var s=JSON.stringify(body),ka=false,ac=null,tm=0,ms=o.keepalive?0:(o.ms||API_MS[body.a]||0);if(o.keepalive)try{ka=new Blob([s]).size<60000}catch(e){}
@@ -2792,7 +2841,7 @@ CATP.then(function(){var ld={"@context":"https://schema.org","@type":"ItemList",
 
 function openDoors(start){if(window.INTRO&&!INTRO.entered)INTRO.ready(function(){afterDoors();setTimeout(start,900)});else{var ld=$('loading');ld.style.opacity=0;setTimeout(function(){ld.style.display='none'},700);afterDoors();setTimeout(start,1600)}}
 function fallback(){if(window.INTRO)INTRO.stop();
- ['loading','gl','track','intro','hint','walk','where','title','hud'].forEach(function(id){var e=$(id);if(e)e.style.display='none'});
+ ['loading','gl','track','intro','hint','walk','where','title','hud','joy','cine'].forEach(function(id){var e=$(id);if(e)e.style.display='none'});
  $('colClose').style.display='none';var n3=$('no3d');if(n3)n3.hidden=false;openCollection();
 }
 
@@ -2800,7 +2849,7 @@ function boot3D(){
 /* ====================================================================================================================
    THE SURREAL WORLD (December 2026)
    A walk-around world, like pamsaviary.com: a courtyard on a mirror lake, a hall that twists like a corkscrew, a room
-   made of sky, a winding hall of doors, a starlit nave, and a balcony. Every hall hangs paintings in Pam's vintage frames.
+   made of sky, a winding hall of doors, a starlit nave, and a balcony. Paintings hang as bare canvases (no frames).
 
    How it is built. The whole world is first laid out along one straight line ("the ribbon": x = sideways, y = up,
    z = along the walk, getting smaller as you go forward). Then every point is bent and twisted on to the real path
@@ -2810,9 +2859,11 @@ function boot3D(){
 
    Files (joined in this order by dev/build/mkworld.py, inside boot3D() in dev/src/House of Pam.html):
      00-core.js   maths, triangles, shapes          30-plan.js    which painting hangs where
-     10-frames.js Pam's vintage frames              40-build.js   the rooms themselves
-     20-path.js   the path, bending and twisting    50-render.js  drawing: materials, glow, the sky
-     60-walk.js   walking, looking, the map, tours  70-ui.js      price bar, King George, start-up
+     10-frames.js Pam's vintage frames (wall view)  40-build.js   the rooms themselves
+     20-path.js   the path, bending and twisting    50-render.js  drawing: materials, glow, the sky, hanging
+     60-walk.js   walking, looking, keys            62-stick.js   the joystick
+     64-show.js   the showcase (cut-scene)          66-voice.js   King George's voice; the microphone
+     70-ui.js     price bar, King George, map, eyes 90-start.js   start-up
    ==================================================================================================================== */
 var THREE=window.THREE;if(!THREE){fallback();return}
 var canvas=$('gl'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -3218,12 +3269,14 @@ var KINDS={
  stairs:{name:'The Stair Room',W:6.0,H:7.0,bay:4.6,lead:5,min:24},
  ripple:{name:'The Ripple Room',W:5.0,H:4.4,bay:4.2,lead:4.5,min:22}};
 var ROOMS=['cloud','doors','stars','stairs','ripple'];
-function frameSize(k){var p=ART[k],F=frameStyle(frameOf(p))||frameStyle('gilt'),w=Math.max(.2,p.w*SCALE),h=Math.max(.2,p.h*SCALE);return{w:w,h:h,ow:w+2*(F.gap+F.fw),oh:h+2*(F.gap+F.fw)}}
+/* a painting's size on the wall. Paintings hang as bare canvases (no frames in the world), so w,h = ow,oh; the two pairs are
+   kept because the rest of the code speaks of a painting's 'outer' size */
+function frameSize(k){var p=ART[k],w=Math.max(.2,p.w*SCALE),h=Math.max(.2,p.h*SCALE);return{w:w,h:h,ow:w,oh:h}}
 function planWorld(){var z=0,i;SECS.length=0;HANGS.length=0;
  function add(o){o.i=SECS.length;o.z0=z;o.z1=z-o.len;z=o.z1-TH;o.hangs=[];SECS.push(o);return o}
  function hall(kind,o){var K=KINDS[kind],works=(o.works||[]).filter(function(k){return ART[k]}),soon=Math.min(o.soon||0,2),n=works.length+soon,len=Math.max(K.min,2*K.lead+K.bay*n);
   var S=add({id:o.id,kind:kind,name:K.name,title:o.title||'',desc:o.desc||'',coll:o.coll==null?null:o.coll,W:K.W,H:K.H,len:len,nsoon:o.soon||0}),bay=(len-2*K.lead)/Math.max(1,n);
-  for(var j=0;j<n;j++){var k=j<works.length?works[j]:null,side=j%2?1:-1,zz=S.z0-K.lead-bay*(j+.5),sz=k==null?{w:.85,h:1.19,ow:1.15,oh:1.49}:frameSize(k),fit=Math.min(1,(K.H-.8)/sz.oh,(2*bay-1)/sz.ow);   // a very large work is shown a little smaller, so it always fits its wall
+  for(var j=0;j<n;j++){var k=j<works.length?works[j]:null,side=j%2?1:-1,zz=S.z0-K.lead-bay*(j+.5),sz=k==null?{w:.95,h:1.33,ow:.95,oh:1.33}:frameSize(k),fit=Math.min(1,(K.H-.8)/sz.oh,(2*bay-1)/sz.ow);   // a very large work is shown a little smaller, so it always fits its wall
    var h={k:k,soon:k==null,sec:S.i,side:side,z:zz,w:sz.w*fit,h:sz.h*fit,ow:sz.ow*fit,oh:sz.oh*fit,y:Math.max(CY,sz.oh*fit/2+.32),i:HANGS.length};HANGS.push(h);S.hangs.push(h)}
   return S}
  var inColl={},favs=FAVS.filter(function(k){return ART[k]});COLLECTIONS.forEach(function(c){c.works.forEach(function(k){inColl[k]=1})});
@@ -3243,11 +3296,12 @@ function planWorld(){var z=0,i;SECS.length=0;HANGS.length=0;
    TWISTS.push({s0:s0+6,s1:s1-2,f:function(u){var s=s0+6+u*(s1-s0-8);for(var j=0;j<kn.length-1;j++)if(s<=kn[j+1][0])return kn[j][1]+(kn[j+1][1]-kn[j][1])*sm(kn[j][0],kn[j+1][0],s);return Math.PI*2}})}
   if(S.kind==='doors')HEADS.push({s0:s0+2,s1:s1-2,f:function(u){return .62*Math.sin(u*Math.PI*3)*Math.sin(u*Math.PI)}})});          // right, left, right, and straight again at both ends
  buildPath(-z+TH)}
-/* where to stand to look at a painting, for this screen's shape (the same rule as the earlier gallery) */
+/* where to stand to look at a painting, for this screen's shape: close enough that the painting fills most of the height
+   of a wide screen (its little plaque still in view beside it), or most of the width of a phone held upright */
 function fovFor(as){var deg=as>=1.2?50:as>=.8?58:68;return deg*Math.PI/180}
 function standFor(h){var S=SECS[h.sec],as=innerWidth/Math.max(1,innerHeight),vf=fovFor(as),hf=2*Math.atan(Math.tan(vf/2)*as),wide=as>1.05;
- var need=Math.max((h.ow+(wide?1.3:.35))/2/Math.tan(hf/2),(h.oh+(wide?1.5:2.1))/2/Math.tan(vf/2)),d=clamp(need,1.7,Math.min(5.6,2*S.W-.75));
- return{x:h.side*(S.W-.1-d),z:h.z,yaw:h.side>0?-Math.PI/2:Math.PI/2,pitch:as<.9?-.06:0}}
+ var need=Math.max((h.ow+(wide?1.5:.3))/2/Math.tan(hf/2),(wide?h.oh*1.52+.1:h.oh+1.7)/2/Math.tan(vf/2)),d=clamp(need,1.25,Math.min(5.6,2*S.W-.75));
+ return{x:h.side*(S.W-.1-d),z:h.z,yaw:h.side>0?-Math.PI/2:Math.PI/2,pitch:as<.9?-.07:0}}
 /* the stops along the walk, in order: places, collection titles and every painting */
 function planStops(){STOPS.length=0;
  SECS.forEach(function(S){
@@ -3547,12 +3601,12 @@ function rigidMat(o){o=o||{};var D={};if(o.vcol)D.VCOL='';if(o.map)D.MAP='';
  return new THREE.ShaderMaterial({uniforms:{uCapS:{value:CAPS},uCapM:{value:CAPM},map:{value:o.map||null},uFog:G.uFog,uFogD:G.uFogD,uTint:G.uTint,uTwinK:G.uTwinK,uLight:{value:o.light||1},uLd:{value:new THREE.Vector3().fromArray(o.ld||[0,.64,.77]).normalize()},uTwin:{value:0},uCY:{value:0},uSY:{value:1}},defines:D,vertexShader:RIGV,fragmentShader:RIGF,side:THREE.DoubleSide})}
 /* paintings, plaques and signs: a picture shown as it is. ADD = drawn as light (signs); the picture's own colours otherwise */
 var ARTV='uniform float uTwin,uCY,uSY;varying vec2 vU;varying vec3 vW;varying float vD;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vD=uTwin*max(0.,uCY+position.y*uSY);gl_Position=projectionMatrix*viewMatrix*w;}';
-var ARTF='uniform sampler2D map;uniform float uFogD,uTwinK,uGlow,uOn;uniform vec3 uFog,uTint,uCol;varying vec2 vU;varying vec3 vW;varying float vD;\n'+
- 'void main(){vec4 t=texture2D(map,vU);float fg=1.-exp(-length(vW-cameraPosition)*uFogD);\n'+
+var ARTF='uniform sampler2D map;uniform float uFogD,uTwinK,uGlow,uOn,uBias;uniform vec3 uFog,uTint,uCol;varying vec2 vU;varying vec3 vW;varying float vD;\n'+
+ 'void main(){vec4 t=texture2D(map,vU,uBias);float fg=1.-exp(-length(vW-cameraPosition)*uFogD);\n'+
  '#ifdef ADD\n float a=t.a*uOn*(1.-fg);if(vD>0.)a*=1.-clamp(vD*uTwinK,0.,.92);gl_FragColor=vec4(uCol*uGlow*a,a);\n'+
  '#elif defined(INK)\n float a=t.a*uOn*(1.-fg*.6);if(vD>0.)a*=1.-clamp(vD*uTwinK,0.,.92);gl_FragColor=vec4(uCol,a);\n'+
  '#else\n vec3 c=mix(uCol,t.rgb,uOn);if(vD>0.)c=mix(c,uTint,clamp(vD*uTwinK,0.,.92));gl_FragColor=vec4(mix(c,uFog,fg*.85),1.);\n#endif\n}';
-function artMat(tex,o){o=o||{};var m=new THREE.ShaderMaterial({uniforms:{map:{value:tex},uFog:G.uFog,uFogD:G.uFogD,uTint:G.uTint,uTwinK:G.uTwinK,uGlow:{value:o.glow||1},uOn:{value:o.on==null?1:o.on},uCol:{value:c3(o.col||'#cfc6d6')},uTwin:{value:0},uCY:{value:0},uSY:{value:1}},
+function artMat(tex,o){o=o||{};var m=new THREE.ShaderMaterial({uniforms:{map:{value:tex},uFog:G.uFog,uFogD:G.uFogD,uTint:G.uTint,uTwinK:G.uTwinK,uGlow:{value:o.glow||1},uOn:{value:o.on==null?1:o.on},uBias:{value:0},uCol:{value:c3(o.col||'#cfc6d6')},uTwin:{value:0},uCY:{value:0},uSY:{value:1}},
   defines:o.add?{ADD:''}:o.ink?{INK:''}:{},vertexShader:ARTV,fragmentShader:ARTF,side:THREE.DoubleSide});
  if(o.ink){m.transparent=true;m.depthWrite=false}
  if(o.add){m.transparent=true;m.depthWrite=false;m.blending=THREE.CustomBlending;m.blendSrc=THREE.OneFactor;m.blendDst=THREE.OneFactor;m.blendSrcAlpha=THREE.ZeroFactor;m.blendDstAlpha=THREE.OneFactor}return m}
@@ -3582,7 +3636,7 @@ function addMesh(sec,x,twin){x.matrixAutoUpdate=false;x.matrixWorldNeedsUpdate=t
 function meshWorld(){OUT.forEach(function(q){var m=q.m;m._3=m._3||surfMat(m);var x=new THREE.Mesh(geo(q.d),m._3);if(m.floor)x.renderOrder=2;addMesh(q.sec,x,false);
   if(q.d.twin){var t=new THREE.Mesh(geo(q.d.twin),m._3);t.renderOrder=-1;addMesh(q.sec,t,true)}q.d=null});OUT.length=0}
 
-/* ---------- things that stay rigid: paintings in their frames, signs, statues ---------- */
+/* ---------- things that stay rigid: paintings (bare canvases: no frames in the world), signs, statues ---------- */
 var _m4=new THREE.Matrix4(),_m4b=new THREE.Matrix4(),FLIP=new THREE.Matrix4().makeScale(1,-1,1);
 /* place a rigid thing whose own origin sits at ribbon point (x,y,z), turned ry about the upright; its twin is the same thing
    mirrored in the floor */
@@ -3614,14 +3668,25 @@ function soonCanvas(){return textCanvas(512,720,function(x,W,H){var g=x.createLi
  x.strokeStyle='rgba(255,255,255,.07)';for(var i=0;i<26;i++){x.beginPath();x.moveTo(i*22,0);x.bezierCurveTo(i*22+18,H*.3,i*22-18,H*.7,i*22+6,H);x.stroke()}
  x.fillStyle='#e9ddff';x.textAlign='center';x.font='italic 500 58px "Cormorant Garamond",Georgia,serif';x.fillText('In the studio',W/2,H/2-8);x.font='400 24px Jost,Helvetica,Arial,sans-serif';x.fillStyle='#bfb2dc';x.fillText('COMING SOON',W/2,H/2+38)})}
 var SLABS={twist:'#17122b',cloud:'#f7f7fc',doors:'#f3ead2',stars:'#0f0b22',stairs:'#f4f1fa',ripple:null};
-function hangAll(){FRAMEM=FRAMEM||rigidMat({vcol:1});var soonT=null;
- HANGS.forEach(function(h){var S=SECS[h.sec],p=h.soon?null:ART[h.k],P=frameParts(h.soon?'gothic':frameOf(p),h.w,h.h),sc=SLABS[S.kind],pq=!h.soon&&!(mobile&&innerHeight>innerWidth),slab=sc?[h.ow+.56+(pq?.56:0),h.oh+.56,sc,pq?.28:0]:null;
+/* Paintings hang as bare canvases (Pam's choice, December 2026): a thin stretched canvas whose edges take the painting's own
+   darkest colour, a soft shadow on the wall behind it, and the picture on its face. The vintage frames (10-frames.js) are
+   still used by 'View on your wall'. */
+var CANVD=.042;
+function boxVerts(col,c,size){var keep=MATS.map(function(m){return m.v}),m_=mat({col:col});MATS.forEach(function(m){m.v=[]});box(m_,B0,c,size);var v=m_.v;MATS.pop();MATS.forEach(function(m,i){m.v=keep[i]});return v}
+function edgeCol(hex){var a=lin(hex||'#cfc6d6');return[a[0]*.3+.012,a[1]*.3+.01,a[2]*.3+.014]}
+/* a soft shadow: only the blurred shadow of a square is drawn (the square itself is kept off the picture), so it has no hard edge */
+function shadowCanvas(){return textCanvas(256,256,function(x){x.clearRect(0,0,256,256);x.shadowColor='rgba(0,0,0,1)';x.shadowBlur=22;x.shadowOffsetX=600;x.fillStyle='#000';x.fillRect(52-600,52,152,152)})}
+function hangAll(){FRAMEM=FRAMEM||rigidMat({vcol:1});var soonT=null,shT=canvasTex(shadowCanvas());
+ HANGS.forEach(function(h){var S=SECS[h.sec],p=h.soon?null:ART[h.k],sc=SLABS[S.kind],pq=!h.soon&&!(mobile&&innerHeight>innerWidth),slab=sc?[h.ow+.56+(pq?.56:0),h.oh+.56,sc,pq?.28:0]:null;
+  var P={z:CANVD,parts:[{v:boxVerts('#808080',[0,0,CANVD/2-.001],[h.w,h.h,CANVD]),col:edgeCol(p?p.bg:'#1a1430'),metal:0}]};
   var x=h.side*(S.W-(slab?.065:.004)),ry=h.side>0?-Math.PI/2:Math.PI/2;placeRigid(h.sec,new THREE.Mesh(frameGeo(P,slab),FRAMEM),x,h.y,h.z,ry,twinMatOf(FRAMEM,h.y,1));
+  var sh=new THREE.Mesh(QUAD,artMat(shT,{ink:1,col:'#05030c'}));sh.material.uniforms.uOn.value=sc&&lin(sc)[1]<.05?0:.42;   // the shadow it casts on the wall (none is needed on a dark panel)
+  if(sh.material.uniforms.uOn.value>0)placeRigid(h.sec,sh,x,h.y,h.z,ry,null,new THREE.Matrix4().makeTranslation(.03,-.055,.004).multiply(_m4b.makeScale(h.w*1.684,h.h*1.684,1)));
   var T=h.soon?null:artTex(h.k),am=artMat(h.soon?(soonT=soonT||canvasTex(soonCanvas())):T.tex,{on:h.soon||T.ok?1:0,col:p?p.bg:'#1a1430'});if(T)T.users.push(am);
-  var L=new THREE.Matrix4().makeTranslation(0,0,P.z).multiply(_m4b.makeScale(h.w,h.h,1)),q=placeRigid(h.sec,new THREE.Mesh(QUAD,am),x,h.y,h.z,ry,twinMatOf(am,h.y,h.h),L);
+  var L=new THREE.Matrix4().makeTranslation(0,0,CANVD+.0015).multiply(_m4b.makeScale(h.w,h.h,1)),q=placeRigid(h.sec,new THREE.Mesh(QUAD,am),x,h.y,h.z,ry,twinMatOf(am,h.y,h.h),L);
   // where it is in the world, for pointing at it and for King George
   var e=q.matrix.elements;h.c=new THREE.Vector3(e[12],e[13],e[14]);h.ax=new THREE.Vector3(e[0],e[1],e[2]).normalize();h.ay=new THREE.Vector3(e[4],e[5],e[6]).normalize();h.n=new THREE.Vector3(e[8],e[9],e[10]).normalize();
-  h.hw=h.ow/2;h.hh=h.oh/2;h.x=x;h.ry=ry;h.T=T;h.tris=P.parts.reduce(function(t,q){return t+q.v.length/24},0)})}
+  h.hw=h.w/2;h.hh=h.h/2;h.x=x;h.ry=ry;h.T=T;h.am=am})}
 function plaqueCanvas(p){var k=mobile||LITE?.4:.55;return textCanvas(Math.round(1280*k),Math.round(720*k),function(x){x.scale(2*k,2*k);var W=640,H=360;x.fillStyle='#17122b';x.fillRect(0,0,W,H);x.strokeStyle='rgba(217,191,144,.75)';x.lineWidth=3;x.strokeRect(9,9,W-18,H-18);x.fillStyle='#f6f0ff';
  x.font='italic 600 72px "Cormorant Garamond",Georgia,serif';wrapLines(x,p.t,W-70).slice(0,2).forEach(function(l,i){x.fillText(l,38,92+i*68)});
  x.font='400 40px Jost,Helvetica,Arial,sans-serif';x.fillStyle='#d6cbe8';x.fillText(p.m||'',40,H-104);
@@ -3664,8 +3729,8 @@ function fs(mat_,target){FSQ.material=mat_;R3.setRenderTarget(target||null);R3.r
 function resize(){var cap=Math.sqrt((mobile?2.4e6:4.4e6)/Math.max(1,innerWidth*innerHeight)),d=Math.min(Q.dpr,Math.max(.75,cap)),w=Math.max(2,Math.floor(innerWidth*d)),h=Math.max(2,Math.floor(innerHeight*d));R3.setPixelRatio(1);R3.setSize(w,h,false);
  if(RT)RT.dispose();BD.concat(BU).forEach(function(r){r.dispose()});BD=[];BU=[];RT=mkRT(w,h,Q.samples,true);
  if(Q.bloom){var bw=w>>1,bh=h>>1;for(var i=0;i<5&&bw>8&&bh>8;i++){BD.push(mkRT(bw,bh,0,false));if(i)BU.push(mkRT(bw<<1,bh<<1,0,false));bw>>=1;bh>>=1}}
- var as=innerWidth/Math.max(1,innerHeight);C3.fov=fovFor(as)*180/Math.PI;C3.aspect=as;C3.updateProjectionMatrix();MOTE.material.uniforms.uPx.value=h/900*1.6;dirty=3}
-var FADE=1;
+ var as=innerWidth/Math.max(1,innerHeight);C3.fov=FOV0=fovFor(as)*180/Math.PI;C3.aspect=as;C3.updateProjectionMatrix();MOTE.material.uniforms.uPx.value=h/900*1.6;dirty=3}
+var FADE=1,FOV0=50;
 /* the bright parts of the picture are shrunk step by step (each step spreads them wider), then added back together: that is the glow */
 function finish(){var n=BD.length,i;
  if(Q.bloom&&n){M_BRIGHT.uniforms.t.value=RT.texture;fs(M_BRIGHT,BD[0]);
@@ -3688,8 +3753,10 @@ var MOTE=(function(){var N=mobile||LOWGPU?140:320,p=new Float32Array(N*3),s=new 
  var x=new THREE.Points(g,m);x.frustumCulled=false;x.matrixAutoUpdate=false;x.renderOrder=4;S3.add(x);return x})();
 /* ---------- walking and looking ----------
    me = where the visitor stands on the ribbon (x across, z along) and where they look (yaw = turned left of straight ahead,
-   pitch = up). Drag to look; W A S D or the arrow keys to walk; tap or click the floor to walk there, a painting to walk up to
-   it; on a phone, press and hold to keep walking. glide = a walk the gallery is doing for you (to a painting, on a tour). */
+   pitch = up). Drag to look; W A S D, the arrow keys or the joystick in the corner (62-stick.js) to walk, Shift to hurry; tap or
+   click the floor to walk there, a painting to walk up to it. E opens the painting you are standing at (or walks you to the
+   nearest one), Z its close-up. glide = a walk the gallery is doing for you (to a painting, on a tour, or the showcase in
+   64-show.js). The mouse wheel does not walk (Pam's choice, December 2026). */
 var me={x:0,z:-6,yaw:0,pitch:0},vel={f:0,s:0},dirty=3,NOWS=0,glide=null,keys={},lastIn=performance.now(),bobT=0,started=false;
 var ZMAX=0,ZMIN=0;
 function covered(){return !col.hidden||!prs.hidden||anyPage()||(window.INTRO&&INTRO.up)||!!document.querySelector('dialog[open]')||(window.wallEl&&!wallEl.hidden)||!$('lost').hidden}   // a page, a window, the wall view or the opening covers the 3D
@@ -3705,9 +3772,10 @@ function tryMove(dx,dz){var nx=me.x+dx,nz=clamp(me.z+dz,ZMIN,ZMAX),l=limAt(nz),i
 function limSoft(z){var l=limAt(z);for(var d=.25;d<=2;d+=.25)l=Math.min(l,limAt(z+d)+d*1.15,limAt(z-d)+d*1.15);return l}
 function nearAng(a,ref){while(a-ref>Math.PI)a-=Math.PI*2;while(ref-a>Math.PI)a+=Math.PI*2;return a}
 /* walk there for the visitor. b = {x,z,yaw,pitch}; o.then runs on arrival; o.turn=false keeps looking the way you already are */
-function goTo(b,o){o=o||{};var d=Math.hypot(b.x-me.x,b.z-me.z),ty=d>.4?Math.atan2(-(b.x-me.x),-(b.z-me.z)):me.yaw;
- var a={x:me.x,z:me.z,yaw:me.yaw,pitch:me.pitch},yb=b.yaw==null?ty:b.yaw,dur=reduce?0:o.dur||clamp(d/(o.speed||3.1)+.5,.9,9);
- glide={a:a,b:{x:b.x,z:b.z,yaw:yb,pitch:b.pitch||0},ty:nearAng(ty,a.yaw),far:d>3.2,t0:NOWS,dur:dur,then:o.then||null};glide.b.yaw=nearAng(yb,glide.far?glide.ty:a.yaw);dirty=3}
+/* (o.direct = turn straight to it, without first looking where you are going; o.keep = this walk belongs to the showcase) */
+function goTo(b,o){o=o||{};if(!o.keep)showEnd(true);turnBack=null;var d=Math.hypot(b.x-me.x,b.z-me.z),ty=d>.4?Math.atan2(-(b.x-me.x),-(b.z-me.z)):me.yaw;
+ var a={x:me.x,z:me.z,yaw:me.yaw,pitch:me.pitch},yb=b.yaw==null?ty:b.yaw,dur=reduce?0:o.dur||clamp(d/(o.speed||5.2)+.45,.7,6.5);
+ glide={a:a,b:{x:b.x,z:b.z,yaw:yb,pitch:b.pitch||0},ty:nearAng(ty,a.yaw),far:!o.direct&&d>3.2,t0:NOWS,dur:dur,then:o.then||null};glide.b.yaw=nearAng(yb,glide.far?glide.ty:a.yaw);dirty=3}
 function stopGlide(){glide=null}
 function glideStep(){var g=glide,t=g.dur?clamp((NOWS-g.t0)/g.dur,0,1):1,e=ease(t),x=mix(g.a.x,g.b.x,e),z=mix(g.a.z,g.b.z,e),l=limSoft(z);
  x=t<1?clamp(x,-l,l):g.b.x;if(t<1)for(var i=0;i<SOLIDS.length;i++){var s=SOLIDS[i],ex=x-s.x,ez=z-s.z,d=Math.hypot(ex,ez),r=s.r+.3;if(d<r&&d>1e-4){x=s.x+ex/d*r;z=s.z+ez/d*r}}   // step round columns and piers
@@ -3717,7 +3785,7 @@ function glideStep(){var g=glide,t=g.dur?clamp((NOWS-g.t0)/g.dur,0,1):1,e=ease(t
  if(t>=1){glide=null;me.yaw=nearAng(me.yaw,0);if(g.then)g.then()}}
 /* jump there with a quick fade (the map) */
 var fadeTo=null;
-function jumpTo(b,then){if(reduce){me.x=b.x;me.z=b.z;me.yaw=b.yaw||0;me.pitch=b.pitch||0;glide=null;dirty=3;if(then)then();return}fadeTo={b:b,t0:NOWS,then:then||null,done:false};dirty=3}
+function jumpTo(b,then){showEnd(true);turnBack=null;if(reduce){me.x=b.x;me.z=b.z;me.yaw=b.yaw||0;me.pitch=b.pitch||0;glide=null;dirty=3;if(then)then();return}fadeTo={b:b,t0:NOWS,then:then||null,done:false};dirty=3}
 
 /* ---------- the camera ---------- */
 var _F=new THREE.Matrix4(),_L=new THREE.Matrix4(),_R=new THREE.Matrix4(),CAMP=new THREE.Vector3();
@@ -3766,37 +3834,47 @@ function goStop(i,o){if(i==null||!STOPS[i])return;tgtStop=i;var s=STOPS[i];goTo(
 function step(dir){if(window.__G)window.__G.stopTour();stopAuto();var i=planStep(dir);if(i!=null)goStop(i)}
 
 /* ---------- hands on: mouse, touch, keys, wheel ---------- */
-var drag=null,holdT=0,walking=false;
+var drag=null;
 function touched(){lastIn=performance.now();dirty=Math.max(dirty,2)}
-function userTook(){if(window.__G)window.__G.stopTour();stopAuto();if(glide)stopGlide();tgtStop=null}
+function userTook(){if(window.__G)window.__G.stopTour();stopAuto();if(glide)stopGlide();tgtStop=null;turnBack=null}
 canvas.style.touchAction='none';
 canvas.addEventListener('pointerdown',function(e){if(e.button>0||!started)return;touched();try{canvas.setPointerCapture(e.pointerId)}catch(_){}
- drag={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now(),moved:false,touch:e.pointerType!=='mouse'};
- clearTimeout(holdT);if(drag.touch)holdT=setTimeout(function(){if(drag&&!drag.moved){userTook();walking=true}},340)});
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now(),moved:false,touch:e.pointerType!=='mouse'}});
 canvas.addEventListener('pointermove',function(e){touched();
  if(!drag||e.pointerId!==drag.id){if(e.pointerType==='mouse'&&started){var q=pickAt(e.clientX,e.clientY);canvas.style.cursor=q?'pointer':'grab';var tip=$('tip');if(q){tip.innerHTML='<i>'+esc(ART[q.k].t)+'</i> · '+esc(ART[q.k].p);tip.style.left=(e.clientX+16)+'px';tip.style.top=(e.clientY+16)+'px';tip.style.opacity=1}else tip.style.opacity=0}return}
  var dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
- if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>7){drag.moved=true;if(!walking)userTook();canvas.style.cursor='grabbing'}
+ if(showLocked())return;
+ if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>7){drag.moved=true;showEnd(true);userTook();canvas.style.cursor='grabbing'}
  if(drag.moved){var k=(C3.fov*Math.PI/180)/Math.max(1,innerHeight)*1.15;me.yaw+=dx*k;me.pitch=clamp(me.pitch+dy*k,-1.05,1.05)}});
-function pointerEnd(e){if(!drag||e.pointerId!==drag.id)return;var d=drag;drag=null;clearTimeout(holdT);canvas.style.cursor='grab';
- if(walking){walking=false;return}if(d.moved||e.type==='pointercancel'||performance.now()-d.t>600)return;
+function pointerEnd(e){if(!drag||e.pointerId!==drag.id)return;var d=drag;drag=null;canvas.style.cursor='grab';
+ if(d.moved||e.type==='pointercancel'||performance.now()-d.t>600||showLocked())return;
  $('tip').style.opacity=0;var ey=eyeAt(e.clientX,e.clientY);if(ey&&!ey.found){eyeFound(ey);return}var q=pickAt(e.clientX,e.clientY);
  if(q){userTook();var st=STOPS[q.stop],at=Math.hypot(st.x-me.x,st.z-me.z)<1.3&&Math.cos(me.yaw-st.yaw)>.8;if(at)openArt(q.k);else goStop(q.stop);return}
- var f=floorAt(e.clientX,e.clientY);if(f){userTook();var l=limAt(clamp(f.z,ZMIN,ZMAX));goTo({x:clamp(f.x,-l,l),z:clamp(f.z,ZMIN,ZMAX)},{speed:3.4})}}
+ var f=floorAt(e.clientX,e.clientY);if(f){userTook();var l=limAt(clamp(f.z,ZMIN,ZMAX));goTo({x:clamp(f.x,-l,l),z:clamp(f.z,ZMIN,ZMAX)},{speed:5.6})}}
 canvas.addEventListener('pointerup',pointerEnd);canvas.addEventListener('pointercancel',pointerEnd);
+/* the wheel does not walk; a trackpad pinch at a painting still opens the close-up viewer */
 canvas.addEventListener('wheel',function(e){if(!started)return;e.preventDefault();touched();
- if(e.ctrlKey){var k=hereArt();if(k!=null&&e.deltaY<0&&!zv.open)openZoom(k);return}   // a trackpad pinch at a painting opens the close-up viewer
- userTook();vel.f=clamp(vel.f+clamp(e.deltaY,-120,120)*.022,-3.2,3.2)},{passive:false});
+ if(e.ctrlKey){var k=hereArt();if(k!=null&&e.deltaY<0&&!zv.open)openZoom(k)}},{passive:false});
 function typing(e){var t=e.target;return t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable)}
-var WALKKEYS={KeyW:1,KeyA:1,KeyS:1,KeyD:1,KeyQ:1,KeyE:1,ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1};
+var WALKKEYS={KeyW:1,KeyA:1,KeyS:1,KeyD:1,ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1};
+/* a walking key that is really down: one held since before a showcase began does not count until it is pressed afresh */
+function K(c){return keys[c]&&!(show&&show.held[c])?1:0}
+/* the painting nearest to where you stand in this room (for E) */
+function nearHang(){var best=null,bd=14;HANGS.forEach(function(h){if(h.soon||h.sec!==curSec)return;var st=STOPS[h.stop],d=Math.hypot(st.x-me.x,st.z-me.z);if(d<bd){bd=d;best=h}});return best}
+function inspect(){var h=hereHang();if(h&&!document.body.classList.contains('gIntro')){openArt(h.k);return}var n=nearHang();if(n){userTook();goStop(n.stop)}}
 addEventListener('keydown',function(e){if(!started||covered()||typing(e)||e.metaKey||e.ctrlKey||e.altKey)return;touched();
- if(WALKKEYS[e.code]){if(e.target&&e.target.closest&&e.target.closest('#gBub,#mapD'))return;e.preventDefault();if(!keys[e.code]){keys[e.code]=1;userTook()}return}
+ if(e.code==='ShiftLeft'||e.code==='ShiftRight'){keys[e.code]=1;return}
+ if(WALKKEYS[e.code]){e.preventDefault();if(!keys[e.code]){keys[e.code]=1;if(!showLocked()){userTook();showEnd()}}return}   // (pressed while a showcase has the camera: it lets go as soon as it can)
  if(e.target!==document.body&&e.target!==canvas&&e.target!==document.documentElement)return;   // a focused button keeps its own keys
  if(e.key==='n'||e.key==='N'||e.key==='PageDown'||e.key===']'){e.preventDefault();step(1)}
  else if(e.key==='p'||e.key==='P'||e.key==='PageUp'||e.key==='['){e.preventDefault();step(-1)}
  else if(e.key==='m'||e.key==='M'){e.preventDefault();openMap()}
- else if(e.key==='Enter'||e.key===' '){var k=hereArt();if(k!=null){e.preventDefault();openArt(k)}}});
-addEventListener('keyup',function(e){delete keys[e.code]});addEventListener('blur',function(){keys={};walking=false});
+ else if(e.key==='e'||e.key==='E'){e.preventDefault();inspect()}
+ else if(e.key==='z'||e.key==='Z'){var kz=hereArt();if(kz!=null){e.preventDefault();openZoom(kz,null)}}
+ else if(e.key==='t'||e.key==='T'){if(window.__G){e.preventDefault();window.__G.talk()}}
+ else if(e.key==='Escape'){if(show&&!showLocked())showEnd()}
+ else if(e.key==='Enter'||e.key===' '){if(window.__G&&window.__G.next()){e.preventDefault();return}var k=hereArt();if(k!=null){e.preventDefault();openArt(k)}}});
+addEventListener('keyup',function(e){delete keys[e.code];if(show)delete show.held[e.code]});addEventListener('blur',function(){keys={};if(show)show.held={}});
 
 /* ---------- walk for me: the gallery walks you from painting to painting, pausing at each ---------- */
 var auto=null;
@@ -3804,19 +3882,21 @@ function autoBtn(){var b=$('wfm');if(b){b.setAttribute('aria-pressed',auto?'true
 function stopAuto(){if(!auto)return;clearTimeout(auto.t);auto=null;autoBtn()}
 function startAuto(){if(window.__G)window.__G.stopTour();stopAuto();auto={t:0};autoBtn();
  (function next(){if(!auto)return;var i=planStep(1);if(i==null){stopAuto();return}var s=STOPS[i];
-  goStop(i,{speed:2.1,then:function(){if(!auto)return;auto.t=setTimeout(next,s.art!=null?(reduce?7000:5200):s.end?0:1400);if(s.end)stopAuto()}})})()}
+  goStop(i,{speed:3.3,then:function(){if(!auto)return;auto.t=setTimeout(next,s.art!=null?(reduce?7000:4800):s.end?0:1100);if(s.end)stopAuto()}})})()}
 
 /* ---------- each frame ---------- */
 var lastT=0,ema=16,slowN=0,frameN=0;
 function update(dt){
  if(!started&&!reduce){me.yaw=Math.sin(NOWS*.13)*.07;me.pitch=.04+Math.sin(NOWS*.1)*.015}   // before Begin: the view breathes a little
- if(fadeTo){var ft=(NOWS-fadeTo.t0)/.28;if(!fadeTo.done){FADE=clamp(1-ft,0,1);if(ft>=1){var b=fadeTo.b;me.x=b.x;me.z=b.z;me.yaw=b.yaw||0;me.pitch=b.pitch||0;glide=null;vel.f=vel.s=0;fadeTo.done=true;fadeTo.t0=NOWS}}
+ if(fadeTo){var ft=(NOWS-fadeTo.t0)/.22;if(!fadeTo.done){FADE=clamp(1-ft,0,1);if(ft>=1){var b=fadeTo.b;me.x=b.x;me.z=b.z;me.yaw=b.yaw||0;me.pitch=b.pitch||0;glide=null;vel.f=vel.s=0;fadeTo.done=true;fadeTo.t0=NOWS}}
   else{FADE=clamp(ft,0,1);if(ft>=1){var th=fadeTo.then;fadeTo=null;FADE=1;if(th)th()}}dirty=3}
  if(glide){glideStep();dirty=Math.max(dirty,2)}
- else{var f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)+(walking?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0),tu=(keys.ArrowLeft||keys.KeyQ?1:0)-(keys.ArrowRight||keys.KeyE?1:0),sp=keys.ShiftLeft||keys.ShiftRight?3.6:2.1;
-  if(tu){me.yaw+=tu*1.7*dt;dirty=Math.max(dirty,2)}
-  var kk=1-Math.exp(-dt*(f||s?7:5));if(f||s){vel.f+=(f*sp-vel.f)*kk;vel.s+=(s*sp*.8-vel.s)*kk}else{vel.f*=1-kk;vel.s*=1-kk}
-  if(Math.abs(vel.f)>.02||Math.abs(vel.s)>.02){var sy=Math.sin(me.yaw),cy=Math.cos(me.yaw);tryMove((-sy*vel.f+cy*vel.s)*dt,(-cy*vel.f-sy*vel.s)*dt);bobT+=dt;dirty=Math.max(dirty,2)}else{vel.f=vel.s=0}}
+ else{var jo=joy.on&&!(show&&show.joyHeld),f=(K('KeyW')||K('ArrowUp'))-(K('KeyS')||K('ArrowDown')),s=K('KeyD')-K('KeyA'),tu=K('ArrowLeft')-K('ArrowRight')-(jo?joy.x:0),sp=keys.ShiftLeft||keys.ShiftRight?6.4:3.5;
+  var tf=f*sp-(jo?joy.y*5.4:0),ts=s*sp*.8;   // the joystick: up = forward (the further, the faster), sideways = turn
+  if(tu){me.yaw+=tu*2.2*dt;dirty=Math.max(dirty,2)}
+  var kk=1-Math.exp(-dt*(tf||ts?8:6));if(tf||ts){vel.f+=(tf-vel.f)*kk;vel.s+=(ts-vel.s)*kk}else{vel.f*=1-kk;vel.s*=1-kk}
+  if(Math.abs(vel.f)>.02||Math.abs(vel.s)>.02){var sy=Math.sin(me.yaw),cy=Math.cos(me.yaw);tryMove((-sy*vel.f+cy*vel.s)*dt,(-cy*vel.f-sy*vel.s)*dt);bobT+=dt*clamp(Math.hypot(vel.f,vel.s)/2.8,.7,1.5);dirty=Math.max(dirty,2)}else{vel.f=vel.s=0}}
+ showTick(dt);
  if(started)for(var i=0;i<EYES.length;i++){var E=EYES[i];if(!E.found&&E.y<2.3&&E.sec===curSec&&Math.hypot(E.x-me.x,E.z-me.z)<1.2)eyeFound(E)}   // walking right up to an eye at eye level finds it too
  showRooms();airUpdate();camUpdate()}
 function frame(time){requestAnimationFrame(frame);
@@ -3828,6 +3908,109 @@ function frame(time){requestAnimationFrame(frame);
  lastT=time;update(dt);
  R3.setRenderTarget(RT);R3.clear();R3.render(S3,C3);finish();if(dirty>0)dirty--;
  if(HUD)HUD()}
+/* ---------- the joystick: a round pad in the corner, on computers and phones alike ----------
+   Drag its knob up to walk forward (the further, the faster), down to step back, and sideways to turn. joy.x and joy.y run
+   from -1 to 1 and are read by update() in 60-walk.js. It is an extra for the mouse and for fingers: the keys, the buttons
+   and the Map all still work without it, so it is hidden from screen readers. */
+var joy={x:0,y:0,on:false},joyEl=$('joy');
+(function(){if(!joyEl)return;var knob=$('joyKnob'),id=null;
+ function at(e){var r=joyEl.getBoundingClientRect(),R=r.width*.33,dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(1,R/d);dx*=k;dy*=k;
+  knob.style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)';
+  var nx=dx/R,ny=dy/R,m=Math.hypot(nx,ny),dead=.16;
+  if(m<dead){joy.x=joy.y=0}else{var g=Math.pow((m-dead)/(1-dead),1.3)/m;joy.x=nx*g;joy.y=ny*g}}   // a small dead spot in the middle, then gently at first
+ function end(e){if(id==null||(e&&e.pointerId!==id))return;id=null;joy.on=false;joy.x=joy.y=0;joyEl.classList.remove('on');knob.style.transform='';if(show)show.joyHeld=false}
+ joyEl.addEventListener('pointerdown',function(e){if(e.button>0||!started)return;e.preventDefault();id=e.pointerId;try{joyEl.setPointerCapture(id)}catch(_){}
+  joyEl.classList.add('on');if(!showLocked()){userTook();showEnd()}joy.on=true;at(e);touched()});
+ joyEl.addEventListener('pointermove',function(e){if(e.pointerId!==id)return;at(e);touched()});
+ joyEl.addEventListener('pointerup',end);joyEl.addEventListener('pointercancel',end);joyEl.addEventListener('lostpointercapture',end);
+ joyEl.addEventListener('contextmenu',function(e){e.preventDefault()});addEventListener('blur',function(){end(null)})})();
+/* ---------- the showcase: walk past a painting and the camera turns to it and holds, like a cut-scene ----------
+   show = the painting being showcased (or null). Two ways in:
+     - walking past one you have not looked at yet (keys or joystick): the camera takes over, glides to the painting's
+       viewing spot and holds there (show.auto). Once per painting per visit, so walking back is never interrupted.
+     - arriving at a painting any other way (next/previous, Walk for me, a tour, a click, or simply walking up to it).
+   While it shows: dark bars close in at the top and foot of the screen (html.cine), the view creeps slowly closer, and the
+   painting is swapped for its sharpest picture (sharpen). Nothing is ever drawn over the painting or changes its colours.
+   Ways out: any fresh press of a walking key or the joystick, a drag, Escape, or any button that walks you elsewhere. A key
+   that was already held when it began (you were walking) does not count; if it is still held a few seconds later, the walk
+   simply carries on. After a take-over the view turns back to the way you were heading.
+   Visitors who ask their device for less motion are never taken over, and the view does not creep. */
+var show=null,showMute=null,turnBack=null,showZ=0,showK=.075,HIQ=[];
+function showLocked(){return !!(show&&NOWS<show.lock)}
+/* the painting's sharpest picture, loaded when it is first showcased; only the most recent few are kept (fewer on phones) */
+function sharpen(h){var T=h.T,p=ART[h.k];if(!T||T.hi||T.hiAsked||LITE||!p||!p.full)return;T.hiAsked=true;
+ var cap=Math.min(mobile?2048:4096,R3.capabilities.maxTextureSize||2048),im=new Image();im.decoding='async';
+ im.onload=function(){var s=Math.min(1,cap/Math.max(im.naturalWidth,im.naturalHeight)),had=T.tex.image?Math.max(T.tex.image.width||0,T.tex.image.naturalWidth||0,T.tex.image.height||0,T.tex.image.naturalHeight||0):0;
+  if(Math.max(im.naturalWidth,im.naturalHeight)*s<=had*1.1){T.hiAsked=false;T.hi=T.tex;return}   // nothing sharper to be had
+  var src=im;if(s<1){src=cnv(Math.round(im.naturalWidth*s),Math.round(im.naturalHeight*s));src.getContext('2d').drawImage(im,0,0,src.width,src.height)}
+  var t=new THREE.Texture(src);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=R3.capabilities.getMaxAnisotropy();t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.needsUpdate=true;
+  T.hi=t;T.users.forEach(function(m){m.uniforms.map.value=t});HIQ.push(T);dirty=3;
+  while(HIQ.length>(mobile?2:3)){var o=HIQ.shift();o.users.forEach(function(m){m.uniforms.map.value=o.tex});if(o.hi&&o.hi!==o.tex)o.hi.dispose();o.hi=null;o.hiAsked=false}};
+ im.onerror=function(){T.hiAsked=false};im.src=p.full}
+function cineHint(){var e=$('cineHint');if(e)e.textContent=TOUCH?'Tap the painting to inspect it':'E  inspect  ·  Z  look closer  ·  walk on when you’re ready'}
+function showStart(h,auto){if(show){if(show.h===h)return;showEnd(true)}
+ h.seen=true;show={h:h,auto:!!auto,t0:NOWS,lock:auto?NOWS+1.7:0,held:{},joyHeld:joy.on,ret:auto?{yaw:me.yaw,pitch:me.pitch}:null};for(var c in keys)show.held[c]=1;
+ /* how much of the screen the painting fills from its viewing spot: the view only creeps closer while there is room to spare,
+    and a painting too big for its hall gets no bars (nothing may ever cover part of a painting) */
+ var st=STOPS[h.stop],dist=Math.abs(h.x-st.x),th=Math.tan(FOV0*Math.PI/360),fh=h.oh/(2*dist*th),fw=h.ow/(2*dist*th*C3.aspect);
+ showK=clamp(Math.min(1-fh/.7,1-fw/.94),0,.075);
+ sharpen(h);if(h.am)h.am.uniforms.uBias.value=-.35;document.documentElement.classList.toggle('cine',fh<.74);cineHint();
+ if(auto){vel.f=vel.s=0;turnBack=null;tgtStop=h.stop;goTo(STOPS[h.stop],{dur:1.15,direct:true,keep:true,then:function(){tgtStop=null}})}
+ dirty=3}
+/* quiet = just let go (the visitor is being taken somewhere else, or is looking round for themselves) */
+function showEnd(quiet){if(!show)return;var s=show;show=null;showMute=s.h;if(s.h.am)s.h.am.uniforms.uBias.value=0;document.documentElement.classList.remove('cine');
+ if(!quiet&&s.ret&&!reduce){if(glide){stopGlide();tgtStop=null}turnBack={a:me.yaw,b:nearAng(s.ret.yaw,me.yaw),pa:me.pitch,pb:s.ret.pitch,t0:NOWS,dur:.5}}
+ dirty=3}
+function showTick(dt){var c;
+ if(turnBack){var t=clamp((NOWS-turnBack.t0)/turnBack.dur,0,1),e=ease(t);me.yaw=mix(turnBack.a,turnBack.b,e);me.pitch=mix(turnBack.pa,turnBack.pb,e);dirty=Math.max(dirty,2);if(t>=1)turnBack=null}
+ var quiet=document.body.classList.contains('gIntro'),hh=started&&!glide&&!quiet?hereHang():null;
+ if(showMute&&hh!==showMute)showMute=null;
+ if(show){
+  if(quiet||(!glide&&!showLocked()&&hh!==show.h))showEnd(true);   // walked or turned away
+  else if(!showLocked()){var fresh=joy.on&&!show.joyHeld;for(c in WALKKEYS)if(keys[c]&&!show.held[c])fresh=true;
+   if(fresh){userTook();showEnd()}   // (in that order: userTook() also cancels a turn-back, and showEnd() starts one)
+   else if(show.auto&&NOWS-show.t0>4.6){var held=joy.on&&show.joyHeld;for(c in WALKKEYS)if(keys[c]&&show.held[c])held=true;if(held)showEnd()}}}   // still holding 'forward' from before: the walk carries on
+ else if(hh){if(hh!==showMute)showStart(hh,false)}
+ else if(started&&!glide&&!quiet&&!reduce&&!auto&&!turnBack&&Math.hypot(vel.f,vel.s)>.9&&!(window.__G&&window.__G.touring())){   // walking past one not yet looked at
+  var S=SECS[curSec],L=S?S.hangs:[];for(var i=0;i<L.length;i++){var h=L[i];if(!h.soon&&!h.seen&&h.stop!=null&&Math.abs(me.z-h.z)<1.25){showStart(h,true);break}}}
+ /* the view creeps a little closer while a painting is showcased, and eases back afterwards */
+ var tz=show&&!glide&&!reduce?1:0;
+ if(showZ!==tz||Math.abs(C3.fov-FOV0*(1-showK*sm(0,1,showZ)))>.001){showZ=tz>showZ?Math.min(1,showZ+dt/6):Math.max(0,showZ-dt/.5);C3.fov=FOV0*(1-showK*sm(0,1,showZ));C3.updateProjectionMatrix();dirty=Math.max(dirty,2)}}
+/* ---------- King George's voice, and the visitor's ----------
+   Speaking: the visitor's own browser reads King George's words aloud (the Web Speech API): nothing is recorded and no sound
+   file is used. A deep, slow British voice is chosen when the device has one. Visitors can turn it off with the speaker
+   button in his speech bubble; the choice is remembered on their device ('georgeVoice').
+   Listening: where the browser offers it, the microphone button turns the visitor's speech into text for the question box.
+   The browser asks the visitor's permission first, and the gallery only ever receives the text. */
+var Voice=(function(){var S=window.speechSynthesis,ok=!!(S&&window.SpeechSynthesisUtterance),on=true,voice=null,primed=false,turn=0,SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null;
+ try{if(localStorage.getItem('georgeVoice')==='0')on=false}catch(e){}
+ function pick(){if(!ok)return;var L=[];try{L=S.getVoices()||[]}catch(e){}if(!L.length)return;var j,i,en=function(v){return /^en/i.test(v.lang||'')};
+  var want=[/Microsoft George/i,/Google UK English Male/i,/^Daniel\b/i,/^Arthur\b/i,/Microsoft Ryan/i,/^Oliver\b/i,/Microsoft (Thomas|Ollie|Alfie|Elliot)/i,/UK English Male|British.*Male/i];
+  for(i=0;i<want.length&&!voice;i++)for(j=0;j<L.length;j++)if(want[i].test(L[j].name||'')&&en(L[j])){voice=L[j];break}
+  if(!voice)for(j=0;j<L.length;j++)if(/^en[-_]GB/i.test(L[j].lang||'')){voice=L[j];break}
+  if(!voice)for(j=0;j<L.length;j++)if(en(L[j])){voice=L[j];break}}
+ if(ok){pick();try{S.addEventListener('voiceschanged',function(){voice=null;pick()})}catch(e){}}
+ function stop(){turn++;if(ok)try{S.cancel()}catch(e){}}
+ /* read it aloud, a sentence at a time (some browsers cut long speeches short); done(true) when it has all been said */
+ function say(text,done){stop();if(!ok||!on||!text){if(done)done(false);return}
+  var my=turn,parts=String(text).replace(/\s*[—–]\s*/g,', ').replace(/\s*·\s*/g,', ').replace(/[“”"]/g,'').match(/[^.!?…]+[.!?…]*\s*/g)||[String(text)],i=0;if(!voice)pick();
+  (function next(){if(my!==turn)return;if(i>=parts.length){if(done)done(true);return}var tx=parts[i++].trim();if(!tx){next();return}
+   var u=new SpeechSynthesisUtterance(tx),fired=false,go=function(){if(fired)return;fired=true;next()};
+   if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-GB';u.rate=.9;u.pitch=.72;u.volume=1;u.onend=go;u.onerror=go;
+   try{S.speak(u)}catch(e){go()}})()}
+ /* phones only let a page speak after a tap: Begin calls this, so everything he says afterwards may be heard */
+ function prime(){if(!ok||!on||primed)return;primed=true;try{var u=new SpeechSynthesisUtterance(' ');u.volume=0;S.speak(u)}catch(e){}}
+ function set(v){on=!!v;try{localStorage.setItem('georgeVoice',on?'1':'0')}catch(e){}if(!on)stop()}
+ /* listen once: o.text(words so far), o.done(the words, or '' if nothing was heard), o.err(why) */
+ function hush(){if(rec){var r=rec;rec=null;try{r.abort()}catch(e){}}}
+ function listen(o){if(!SR)return false;hush();stop();
+  try{var r=new SR(),fin='',over=false;r.lang='en-GB';r.interimResults=true;r.maxAlternatives=1;r.continuous=false;
+   r.onresult=function(e){var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;fin=t;if(rec===r)o.text(t)};
+   r.onerror=function(e){if(rec===r&&o.err)o.err(e&&e.error||'')};
+   r.onend=function(){if(over)return;over=true;var mine=rec===r;if(mine)rec=null;if(mine)o.done(fin.trim())};
+   rec=r;r.start();return true}catch(e){rec=null;return false}}
+ addEventListener('pagehide',function(){stop();hush()});
+ return{ok:ok,hears:!!SR,on:function(){return ok&&on},set:set,say:say,stop:stop,prime:prime,listen:listen,hush:hush,listening:function(){return !!rec}}})();
 /* ---------- the price bar: the painting you are standing at, its price, and what you can do ---------- */
 var abEl=$('artBar'),abK=null;
 function artBarSet(k){if(k!=null&&!ART[k])k=null;var p=k!=null?ART[k]:null,au=p&&p.mode==='auction'&&p.auc&&!isSold(p)?aucOf(p):null,
@@ -3843,7 +4026,8 @@ function artBarSet(k){if(k!=null&&!ART[k])k=null;var p=k!=null?ART[k]:null,au=p&
  abEl.querySelector('.abs').hidden=SITE.share===false;
  abFit(); requestAnimationFrame(function(){document.documentElement.style.setProperty('--abh',abEl.offsetHeight+'px')})}
 function abFit(){abEl.classList.remove('abWrap','abStack');var t=abEl.querySelector('.abt'),c=getComputedStyle(t),f=parseFloat(c.fontSize);if(abEl.scrollWidth>abEl.clientWidth+1||t.clientWidth<(c.whiteSpace=='nowrap'?4:3)*f){abEl.classList.add('abWrap');if(abEl.scrollWidth>abEl.clientWidth+1||t.clientWidth<3*f||t.scrollWidth>t.clientWidth+1)abEl.classList.add('abStack')}abLift()}   // the price bar: .abWrap when something would stick out of it or the title would show fewer than about 8 letters; .abStack (the price under the title) when even that is not enough, or a word of the title does not fit
-function abLift(){var on=abK!=null&&innerWidth>=1200;if(on){var L=abEl.offsetLeft,g=$('gTab'),r=g.getBoundingClientRect();if(!r.width){g.style.display='inline-flex';r=g.getBoundingClientRect();g.style.display=''}on=L<r.right+12||L<400&&abEl.offsetHeight>74}document.body.classList.toggle('abLift',on)}   // from 1200 px: .abLift when the bar reaches King George's corner (his tab, or the bubble over a taller bar), so he and his tab move up above it
+function abLift(){document.body.classList.toggle('joyLift',abK!=null&&innerWidth>700&&abEl.getBoundingClientRect().right>innerWidth-168);   // wider screens: the joystick steps up when the bar reaches its corner
+ var on=abK!=null&&innerWidth>=1200;if(on){var L=abEl.offsetLeft,g=$('gTab'),r=g.getBoundingClientRect();if(!r.width){g.style.display='inline-flex';r=g.getBoundingClientRect();g.style.display=''}on=L<r.right+12||L<400&&abEl.offsetHeight>74}document.body.classList.toggle('abLift',on)}   // from 1200 px: .abLift when the bar reaches King George's corner (his tab, or the bubble over a taller bar), so he and his tab move up above it
 function abFitNow(){if(abK!=null){abFit();document.documentElement.style.setProperty('--abh',abEl.offsetHeight+'px')}}   // after turning the phone, resizing the window or late fonts: refit, and keep King George's tab clear of the bar
 addEventListener('resize',abFitNow);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(abFitNow);
 window.abRefresh=function(){if(abK!=null){abEl.dataset.v='';artBarSet(abK)}};window.abOn=function(){return abK!=null};
@@ -3867,7 +4051,7 @@ function HUD(){if(!started)return;
  artBarSet(at?h.k:null);
  var txt=glide&&tgtStop!=null?STOPS[tgtStop].label:at?STOPS[h.stop].label:a.d<2.6?STOPS[a.i].label:esc(S.name);if(txt!==lastNow){lastNow=txt;nowEl.innerHTML=txt;$('pnow').innerHTML=txt}
  var title=!at&&!glide&&S.title&&me.z>S.z0-7&&me.z<S.z0+.2,bal=S.kind==='balcony'?sm(S.z0-7,S.z0-9.5,me.z):0;
- if(Math.abs(bal-enqF)>.004){enqF=bal;showEnq(bal)}
+ if(Math.abs(bal-enqF)>.004){enqF=bal;showEnq(bal);document.body.classList.toggle('enqOn',bal>.5)}
  var key=[at,curSec,title,intro,phone,planStep(1)==null,planStep(-1)==null].join('|');if(key===hudKey)return;hudKey=key;
  var pn=planStep(1),pp=planStep(-1),R=pn!=null?'On to '+STOPS[pn].label.replace(/<[^>]+>/g,''):'',Lb=pp!=null?'Back to '+STOPS[pp].label.replace(/<[^>]+>/g,''):'';
  nxEl.title=R;nxEl.setAttribute('aria-label',R||'Next');nxEl.classList.toggle('end',!R);pvEl.title=Lb;pvEl.setAttribute('aria-label',Lb||'Back');pvEl.classList.toggle('end',!Lb);
@@ -3877,30 +4061,36 @@ function HUD(){if(!started)return;
   wt.querySelector('.wn').textContent=n?n+(n>1?' paintings':' painting')+(S.nsoon?' · more on the way':''):'Coming soon'}
  wt.classList.toggle('on',!!title);$('pnow').hidden=!!title||at}
 
-/* ---------- King George the wood pigeon: a friendly guide who offers tours and tips ---------- */
+/* ---------- King George the wood pigeon: keeper of the realm, a guide who welcomes visitors, teaches the controls, offers
+   tours and tips, speaks aloud (66-voice.js) and, when Pam has switched it on, answers questions (the server's 'ask') ---------- */
 var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('gTxt'),opts=$('gOpts'),tab=$('gTab'),typing=null,hideT=null,touring=false,tourI=0,tourT=null,seen={},started=false,present=false,leaveT=null,muted=false,bubAt=null,moving=false,introOn=false,iStep=0,STEPS=null,ringFn=null,ringOn=false;
+ var askEl=$('gAsk'),qEl=$('gQ'),micEl=$('gMic'),aiEl=$('gAi'),vEl=$('gVoice'),hist=[],asking=false,askN=0,lastSaid='';
+ function aiOn(){return !!(window.CFG&&CFG.ai)}
+ function RV(){return{realm:'<b>'+esc(siteT('realm.name'))+'</b>',n:String(EYES.length)}}   // the words that fill themselves in
  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
  function act(c,ms){svg.classList.add(c);setTimeout(function(){svg.classList.remove(c)},ms)}
  (function blink(){setTimeout(function(){act('blink',140);blink()},2200+Math.random()*3800)})();
  (function idle(){setTimeout(function(){if(!bub.classList.contains('on')){var r=Math.random();act(r<.4?'tilt':r<.7?'peck':'hop',r<.7?700:500)}idle()},3500+Math.random()*4000)})();
  function enter(cb){clearTimeout(leaveT);tab.classList.remove('on');if(present){cb();return}present=true;root.classList.add('in');act('hop',500);setTimeout(cb,reduce?0:700)}
  function leave(){if(touring||bub.classList.contains('on'))return;present=false;root.classList.remove('in');setTimeout(function(){if(!present&&started)tab.classList.add('on')},600)}
- function say(html,buttons,stay,at){clearTimeout(hideT);clearInterval(typing);enter(function(){speak(html,buttons,stay,at)})}
- function speak(html,buttons,stay,at){clearTimeout(hideT);clearInterval(typing);bubAt={x:me.x,z:me.z};moving=false;bub.classList.add('on');opts.innerHTML='';
-  var tmp=document.createElement('div');tmp.innerHTML=html;var full=tmp.textContent,n=0;txt.textContent='';
+ /* o.ask = show the question box under his words; o.quiet = not read aloud; o.busy = he is thinking about a question */
+ function say(html,buttons,stay,at,o){clearTimeout(hideT);clearInterval(typing);enter(function(){speak(html,buttons,stay,at,o)})}
+ function speak(html,buttons,stay,at,o){o=o||{};clearTimeout(hideT);clearInterval(typing);bubAt={x:me.x,z:me.z};moving=false;bub.classList.add('on');opts.innerHTML='';if(!o.busy)askN++;askRow(o.ask);
+  var tmp=document.createElement('div');tmp.innerHTML=html.replace(/<br>/g,' ');var full=tmp.textContent,n=0;txt.textContent='';bub.classList.toggle('think',!!o.busy);
+  if(o.quiet)Voice.stop();else{lastSaid=full;Voice.say(full)}
   if(reduce){txt.innerHTML=html;done()}else{svg.classList.add('talk');typing=setInterval(function(){n+=2;txt.textContent=full.slice(0,n);if(n>=full.length){clearInterval(typing);txt.innerHTML=html;done()}},16)}
   function done(){svg.classList.remove('talk');(buttons||[]).forEach(function(b){var el=document.createElement(b.href?'a':'button');el.textContent=b.t;if(b.pri)el.className='pri';if(b.skip)el.className='skip';if(b.href){el.href=b.href}else{el.type='button';el.addEventListener('click',b.go)}opts.appendChild(el)});
    if(!stay)hideT=setTimeout(close,Math.max(4500,full.length*60)+(buttons&&buttons.length?8000:0))}}
- function close(){clearTimeout(hideT);clearInterval(typing);svg.classList.remove('talk');bub.classList.remove('on');clearTimeout(leaveT);leaveT=setTimeout(leave,1500)}
+ function close(){clearTimeout(hideT);clearInterval(typing);askN++;Voice.stop();micOff();svg.classList.remove('talk');bub.classList.remove('on');clearTimeout(leaveT);leaveT=setTimeout(leave,1500)}
  function hide(){muted=true;store('georgeAway','1');stopTour();close()}
  function show(){muted=false;store('georgeAway','0');menu()}
  function paintingLine(i){var v={painting:'<i>'+esc(ART[i].t)+'</i>'},L=['george.arta','george.artb','george.artc','george.artd'];
   return GL(L[i%L.length],v)+(TOUCH&&siteT('george.artwall')?' '+GL('george.artwall'):'')}
  function stopTour(){touring=false;clearTimeout(tourT)}
- function hush(){clearTimeout(hideT);clearInterval(typing);svg.classList.remove('talk');bub.classList.remove('on')}
+ function hush(){clearTimeout(hideT);clearInterval(typing);askN++;Voice.stop();micOff();svg.classList.remove('talk');bub.classList.remove('on')}
  /* a tour: he walks you to each stop in turn and says a word about it; "Onward" moves on */
  function tourAt(i){if(!touring)return;if(i>=STOPS.length){stopTour();close();return}tourI=i;moving=true;hush();
-  goStop(i,{speed:2.5,then:function(){if(!touring)return;moving=false;speakStop(i,true)}})}
+  goStop(i,{speed:4.2,then:function(){if(!touring)return;moving=false;speakStop(i,true)}})}
  function tourFrom(){stopAuto();touring=true;var h=hereHang(),a=stopNear();tourAt(h?h.stop:a.d<2.5&&a.i>0&&a.i<STOPS.length-1?a.i:1)}
  function collLine(ci){var c=COLLECTIONS[ci];return GL('george.coll',{number:roman(ci),collection:'<i>'+esc(c.t)+'</i>',description:esc(c.d||'')})}
  function roomLine(st){var S=SECS[st.sec];return GL('george.room',{room:'<b>'+esc(S.name)+'</b>',title:S.title?'<i>'+esc(S.title)+'</i>':''})}
@@ -3908,24 +4098,23 @@ var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('g
   if(st.art==null&&st.coll!=null){say(collLine(st.coll),next||[{t:'See the whole collection',pri:1,go:function(){close();openCollectionAt(st.coll)}},{t:'Thanks',go:close}],!!tour,i);return}
   if(st.art!=null){var b=next||[{t:'Show me details',pri:1,go:function(){close();openArt(st.art)}}];if(TOUCH&&!tour)b.push({t:'See it on my wall',go:function(){close();viewOnWall(st.art)}});say(paintingLine(st.art),b,!!tour,i)}
   else if(last){if(tour)stopTour();close()}   // the balcony: the enquiry panel takes over, so he bows out quietly
-  else if(i===0)say(GL(TOUCH?'george.walkp':'george.walkc'),next||[{t:'Got it',go:close}],!!tour,i)
+  else if(i===0)say(GL(TOUCH?'realm.walkp':'realm.walkc',RV()),next||[{t:'Got it',go:close}],!!tour,i)
   else if(SECS[st.sec].kind==='balcony')say(GL('george.balcony'),next||[{t:'Thanks',go:close}],!!tour,i)
   else say(roomLine(st),next||[{t:'Thanks',go:close}],!!tour,i)}
- function menu(){var hh=hereHang(),here=hh?hh.k:null,b=[{t:'Take me on a tour',pri:1,go:tourFrom},{t:'Open the map',go:function(){close();openMap()}}];b.push({t:'How this gallery works',go:function(){intro(1)}},{t:'How do I buy a painting?',go:buy});
+ function menu(){var hh=hereHang(),here=hh?hh.k:null,b=[{t:'Take me on a tour',pri:1,go:tourFrom},{t:'Open the map',go:function(){close();openMap()}}];b.push({t:'Teach me the controls',go:function(){intro(1)}},{t:'How do I buy a painting?',go:buy});
   if(TOUCH)b.push({t:'See a painting on my wall',go:function(){if(here!=null){close();viewOnWall(here)}else say(GL('george.wall'),[{t:'OK',go:close}])}});
   b.push({t:'Can I buy a print?',go:function(){if(PRINTS.length)say(GL('george.prints'),[{t:'See the prints',pri:1,go:function(){close();openPrints()}},{t:'Thanks',go:close}]);else say(GL('george.noprints'),[{t:'Ask Pam',pri:1,go:function(){close();window.openMsg()}},{t:'Thanks',go:close}])}});
   b.push({t:'Can Pam paint something for me?',go:function(){say(GL('george.comm'),[{t:'Commission a painting',pri:1,go:function(){close();openPage('commission')}},{t:'Thanks',go:close}])}});
   b.push({t:'I’m a gallery, dealer or journalist',go:function(){say(GL('george.trade'),[{t:'For galleries & press',pri:1,go:function(){close();openPage('press')}},{t:'Thanks',go:close}])}});
   b.push({t:'The collectors’ circle',go:function(){say(GL('george.members'),[{t:'Join or sign in',pri:1,go:function(){close();window.openAcct()}},{t:'Not now',go:close}])}});
   b.push({t:'Contact Pam',go:function(){say(GL('george.contact'),[{t:'Send a message',pri:1,go:function(){close();window.openMsg()}},{t:'Thanks',go:close}])}});
-  b.push({t:'Only come when I call',go:hide});say(GL('george.menu'),b,true)}
+  b.push({t:'Only come when I call',go:hide});say(GL(aiOn()?'george.askme':'george.menu'),b,true,null,{ask:1})}
  function buy(){say(GL('george.buy'),[{t:'Become a member',pri:1,go:function(){close();window.openAcct()}},{t:'Thanks',go:close}])}
  $('gBtn').addEventListener('click',function(){if(introOn)return;if(bub.classList.contains('on')&&!touring){close()}else{stopTour();menu()}});
  $('gX').addEventListener('click',function(){if(introOn){endIntro('skip');return}stopTour();close()});tab.addEventListener('click',show);
  /* walked away while he was talking about something: he stops */
  setInterval(function(){if(!bub.classList.contains('on')||moving||introOn||touring||!bubAt)return;if(Math.hypot(me.x-bubAt.x,me.z-bubAt.z)>4.5)close()},400);
- var GREET=GL('george.greet');
- /* ---- the royal welcome: a short, skippable tour of everything a visitor can do ---- */
+ /* ---- the welcome to the realm: King George greets the traveller and teaches the controls, a step at a time (skippable) ---- */
  var dimEl=$('gDim'),ringEl=$('gRing'),dotsEl=$('gDots');
  function seen3(el){if(el.checkVisibility)return el.checkVisibility({opacityProperty:true,visibilityProperty:true});for(var e=el;e&&e.nodeType===1;e=e.parentElement){var cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.05)return false}return true}
  function rectOf(el){if(!el||!seen3(el))return null;var r=el.getBoundingClientRect(),x1=Math.max(0,r.left),y1=Math.max(0,r.top),x2=Math.min(innerWidth,r.right),y2=Math.min(innerHeight,r.bottom);return x2-x1>2&&y2-y1>2?{x:x1,y:y1,w:x2-x1,h:y2-y1}:null}   // hidden or off-screen things are never ringed
@@ -3954,7 +4143,7 @@ var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('g
   var e0=ext(H);(rs.length>1&&u.h<140?[u,rs[0]]:[rs[0],u]).forEach(function(q){c.push({L:hx(q),T:q.y+q.h+gap-e0.t,t:'tailUp',q:q});c.push({L:hx(q),T:q.y-gap-e0.b,t:'tailDown',q:q})});   // below it, or above it
   if(!phone){var q=rs[0],cy=q.y+q.h/2;   // beside it (a big painting): a narrower bubble to its right with George nearest the painting, or to its left
    var side=function(L,w,t){root.style.width=w+'px';var h=root.offsetHeight,e=ext(h);c.push({L:L,T:Math.min(Math.max(cy-h/2,tb+8-e.t),vh-8-e.b),w:w,h:h,t:t,q:q})};
-   var Lr=q.x+q.w+14+gap-gx,wr=Math.min(W,vw-16-Lr);if(wr>=380)side(Lr,wr,'');var Ll=Math.max(24,12-gx),wl=Math.min(W,q.x-14-gap-Ll);if(wl>=380)side(Ll,wl,'tailR');root.style.width=''}
+   var Ll=Math.max(24,12-gx),wl=Math.min(W,q.x-14-gap-Ll);if(wl>=320)side(Ll,wl,'tailR');var Lr=q.x+q.w+14+gap-gx,wr=Math.min(W,vw-16-Lr);if(wr>=320)side(Lr,wr,'');root.style.width=''}
   c.push({L:0,T:vh-(phone?12:92)-H,t:'',home:1});   // or his usual corner
   function hit(a,b){var x=Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)),y=Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));return x*y}
   function cost(k){var h=k.h||H,w=k.w||W,e=ext(h),L=k.home?(phone?12:Math.min(80,Math.max(16,vw-W-16))):k.L,s=(k.T+e.t<tb+4||k.T+e.b>vh-4)?1e7:0;
@@ -3969,23 +4158,23 @@ var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('g
  function unplace(){root.classList.remove('gPlaced','tailUp','tailDown','tailR');root.style.left=root.style.top=root.style.bottom=root.style.width='';root.style.removeProperty('--gtx');root.style.removeProperty('--gty');plKey=''}
  function dots(i,n){dotsEl.innerHTML='';dotsEl.classList.toggle('on',i>=0);for(var k=0;k<n&&i>=0;k++){var d=document.createElement('span');if(k<=i)d.className='on';dotsEl.appendChild(d)}}
  function firstHang(){for(var i=0;i<HANGS.length;i++)if(!HANGS[i].soon)return HANGS[i];return null}
- function toFirst(){var h=firstHang();if(h&&hereHang()!==h&&!(glide&&tgtStop===h.stop))goStop(h.stop,{speed:3.4})}
- function steps(){var s=[],T=TOUCH;
-  s.push({t:GL(T?'george.walkp':'george.walkc'),ring:function(){return null}});
-  s.push({t:GL('george.tourmap',{n:String(EYES.length)}),ring:function(){return['wfm','mapBtn'].map(function(id){return rectOf($(id))})}});
-  s.push({t:GL(T?'george.tourbp':'george.tourbc'),bar:1,ring:function(){return rectOf($('artBar'))},demo:toFirst});
-  s.push({t:GL(T?'george.tourpaintp':'george.tourpaintc'),ring:function(){return glide?null:paintRect(firstHang())},demo:toFirst});
-  s.push({t:GL('george.tourd'),ring:function(){return['music','navCol','navPr','navAbout'].map(function(id){return rectOf($(id))})}});
+ function toFirst(){var h=firstHang();if(h&&hereHang()!==h&&!(glide&&tgtStop===h.stop))goStop(h.stop,{speed:4.6})}
+ function steps(){var s=[],T=TOUCH,R=RV();
+  s.push({t:GL(T?'realm.walkp':'realm.walkc',R),ring:function(){return rectOf($('joy'))}});
+  s.push({t:GL(T?'realm.artp':'realm.artc',R),ring:function(){return glide?null:paintRect(firstHang())},demo:toFirst});
+  s.push({t:GL('realm.bar',R),bar:1,ring:function(){return rectOf($('artBar'))},demo:toFirst});
+  s.push({t:GL('realm.ways',R),ring:function(){return['wfm','eyes','mapBtn'].map(function(id){return rectOf($(id))})}});
+  s.push({t:GL(aiOn()?'realm.ask':'realm.call',R),ring:function(){return null}});
   s.push({t:GL('george.toure'),ring:function(){return rectOf($('navAcct'))}});
   return s}
- function intro(from){if(introOn)return;introOn=true;stopTour();STEPS=steps();hush();clearTimeout(leaveT);
+ function intro(from){if(introOn)return;introOn=true;stopTour();showEnd(true);STEPS=steps();hush();clearTimeout(leaveT);
   document.body.classList.add('gIntro');dimEl.classList.add('on');root.style.transition='none';root.classList.add('stage','in');present=true;void root.offsetWidth;root.style.transition='';
   setTimeout(function(){act('peck',700)},700);showStep(from||0)}
  function showStep(i){if(!introOn)return;iStep=i;var n=STEPS.length;ring(null);document.body.classList.remove('gBar');
-  if(i===0){dots(-1,0);say(GREET,[{t:'Show me around',pri:1,go:function(){showStep(1)}},{t:'I’ll explore alone',go:function(){endIntro('alone')}}],true);return}
-  if(i>n){dots(n-1,n);act('hop',500);say(GL('george.tourend'),[{t:'Take me on a tour',pri:1,go:function(){endIntro('lead')}},{t:'I’ll explore alone',go:function(){endIntro('alone')}}],true);return}
+  if(i===0){dots(-1,0);say(GL('realm.greet',RV()),[{t:'Teach me the ways',pri:1,go:function(){showStep(1)}},{t:'I’ll find my own way',go:function(){endIntro('alone')}}],true);return}
+  if(i>n){dots(n-1,n);act('hop',500);say(GL('realm.end',RV()),[{t:'Take me on a tour',pri:1,go:function(){endIntro('lead')}},{t:'I’ll explore alone',go:function(){endIntro('alone')}}],true);return}
   var st=STEPS[i-1];dots(i-1,n);act(i%2?'tilt':'hop',600);document.body.classList.toggle('gBar',!!st.bar);
-  say(st.t,[{t:i===n?'Finish':'Next',pri:1,go:function(){showStep(i+1)}},{t:'Skip the tour',skip:1,go:function(){endIntro('skip')}}],true);
+  say(st.t,[{t:i===n?'Finish':'Next',pri:1,go:function(){showStep(i+1)}},{t:'Skip the welcome',skip:1,go:function(){endIntro('skip')}}],true);
   if(st.demo)st.demo();ring(st.ring||null)}
  function endIntro(mode){if(!introOn)return;introOn=false;store('georgeIntro','done');ring(null);document.body.classList.remove('gBar');dimEl.classList.remove('on');hush();dots(-1,0);
   root.classList.add('fly');setTimeout(function(){root.style.transition='none';unplace();root.classList.remove('stage','fly','in');present=false;void root.offsetWidth;root.style.transition='';document.body.classList.remove('gIntro');
@@ -3994,11 +4183,45 @@ var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('g
     else{say(GL(mode==='alone'?'george.alone':'george.skip'),[],false);ring(function(){return rectOf($('gBtn'))});setTimeout(function(){if(!introOn)ring(null)},2600)}})},120)},360)}
  function start(){if(started)return;started=true;if(store('georgeAway')==='1'){muted=true;tab.classList.add('on');return}
   if(/^#art-/.test(location.hash)||store('georgeIntro')==='done'){tab.classList.add('on');return}   // returning visitors and shared links: he waits quietly on his tab
-  setTimeout(function(){store('georgeIntro','done');if(Math.hypot(me.x-STOPS[0].x,me.z-STOPS[0].z)>3||auto){tab.classList.add('on');return}   // already off exploring: he waits on his tab
-   var d=GDEF['george.greet'],hi=siteT('george.greet')===d?d.split('. ').slice(0,2).join('. ')+'.':GREET;   // a short hello (if Pam has written her own greeting, all of it)
-   say(hi,[{t:'Show me the paintings',pri:1,go:tourFrom},{t:'How do I walk?',go:function(){intro(1)}},{t:'I’ll explore',go:close}],false)},1800)}
+  setTimeout(function(){store('georgeIntro','done');if(auto||covered()||Math.hypot(me.x-STOPS[0].x,me.z-STOPS[0].z)>14){tab.classList.add('on');return}   // already far off exploring: he waits on his tab
+   intro(0)},reduce?300:1300)}
  function cheer(html){if(muted||introOn||touring)return;say(html,[{t:'Thank you',go:close}],false)}
- return{start:start,stopTour:stopTour,intro:intro,cheer:cheer,touring:function(){return touring}}})();window.__G=George;
+ /* ---- questions: the visitor types (or speaks) one, the server asks the AI, and he gives the answer ---- */
+ function askRow(v){var on=!!v&&aiOn()&&!introOn;askEl.hidden=!on;aiEl.hidden=!on;micEl.hidden=!Voice.hears;if(!on)micOff()}
+ function micSet(v){micEl.setAttribute('aria-pressed',v?'true':'false');micEl.classList.toggle('on',!!v);qEl.placeholder=v?'Listening…':'Ask me anything…'}
+ function micOff(){if(Voice.listening()){Voice.hush()}micSet(false)}
+ function kOf(id){for(var i=0;i<ART.length;i++)if(ART[i].id===id)return i;return -1}
+ function toArt(k){var h=null;HANGS.forEach(function(q){if(!q.soon&&q.k===k&&(!h||SECS[q.sec].kind!=='twist'&&SECS[h.sec].kind==='twist'))h=q});if(!h)return;stopTour();stopAuto();if(Math.abs(h.sec-curSec)<=1)goStop(h.stop);else jumpTo(STOPS[h.stop])}
+ /* the buttons under an answer: only things the gallery already offers, and only when the visitor presses one */
+ function actBtns(acts){var b=[],T=function(k){return '“'+ART[k].t+'”'};(acts||[]).slice(0,3).forEach(function(a){var k=a.id?kOf(a.id):-1;
+   if(a.k==='go'&&k>=0){var hh=hereHang();if(!hh||hh.k!==k)b.push({t:'Take me to '+T(k),pri:!b.length,go:function(){close();toArt(k)}})}   // (not offered when you are already standing at it)
+   else if(a.k==='details'&&k>=0)b.push({t:'Details of '+T(k),pri:!b.length,go:function(){close();openArt(k)}});
+   else if(a.k==='enquire'&&k>=0)b.push({t:(isSold(ART[k])?'Ask about ':'Enquire about ')+T(k),pri:!b.length,go:function(){close();window.act(k)}});
+   else if(a.k==='tour')b.push({t:'Take me on a tour',pri:!b.length,go:tourFrom});
+   else if(a.k==='map')b.push({t:'Open the map',pri:!b.length,go:function(){close();openMap()}});
+   else if(a.k==='prints')b.push({t:PRINTS.length?'See the prints':'Ask Pam about prints',pri:!b.length,go:function(){close();if(PRINTS.length)openPrints();else window.openMsg()}});
+   else if(a.k==='commission')b.push({t:'Commission a painting',pri:!b.length,go:function(){close();openPage('commission')}});
+   else if(a.k==='buying')b.push({t:'Delivery & returns',pri:!b.length,go:function(){close();openPage('buying')}});
+   else if(a.k==='members')b.push({t:'Join or sign in',pri:!b.length,go:function(){close();window.openAcct()}});
+   else if(a.k==='contact')b.push({t:'Ask Pam',pri:!b.length,go:function(){close();window.openMsg()}})});return b}
+ function ask(q){q=String(q||'').replace(/\s+/g,' ').trim().slice(0,300);if(!q||asking||!aiOn())return;asking=true;stopTour();stopAuto();qEl.value='';micOff();
+  var hh=hereHang(),S=SECS[curSec],body={a:'ask',q:q,hist:hist.slice(-8),at:hh&&ART[hh.k]?ART[hh.k].id:'',room:S?S.name:''};
+  say('<span class="gThink">'+GL('george.think')+'</span>',[],true,null,{ask:1,quiet:1,busy:1});var my=askN;
+  api(body).then(function(j){asking=false;if(my!==askN)return;   // he was sent away, or asked something else, while he thought
+   if(!j||j.error||!j.text){say(j&&j.error&&(j._s===429||j._s===503)?esc(j.error):GL('george.askfail'),[{t:'Ask Pam',pri:1,go:function(){close();window.openMsg()}},{t:'OK',go:close}],true,null,{ask:1});return}
+   hist.push({r:'u',t:q},{r:'a',t:String(j.text).slice(0,700)});if(hist.length>12)hist=hist.slice(-12);
+   say(esc(String(j.text)).replace(/\n+/g,'<br>'),actBtns(j.acts),true,null,{ask:1})})}
+ askEl.addEventListener('submit',function(e){e.preventDefault();ask(qEl.value)});
+ micEl.addEventListener('click',function(){if(Voice.listening()){micOff();return}clearTimeout(hideT);
+  micSet(Voice.listen({text:function(t){qEl.value=t},done:function(t){micSet(false);if(t)ask(t)},err:function(k){micSet(false);if(k==='not-allowed'||k==='service-not-allowed')say(GL('george.nomic'),[],true,null,{ask:1,quiet:1})}}))});
+ $('gAiPam').addEventListener('click',function(){close();window.openMsg()});
+ function vShow(){vEl.hidden=!Voice.ok;vEl.setAttribute('aria-pressed',Voice.on()?'true':'false');vEl.classList.toggle('off',!Voice.on())}
+ vEl.addEventListener('click',function(){Voice.set(!Voice.on());vShow();if(Voice.on()&&lastSaid&&bub.classList.contains('on'))Voice.say(lastSaid)});vShow();
+ /* T (or his tab): call him over, ready for a question */
+ function talk(){if(introOn)return;stopTour();muted=false;menu();if(aiOn())setTimeout(function(){try{qEl.focus({preventScroll:true})}catch(e){}},reduce?60:820)}
+ /* Enter or Space during the welcome = its main button */
+ function next(){if(!introOn)return false;var b=opts.querySelector('.pri');if(!b)return false;b.click();return true}
+ return{start:start,stopTour:stopTour,intro:intro,cheer:cheer,talk:talk,next:next,ask:ask,touring:function(){return touring},introOn:function(){return introOn}}})();window.__G=George;
 
 /* ---------- the map: the whole walk on one card; tap a place to go there ---------- */
 var mapD=$('mapD');
@@ -4048,12 +4271,11 @@ function eyeAt(cx,cy){rayAt(cx,cy);var best=null,bt=16;EYES.forEach(function(E){
 var titleEl=$('title');
 function begin(quiet){if(started)return;started=true;document.documentElement.classList.add('in');titleEl.setAttribute('aria-hidden','true');$('begin').tabIndex=-1;canvas.style.cursor='grab';lastIn=performance.now();
  if(!quiet){goTo(STOPS[0],{dur:reduce?0:2.6});George.start()}else George.start()}
-$('begin').addEventListener('click',function(){begin(false);try{canvas.focus({preventScroll:true})}catch(e){}});
-$('beginHow').textContent=TOUCH?'Drag to look · tap the floor to walk · press and hold to keep walking · or choose “Walk for me”':'Drag to look · W A S D or the arrow keys to walk · click the floor to walk there · or choose “Walk for me”';
+$('begin').addEventListener('click',function(){Voice.prime();begin(false);try{canvas.focus({preventScroll:true})}catch(e){}});
+$('beginHow').textContent=TOUCH?'Push the joystick to walk · drag to look · tap a painting to inspect it · or choose “Walk for me”':'W A S D or the arrow keys to walk (or drag the joystick) · Shift to hurry · drag to look · E to inspect a painting';
 /* a shared link to one painting: step straight to it */
 window.goArt=function(k){var h=null;HANGS.forEach(function(q){if(!q.soon&&q.k===k&&(!h||SECS[q.sec].kind!=='twist'&&SECS[h.sec].kind==='twist'))h=q});if(!h)return false;begin(true);jumpTo(STOPS[h.stop]);return true};
 window.goSide=function(){begin(true);var S=null;SECS.forEach(function(q){if(!S&&q.coll!=null)S=q});if(S)jumpTo(STOPS[entryStop(S.i)])};
-
 /* ---------- start-up: plan the rooms, build them, hang the paintings, open the doors ---------- */
 planWorld();buildWorld();meshWorld();planStops();hangAll();statuesAll();planEyes();
 ZMAX=SECS[0].z0+2.2;ZMIN=SECS[SECS.length-1].z1+.75;me.x=0;me.z=SECS[0].z0-1.5;me.yaw=0;me.pitch=.04;
@@ -4062,7 +4284,7 @@ resize();addEventListener('resize',function(){mobile=Math.min(innerWidth,innerHe
 document.addEventListener('visibilitychange',function(){lastT=0;dirty=3});
 var fontReady=document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load('italic 500 118px "Cormorant Garamond"'),document.fonts.load('italic 600 72px "Cormorant Garamond"'),document.fonts.load('500 30px Jost'),document.fonts.load('600 44px Jost')]),new Promise(function(r){setTimeout(r,2500)})]).catch(function(){}):Promise.resolve();
 fontReady.then(function(){labelAll()});
-window.__world={me:me,Q:Q,scene:S3,twist:function(){var m=0;for(var i=0;i<PN;i++)m=Math.max(m,PT[i]);return m},SECS:SECS,HANGS:HANGS,STOPS:STOPS,EYES:EYES,state:function(){var h=hereHang();return{sec:curSec,kind:SECS[curSec]&&SECS[curSec].kind,x:+me.x.toFixed(2),z:+me.z.toFixed(2),yaw:+me.yaw.toFixed(2),at:h?h.k:null,gliding:!!glide,auto:!!auto,started:started,eyes:eyesFound,level:Q.level}},
+window.__world={me:me,Q:Q,scene:S3,twist:function(){var m=0;for(var i=0;i<PN;i++)m=Math.max(m,PT[i]);return m},SECS:SECS,HANGS:HANGS,STOPS:STOPS,EYES:EYES,state:function(){var h=hereHang();return{sec:curSec,kind:SECS[curSec]&&SECS[curSec].kind,x:+me.x.toFixed(2),z:+me.z.toFixed(2),yaw:+me.yaw.toFixed(2),at:h?h.k:null,gliding:!!glide,auto:!!auto,started:started,eyes:eyesFound,level:Q.level,show:show?(show.auto?'auto':'at'):null,fov:+C3.fov.toFixed(2),cine:document.documentElement.classList.contains('cine')}},joy:joy,
  go:function(i){begin(true);jumpTo(STOPS[i])},set:function(o){for(var k in o)me[k]=o[k];glide=null;dirty=3},begin:begin,step:step,draw:function(){lastT=0;dirty=3;update(.016);R3.setRenderTarget(RT);R3.clear();R3.render(S3,C3);finish()},info:function(){R3.info.autoReset=false;R3.info.reset();update(.016);R3.setRenderTarget(RT);R3.clear();R3.render(S3,C3);var o={calls:R3.info.render.calls,tris:R3.info.render.triangles,geoms:R3.info.memory.geometries,tex:R3.info.memory.textures,progs:R3.info.programs.length};R3.info.autoReset=true;finish();return o}};
 try{S3.traverse(function(o){o.visible=true});R3.compile(S3,C3)}catch(e){}   // every material made ready now, so walking into a new room never stutters
 showRooms(true);airUpdate();camUpdate();R3.setRenderTarget(RT);R3.clear();R3.render(S3,C3);finish();
