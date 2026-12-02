@@ -103,6 +103,12 @@ def run(b, phone):
         y0 = state(pg)['yaw']
         pg.keyboard.down('ArrowLeft'); time.sleep(.8); pg.keyboard.up('ArrowLeft')
         check(T + ': the left arrow turns left', state(pg)['yaw'] > y0 + .05, state(pg))
+        y0 = state(pg)['yaw']; x0 = state(pg)['x']; z0 = state(pg)['z']
+        pg.keyboard.down('a'); time.sleep(.8); pg.keyboard.up('a'); time.sleep(.3)
+        ya = state(pg)['yaw']
+        pg.keyboard.down('d'); time.sleep(1.6); pg.keyboard.up('d'); time.sleep(.3)
+        s2 = state(pg)
+        check(T + ': A turns left and D turns right, without stepping sideways', ya > y0 + .05 and s2['yaw'] < ya - .05 and abs(s2['x'] - x0) < .05 and abs(s2['z'] - z0) < .05, [y0, ya, s2])
         y0 = state(pg)['yaw']
         pg.mouse.move(640, 400); pg.mouse.down(); pg.mouse.move(520, 400, steps=6); pg.mouse.up()
         check(T + ': dragging looks around', abs(state(pg)['yaw'] - y0) > .05, state(pg))
@@ -126,6 +132,8 @@ def run(b, phone):
     s = state(pg)
     check(T + ': Walk for me walks to the first painting', s['auto'] and s['at'] is not None, s)
     check(T + ': the price bar shows at a painting', pg.evaluate("document.getElementById('artBar').classList.contains('on')"))
+    check(T + ': the price bubble wears the world’s dark look, with a bright “Enquire to buy”', pg.evaluate("(function(){var L=function(e){var m=/rgba?\\((\\d+), ?(\\d+), ?(\\d+)/.exec(e);return m?(+m[1]+ +m[2]+ +m[3])/3:-1},b=document.getElementById('artBar'),g=getComputedStyle(b.querySelector('.abg'));return /gradient/.test(getComputedStyle(b).backgroundImage)&&L(getComputedStyle(b.querySelector('.abt')).color)>220&&L(g.backgroundColor)>220&&L(g.color)<80})()"),
+          pg.evaluate("getComputedStyle(document.querySelector('#artBar .abt')).color+' / '+getComputedStyle(document.querySelector('#artBar .abg')).backgroundColor"))
     pg.screenshot(path=SH + 'world_%s_painting.png' % T)
     check(T + ': at a painting the showcase is on (bars, and its sharper picture asked for)', pg.evaluate("__world.state().show==='at'&&__world.HANGS.some(function(h){return h.k===__world.state().at&&h.T&&(h.T.hi||h.T.hiAsked)})"), state(pg))
     check(T + ': paintings hang without frames', pg.evaluate("__world.HANGS.every(function(h){return h.ow===h.w&&h.oh===h.h})"))

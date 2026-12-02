@@ -41,8 +41,9 @@ feature stay. The branch replaces the Greek hall with a walk-around world:
     passes to Pam. With the key, the AI answers instead.
   - *The Enquiries card on the balcony*: restyled in the world's dark, glowing look, with a close button; a small
     "Enquiries" button brings it back.
-  - *The room bubble at the foot of the screen* (and the phone's card naming each room): the same dark glass. Still cream:
-    King George's bubble, the price bar and the pop-up forms; ask Pam whether she wants those changed too.
+  - *The room bubble at the foot of the screen* (and the phone's card naming each room), and *the price bubble under each
+    painting* (title, price, "Enquire to buy"): the same dark glass. Still cream: King George's bubble and the pop-up forms
+    (painting details, the Enquire to buy form, Contact, Account); ask Pam whether she wants those changed too.
 - **Checked**: the browser checks (`dev/test/ui/world.py`), King George's questions (`dev/test/george.js`) and the server
   tests pass on the local copy.
 - **Not done yet / to decide with Pam**: her look at the preview on her own phone and computer (walking speed, the feel of

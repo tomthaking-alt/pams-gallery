@@ -106,7 +106,8 @@ git add -A && git commit -m "…" && git push        # Vercel publishes main aut
     Paintings in no collection hang in a last room, "New from the studio", so nothing is left out. There is no "This Month's
     Favourites" (Pam removed it, December 2026): each painting hangs once. The catalogue's old `favs` list is still stored and
     saved untouched, but nothing shows it and the dashboard no longer edits it.
-  - Walking: W A S D or the arrow keys, Shift to hurry, a click or tap on the floor, and on phones and tablets only an
+  - Walking: W and S (or the up and down arrows) walk forward and back, A and D (or the left and right arrows) turn (Pam's
+    choice: no sidestep), Shift to hurry, a click or tap on the floor, and on phones and tablets only an
     on-screen joystick (shown when the main pointer is a finger, `pointer:coarse`; computers never show it: Pam's choice).
     The mouse wheel does not walk (Pam's choice). E opens the painting you are at, Z its close-up, T calls King George.
   - The showcase: walking past a painting you haven't looked at yet turns the camera to it and holds, once per painting per
@@ -116,9 +117,10 @@ git add -A && git commit -m "…" && git push        # Vercel publishes main aut
   - The Enquiries card on the Balcony wears the world's dark-glass look (like the Map) and has a close button; once closed, a
     small "Enquiries" button brings it back, and it returns by itself the next time the visitor walks out there.
   - The controls that float over the world wear its dark glass (night purple, white edge, a soft pink-violet glow): the top
-    pills, the Map, the room bubble at the foot of the screen, the phone's card naming each room, and the Enquiries card.
-    Still in the earlier cream "paper" look: King George's bubble and tab, the price bar, and the pop-up forms (painting
-    details, Enquire to buy, Contact, Account). Pam is restyling piece by piece; ask before changing those.
+    pills, the Map, the room bubble at the foot of the screen, the phone's card naming each room, the Enquiries card, and
+    the price bubble under each painting (its "Enquire to buy" is the one bright button). Still in the earlier cream
+    "paper" look: King George's bubble and tab, and the pop-up forms (painting details, the Enquire to buy form, Contact,
+    Account). Pam is restyling piece by piece; ask before changing those.
   - The little hidden eyes are only a game: no prize, discount or sign-up may ever be attached to them.
   - A new room kind needs: an entry in `KINDS` and `ROOMS` (30-plan.js), a builder in `BUILDERS` (40-build.js), its air in
     `AIR` (60-walk.js) and a panel colour in `SLABS` (50-render.js).

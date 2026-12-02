@@ -948,6 +948,24 @@ body.hasBanner #cineHint{display:none}
 #gAi{margin:.5rem 0 0;font-size:.74rem;line-height:1.4;color:#5f5247}#gAi[hidden]{display:none}
 #gAi button{font:inherit;color:#5a4320;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 #gBub.think #gTxt{font-style:italic;color:#5f5247}
+/* the price bubble under each painting (its title, price and 'Enquire to buy'), in the world's dark glass: on computers
+   the long pill, on phones the card and its two round previous/next buttons */
+html.world #artBar{background:linear-gradient(180deg,rgba(30,17,64,.9),rgba(12,7,32,.93));border:1px solid rgba(255,255,255,.4);color:#f3ecff;box-shadow:0 0 30px rgba(190,120,255,.38),0 14px 36px rgba(4,2,14,.5),inset 0 0 18px rgba(255,255,255,.05)}
+html.world #artBar .abt,html.world #artBar .abp{color:#fff}
+html.world #artBar .abm,html.world #artBar .abp.req,html.world #artBar .abp small{color:#d3c8ec}
+html.world #artBar .abm::after{color:#8fe9ff}
+html.world #artBar .abp.sold{color:#ff9db0}
+html.world #artBar .aba button{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.5)}
+html.world #artBar .aba button:hover{background:rgba(255,255,255,.16)}
+html.world #artBar .aba .abz,html.world #artBar .aba .abl,html.world #artBar .aba .abs{color:#fff}
+html.world #artBar .aba .abz:hover,html.world #artBar .aba .abl:hover,html.world #artBar .aba .abs:hover{background:rgba(255,255,255,.14)!important}
+html.world #artBar .abl[aria-pressed="true"]{color:#ff8fb0!important;border-color:rgba(255,143,176,.6)!important;background:rgba(255,143,176,.14)!important}
+html.world #artBar .abg{background:#fff!important;border-color:#fff!important;color:#1a0f3a!important;box-shadow:0 0 22px rgba(255,110,240,.5)}
+html.world #artBar .abg:hover{background:#f1e6ff!important}
+html.world #artBar .abv{color:#fff}
+html.world #artBar .abv:hover,html.world #artBar .abv:focus-visible{background:rgba(255,255,255,.16)}
+html.world #artBar .aba button:focus-visible,html.world #artBar .abv:focus-visible,html.world #artBar .abi:focus-visible{outline:2px solid #8fe9ff;outline-offset:2px}
+@media (max-width:700px){html.world #artBar .abv{background:linear-gradient(180deg,rgba(30,17,64,.9),rgba(12,7,32,.93));border:1px solid rgba(255,255,255,.45);color:#fff;box-shadow:0 0 20px rgba(190,120,255,.35),0 8px 22px rgba(4,2,14,.45)}}
 /* the room bubble at the foot of the screen (previous · where you are · next), in the world's dark glass */
 html.world #walk{background:linear-gradient(180deg,rgba(30,17,64,.84),rgba(12,7,32,.88));color:#f3ecff;border:1px solid rgba(255,255,255,.4);box-shadow:0 0 26px rgba(190,120,255,.35),0 10px 30px rgba(4,2,14,.45),inset 0 0 16px rgba(255,255,255,.05)}
 html.world #walk button{color:#fff}

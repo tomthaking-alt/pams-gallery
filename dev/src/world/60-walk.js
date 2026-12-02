@@ -1,6 +1,7 @@
 /* ---------- walking and looking ----------
    me = where the visitor stands on the ribbon (x across, z along) and where they look (yaw = turned left of straight ahead,
-   pitch = up). Drag to look; W A S D or the arrow keys (on phones, the joystick in the corner: 62-stick.js) to walk, Shift to hurry; tap or
+   pitch = up). Drag to look; W and S (or the up and down arrows) walk forward and back, A and D (or the left and right arrows)
+   turn: Pam's choice, December 2026, so there is no sidestep; on phones, the joystick in the corner (62-stick.js); Shift to hurry; tap or
    click the floor to walk there, a painting to walk up to it. E opens the painting you are standing at (or walks you to the
    nearest one), Z its close-up. glide = a walk the gallery is doing for you (to a painting, on a tour, or the showcase in
    64-show.js). The mouse wheel does not walk (Pam's choice, December 2026). */
@@ -138,7 +139,7 @@ function update(dt){
  if(fadeTo){var ft=(NOWS-fadeTo.t0)/.22;if(!fadeTo.done){FADE=clamp(1-ft,0,1);if(ft>=1){var b=fadeTo.b;me.x=b.x;me.z=b.z;me.yaw=b.yaw||0;me.pitch=b.pitch||0;glide=null;vel.f=vel.s=0;fadeTo.done=true;fadeTo.t0=NOWS}}
   else{FADE=clamp(ft,0,1);if(ft>=1){var th=fadeTo.then;fadeTo=null;FADE=1;if(th)th()}}dirty=3}
  if(glide){glideStep();dirty=Math.max(dirty,2)}
- else{var jo=joy.on&&!(show&&show.joyHeld),f=(K('KeyW')||K('ArrowUp'))-(K('KeyS')||K('ArrowDown')),s=K('KeyD')-K('KeyA'),tu=K('ArrowLeft')-K('ArrowRight')-(jo?joy.x:0),sp=keys.ShiftLeft||keys.ShiftRight?6.4:3.5;
+ else{var jo=joy.on&&!(show&&show.joyHeld),f=(K('KeyW')||K('ArrowUp'))-(K('KeyS')||K('ArrowDown')),s=0,tu=(K('ArrowLeft')||K('KeyA'))-(K('ArrowRight')||K('KeyD'))-(jo?joy.x:0),sp=keys.ShiftLeft||keys.ShiftRight?6.4:3.5;
   var tf=f*sp-(jo?joy.y*5.4:0),ts=s*sp*.8;   // the joystick: up = forward (the further, the faster), sideways = turn
   if(tu){me.yaw+=tu*2.2*dt;dirty=Math.max(dirty,2)}
   var kk=1-Math.exp(-dt*(tf||ts?8:6));if(tf||ts){vel.f+=(tf-vel.f)*kk;vel.s+=(ts-vel.s)*kk}else{vel.f*=1-kk;vel.s*=1-kk}

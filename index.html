@@ -2,7 +2,7 @@
 <html lang="en" class="world">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eg0A3CGeUoHD+7FnHvHOIZzID5zeob40o8OK2G8KqmA=' 'sha256-v0MpFBIp/2qxRDEbQDXlNf3jx20QcxBZfeEX9vzAqZA=' 'sha256-N9VtKnbUH9Lg8MThvZstCLjDhbgAz7tTDpoUqHL+sBY=' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eg0A3CGeUoHD+7FnHvHOIZzID5zeob40o8OK2G8KqmA=' 'sha256-v0MpFBIp/2qxRDEbQDXlNf3jx20QcxBZfeEX9vzAqZA=' 'sha256-PqRSnNK7UqO6/wI84H+f5gBmPpOypDKyyqnAxN4arxM=' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pam’s Gallery — Original Paintings</title>
 <meta name="description" content="Original oil and acrylic paintings by Pam. Browse the collections, see sizes and prices, and enquire to buy. Trade and dealer enquiries welcome.">
@@ -949,6 +949,24 @@ body.hasBanner #cineHint{display:none}
 #gAi{margin:.5rem 0 0;font-size:.74rem;line-height:1.4;color:#5f5247}#gAi[hidden]{display:none}
 #gAi button{font:inherit;color:#5a4320;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 #gBub.think #gTxt{font-style:italic;color:#5f5247}
+/* the price bubble under each painting (its title, price and 'Enquire to buy'), in the world's dark glass: on computers
+   the long pill, on phones the card and its two round previous/next buttons */
+html.world #artBar{background:linear-gradient(180deg,rgba(30,17,64,.9),rgba(12,7,32,.93));border:1px solid rgba(255,255,255,.4);color:#f3ecff;box-shadow:0 0 30px rgba(190,120,255,.38),0 14px 36px rgba(4,2,14,.5),inset 0 0 18px rgba(255,255,255,.05)}
+html.world #artBar .abt,html.world #artBar .abp{color:#fff}
+html.world #artBar .abm,html.world #artBar .abp.req,html.world #artBar .abp small{color:#d3c8ec}
+html.world #artBar .abm::after{color:#8fe9ff}
+html.world #artBar .abp.sold{color:#ff9db0}
+html.world #artBar .aba button{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.5)}
+html.world #artBar .aba button:hover{background:rgba(255,255,255,.16)}
+html.world #artBar .aba .abz,html.world #artBar .aba .abl,html.world #artBar .aba .abs{color:#fff}
+html.world #artBar .aba .abz:hover,html.world #artBar .aba .abl:hover,html.world #artBar .aba .abs:hover{background:rgba(255,255,255,.14)!important}
+html.world #artBar .abl[aria-pressed="true"]{color:#ff8fb0!important;border-color:rgba(255,143,176,.6)!important;background:rgba(255,143,176,.14)!important}
+html.world #artBar .abg{background:#fff!important;border-color:#fff!important;color:#1a0f3a!important;box-shadow:0 0 22px rgba(255,110,240,.5)}
+html.world #artBar .abg:hover{background:#f1e6ff!important}
+html.world #artBar .abv{color:#fff}
+html.world #artBar .abv:hover,html.world #artBar .abv:focus-visible{background:rgba(255,255,255,.16)}
+html.world #artBar .aba button:focus-visible,html.world #artBar .abv:focus-visible,html.world #artBar .abi:focus-visible{outline:2px solid #8fe9ff;outline-offset:2px}
+@media (max-width:700px){html.world #artBar .abv{background:linear-gradient(180deg,rgba(30,17,64,.9),rgba(12,7,32,.93));border:1px solid rgba(255,255,255,.45);color:#fff;box-shadow:0 0 20px rgba(190,120,255,.35),0 8px 22px rgba(4,2,14,.45)}}
 /* the room bubble at the foot of the screen (previous · where you are · next), in the world's dark glass */
 html.world #walk{background:linear-gradient(180deg,rgba(30,17,64,.84),rgba(12,7,32,.88));color:#f3ecff;border:1px solid rgba(255,255,255,.4);box-shadow:0 0 26px rgba(190,120,255,.35),0 10px 30px rgba(4,2,14,.45),inset 0 0 16px rgba(255,255,255,.05)}
 html.world #walk button{color:#fff}
@@ -3790,7 +3808,8 @@ var MOTE=(function(){var N=mobile||LOWGPU?140:320,p=new Float32Array(N*3),s=new 
  var x=new THREE.Points(g,m);x.frustumCulled=false;x.matrixAutoUpdate=false;x.renderOrder=4;S3.add(x);return x})();
 /* ---------- walking and looking ----------
    me = where the visitor stands on the ribbon (x across, z along) and where they look (yaw = turned left of straight ahead,
-   pitch = up). Drag to look; W A S D or the arrow keys (on phones, the joystick in the corner: 62-stick.js) to walk, Shift to hurry; tap or
+   pitch = up). Drag to look; W and S (or the up and down arrows) walk forward and back, A and D (or the left and right arrows)
+   turn: Pam's choice, December 2026, so there is no sidestep; on phones, the joystick in the corner (62-stick.js); Shift to hurry; tap or
    click the floor to walk there, a painting to walk up to it. E opens the painting you are standing at (or walks you to the
    nearest one), Z its close-up. glide = a walk the gallery is doing for you (to a painting, on a tour, or the showcase in
    64-show.js). The mouse wheel does not walk (Pam's choice, December 2026). */
@@ -3928,7 +3947,7 @@ function update(dt){
  if(fadeTo){var ft=(NOWS-fadeTo.t0)/.22;if(!fadeTo.done){FADE=clamp(1-ft,0,1);if(ft>=1){var b=fadeTo.b;me.x=b.x;me.z=b.z;me.yaw=b.yaw||0;me.pitch=b.pitch||0;glide=null;vel.f=vel.s=0;fadeTo.done=true;fadeTo.t0=NOWS}}
   else{FADE=clamp(ft,0,1);if(ft>=1){var th=fadeTo.then;fadeTo=null;FADE=1;if(th)th()}}dirty=3}
  if(glide){glideStep();dirty=Math.max(dirty,2)}
- else{var jo=joy.on&&!(show&&show.joyHeld),f=(K('KeyW')||K('ArrowUp'))-(K('KeyS')||K('ArrowDown')),s=K('KeyD')-K('KeyA'),tu=K('ArrowLeft')-K('ArrowRight')-(jo?joy.x:0),sp=keys.ShiftLeft||keys.ShiftRight?6.4:3.5;
+ else{var jo=joy.on&&!(show&&show.joyHeld),f=(K('KeyW')||K('ArrowUp'))-(K('KeyS')||K('ArrowDown')),s=0,tu=(K('ArrowLeft')||K('KeyA'))-(K('ArrowRight')||K('KeyD'))-(jo?joy.x:0),sp=keys.ShiftLeft||keys.ShiftRight?6.4:3.5;
   var tf=f*sp-(jo?joy.y*5.4:0),ts=s*sp*.8;   // the joystick: up = forward (the further, the faster), sideways = turn
   if(tu){me.yaw+=tu*2.2*dt;dirty=Math.max(dirty,2)}
   var kk=1-Math.exp(-dt*(tf||ts?8:6));if(tf||ts){vel.f+=(tf-vel.f)*kk;vel.s+=(ts-vel.s)*kk}else{vel.f*=1-kk;vel.s*=1-kk}
