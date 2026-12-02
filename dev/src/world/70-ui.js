@@ -13,7 +13,7 @@ function artBarSet(k){if(k!=null&&!ART[k])k=null;var p=k!=null?ART[k]:null,au=p&
  abEl.querySelector('.abs').hidden=SITE.share===false;
  abFit(); requestAnimationFrame(function(){document.documentElement.style.setProperty('--abh',abEl.offsetHeight+'px')})}
 function abFit(){abEl.classList.remove('abWrap','abStack');var t=abEl.querySelector('.abt'),c=getComputedStyle(t),f=parseFloat(c.fontSize);if(abEl.scrollWidth>abEl.clientWidth+1||t.clientWidth<(c.whiteSpace=='nowrap'?4:3)*f){abEl.classList.add('abWrap');if(abEl.scrollWidth>abEl.clientWidth+1||t.clientWidth<3*f||t.scrollWidth>t.clientWidth+1)abEl.classList.add('abStack')}abLift()}   // the price bar: .abWrap when something would stick out of it or the title would show fewer than about 8 letters; .abStack (the price under the title) when even that is not enough, or a word of the title does not fit
-function abLift(){document.body.classList.toggle('joyLift',abK!=null&&innerWidth>700&&abEl.getBoundingClientRect().right>innerWidth-168);   // wider screens: the joystick steps up when the bar reaches its corner
+function abLift(){document.body.classList.toggle('joyLift',STICK&&abK!=null&&innerWidth>700&&abEl.getBoundingClientRect().right>innerWidth-168);   // wider screens: the joystick steps up when the bar reaches its corner
  var on=abK!=null&&innerWidth>=1200;if(on){var L=abEl.offsetLeft,g=$('gTab'),r=g.getBoundingClientRect();if(!r.width){g.style.display='inline-flex';r=g.getBoundingClientRect();g.style.display=''}on=L<r.right+12||L<400&&abEl.offsetHeight>74}document.body.classList.toggle('abLift',on)}   // from 1200 px: .abLift when the bar reaches King George's corner (his tab, or the bubble over a taller bar), so he and his tab move up above it
 function abFitNow(){if(abK!=null){abFit();document.documentElement.style.setProperty('--abh',abEl.offsetHeight+'px')}}   // after turning the phone, resizing the window or late fonts: refit, and keep King George's tab clear of the bar
 addEventListener('resize',abFitNow);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(abFitNow);
@@ -33,12 +33,19 @@ $('next').addEventListener('click',function(){step(1)});$('prev').addEventListen
 $('pnow').addEventListener('click',function(){nowEl.click()});
 nowEl.addEventListener('click',function(){var h=hereHang();if(h){openArt(h.k);return}var a=stopNear(),s=STOPS[a.i];if(a.d<3&&s.coll!=null)openCollectionAt(s.coll)});
 wzEl.addEventListener('click',function(){var k=hereArt();if(k!=null)openZoom(k,null)});$('pzoom').addEventListener('click',function(){var k=hereArt();if(k!=null)openZoom(k,null)});
+/* the Enquiries card fades in as you reach the end of the balcony. Its close button puts it away until you step back and
+   return (or press the little 'Enquiries' pill, or Escape closes it again) */
+var enqShut=false,enqBal=0;
+function enqShow(bal){enqBal=bal;if(bal<.02)enqShut=false;var f=enqShut?0:bal;if(Math.abs(f-enqF)>.004||(!f&&enqF)){enqF=f;showEnq(f);document.body.classList.toggle('enqOn',f>.5)}$('enqOpen').hidden=!(enqShut&&bal>.5)}
+$('enqX').addEventListener('click',function(){enqShut=true;enqShow(enqBal);try{canvas.focus({preventScroll:true})}catch(e){}});
+$('enqOpen').addEventListener('click',function(){enqShut=false;enqShow(enqBal);try{$('enqX').focus({preventScroll:true})}catch(e){}});
+$('enqPanel').addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();$('enqX').click()}});
 function HUD(){if(!started)return;
  var S=SECS[curSec]||SECS[0],h=glide&&tgtStop!=null&&STOPS[tgtStop].art!=null?null:hereHang(),intro=document.body.classList.contains('gIntro'),at=!!h,a=stopNear(),phone=innerWidth<=700;
  artBarSet(at?h.k:null);
  var txt=glide&&tgtStop!=null?STOPS[tgtStop].label:at?STOPS[h.stop].label:a.d<2.6?STOPS[a.i].label:esc(S.name);if(txt!==lastNow){lastNow=txt;nowEl.innerHTML=txt;$('pnow').innerHTML=txt}
  var title=!at&&!glide&&S.title&&me.z>S.z0-7&&me.z<S.z0+.2,bal=S.kind==='balcony'?sm(S.z0-7,S.z0-9.5,me.z):0;
- if(Math.abs(bal-enqF)>.004){enqF=bal;showEnq(bal);document.body.classList.toggle('enqOn',bal>.5)}
+ enqShow(bal);
  var key=[at,curSec,title,intro,phone,planStep(1)==null,planStep(-1)==null].join('|');if(key===hudKey)return;hudKey=key;
  var pn=planStep(1),pp=planStep(-1),R=pn!=null?'On to '+STOPS[pn].label.replace(/<[^>]+>/g,''):'',Lb=pp!=null?'Back to '+STOPS[pp].label.replace(/<[^>]+>/g,''):'';
  nxEl.title=R;nxEl.setAttribute('aria-label',R||'Next');nxEl.classList.toggle('end',!R);pvEl.title=Lb;pvEl.setAttribute('aria-label',Lb||'Back');pvEl.classList.toggle('end',!Lb);
@@ -85,18 +92,31 @@ var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('g
   if(st.art==null&&st.coll!=null){say(collLine(st.coll),next||[{t:'See the whole collection',pri:1,go:function(){close();openCollectionAt(st.coll)}},{t:'Thanks',go:close}],!!tour,i);return}
   if(st.art!=null){var b=next||[{t:'Show me details',pri:1,go:function(){close();openArt(st.art)}}];if(TOUCH&&!tour)b.push({t:'See it on my wall',go:function(){close();viewOnWall(st.art)}});say(paintingLine(st.art),b,!!tour,i)}
   else if(last){if(tour)stopTour();close()}   // the balcony: the enquiry panel takes over, so he bows out quietly
-  else if(i===0)say(GL(TOUCH?'realm.walkp':'realm.walkc',RV()),next||[{t:'Got it',go:close}],!!tour,i)
+  else if(i===0)say(GL(STICK?'realm.walkp':'realm.walkc',RV()),next||[{t:'Got it',go:close}],!!tour,i)
   else if(SECS[st.sec].kind==='balcony')say(GL('george.balcony'),next||[{t:'Thanks',go:close}],!!tour,i)
   else say(roomLine(st),next||[{t:'Thanks',go:close}],!!tour,i)}
- function menu(){var hh=hereHang(),here=hh?hh.k:null,b=[{t:'Take me on a tour',pri:1,go:tourFrom},{t:'Open the map',go:function(){close();openMap()}}];b.push({t:'Teach me the controls',go:function(){intro(1)}},{t:'How do I buy a painting?',go:buy});
-  if(TOUCH)b.push({t:'See a painting on my wall',go:function(){if(here!=null){close();viewOnWall(here)}else say(GL('george.wall'),[{t:'OK',go:close}])}});
-  b.push({t:'Can I buy a print?',go:function(){if(PRINTS.length)say(GL('george.prints'),[{t:'See the prints',pri:1,go:function(){close();openPrints()}},{t:'Thanks',go:close}]);else say(GL('george.noprints'),[{t:'Ask Pam',pri:1,go:function(){close();window.openMsg()}},{t:'Thanks',go:close}])}});
-  b.push({t:'Can Pam paint something for me?',go:function(){say(GL('george.comm'),[{t:'Commission a painting',pri:1,go:function(){close();openPage('commission')}},{t:'Thanks',go:close}])}});
-  b.push({t:'I’m a gallery, dealer or journalist',go:function(){say(GL('george.trade'),[{t:'For galleries & press',pri:1,go:function(){close();openPage('press')}},{t:'Thanks',go:close}])}});
-  b.push({t:'The collectors’ circle',go:function(){say(GL('george.members'),[{t:'Join or sign in',pri:1,go:function(){close();window.openAcct()}},{t:'Not now',go:close}])}});
-  b.push({t:'Contact Pam',go:function(){say(GL('george.contact'),[{t:'Send a message',pri:1,go:function(){close();window.openMsg()}},{t:'Thanks',go:close}])}});
-  b.push({t:'Only come when I call',go:hide});say(GL(aiOn()?'george.askme':'george.menu'),b,true,null,{ask:1})}
- function buy(){say(GL('george.buy'),[{t:'Become a member',pri:1,go:function(){close();window.openAcct()}},{t:'Thanks',go:close}])}
+ /* Call him (his button, his tab, or T) and he offers two things only (Pam's choice, December 2026): a box to type a question
+    in, and a tour. With the AI switched on he answers anything (ask); until then he recognises the commonest subjects and
+    gives his prepared answers (prepared), and passes anything else to Pam. */
+ function menu(){say(GL('george.askme'),[{t:'Take me on a tour',pri:1,go:tourFrom},{t:'No, thank you',go:close}],true,null,{ask:1})}
+ function buy(){say(GL('george.buy'),[{t:'Delivery & returns',pri:1,go:function(){close();openPage('buying')}},{t:'Become a member',go:function(){close();window.openAcct()}}],true,null,{ask:1})}
+ function prepared(q){var s=' '+q.toLowerCase().replace(/[’']/g,'')+' ',hh=hereHang(),A={ask:1},T={t:'Thanks',go:close},has=function(re){return re.test(s)};
+  if(has(/\btours?\b|show me (a)?round|guide me|walk me|take me (a)?round/)){tourFrom();return}
+  if(has(/\bprints?\b|poster|\bcop(y|ies)\b/)){if(PRINTS.length)say(GL('george.prints'),[{t:'See the prints',pri:1,go:function(){close();openPrints()}},T],true,null,A);else say(GL('george.noprints'),[{t:'Ask Pam',pri:1,go:function(){close();window.openMsg()}},T],true,null,A);return}
+  if(has(/commission|custom|bespoke|made for me|paint (me|something|my|a|our)/)){say(GL('george.comm'),[{t:'Commission a painting',pri:1,go:function(){close();openPage('commission')}},T],true,null,A);return}
+  if(has(/gallery owner|galleries|dealer|journalist|\bpress\b|exhibit|represent|stockist|wholesale/)){say(GL('george.trade'),[{t:'For galleries & press',pri:1,go:function(){close();openPage('press')}},T],true,null,A);return}
+  if(has(/member|circle|\bjoin|sign ?(up|in)|account|log ?in|early access/)){say(GL('george.members'),[{t:'Join or sign in',pri:1,go:function(){close();window.openAcct()}},T],true,null,A);return}
+  if(has(/my wall|on (a|the|my) wall|my (room|home|house)|\bar\b/)&&TOUCH){if(hh){close();viewOnWall(hh.k)}else say(GL('george.wall'),[T],true,null,A);return}
+  var about=function(){say(paintingLine(hh.k),[{t:'Show me details',pri:1,go:function(){close();openArt(hh.k)}},{t:isSold(ART[hh.k])?'Ask about it':'Enquire to buy',go:function(){close();window.act(hh.k)}}],true,null,A)};
+  if(has(/how (do|can|could|would|should) (i|we|you) (buy|pay|purchase|order)|\b(deliver|delivery|delivered|post|postage|ship|shipping|returns?|refund)\b/)){buy();return}   // how buying works
+  if(hh&&has(/how much|\bprice|\bcost|for sale|\bsold\b|available/)){about();return}   // standing at a painting: its own details answer best
+  if(has(/\b(buy|buying|bought|purchase|price|prices|priced|cost|costs|how much|pay|payment|deliver|delivery|post|postage|ship|shipping|returns?|refund|offer|auction|bid|for sale|sold)\b/)){buy();return}
+  if(has(/contact|e-?mail|message|write to|speak to|talk to|phone|reach|get in touch/)){say(GL('george.contact'),[{t:'Send a message',pri:1,go:function(){close();window.openMsg()}},T],true,null,A);return}
+  if(has(/\bmap\b|rooms?\b|halls?\b|collections?\b|where (is|are|am|can|do)|\bfind\b|\blost\b|way (out|round|around)/)){close();openMap();return}
+  if(has(/walk|\bmove|controls?|\bkeys?\b|keyboard|joystick|look (a)?round|navigate|get (a)?round|how do i (go|get|look|turn|run)|\brun\b|inspect|zoom/)){say(GL(STICK?'realm.walkp':'realm.walkc',RV()),[{t:'Teach me the controls',pri:1,go:function(){intro(1)}},T],true,null,A);return}
+  if(has(/who are you|your name|pigeon|king george|are you (real|a bot|a robot|an ai|ai|human|alive)|what are you/)){say(GL('george.who'),[{t:'Take me on a tour',pri:1,go:tourFrom},T],true,null,A);return}
+  if(hh&&has(/\bthis\b|painting|picture|artefact|artifact|\bpiece\b|artwork|tell me (more|about)|what is it|about it/)){about();return}
+  say(GL('george.unsure'),[{t:'Ask Pam',pri:1,go:function(){close();window.openMsg()}},{t:'Take me on a tour',go:tourFrom}],true,null,A)}
  $('gBtn').addEventListener('click',function(){if(introOn)return;if(bub.classList.contains('on')&&!touring){close()}else{stopTour();menu()}});
  $('gX').addEventListener('click',function(){if(introOn){endIntro('skip');return}stopTour();close()});tab.addEventListener('click',show);
  /* walked away while he was talking about something: he stops */
@@ -147,11 +167,11 @@ var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('g
  function firstHang(){for(var i=0;i<HANGS.length;i++)if(!HANGS[i].soon)return HANGS[i];return null}
  function toFirst(){var h=firstHang();if(h&&hereHang()!==h&&!(glide&&tgtStop===h.stop))goStop(h.stop,{speed:4.6})}
  function steps(){var s=[],T=TOUCH,R=RV();
-  s.push({t:GL(T?'realm.walkp':'realm.walkc',R),ring:function(){return rectOf($('joy'))}});
+  s.push({t:GL(STICK?'realm.walkp':'realm.walkc',R),ring:function(){return rectOf($('joy'))}});   // (the joystick is only there on phones and tablets)
   s.push({t:GL(T?'realm.artp':'realm.artc',R),ring:function(){return glide?null:paintRect(firstHang())},demo:toFirst});
   s.push({t:GL('realm.bar',R),bar:1,ring:function(){return rectOf($('artBar'))},demo:toFirst});
   s.push({t:GL('realm.ways',R),ring:function(){return['wfm','eyes','mapBtn'].map(function(id){return rectOf($(id))})}});
-  s.push({t:GL(aiOn()?'realm.ask':'realm.call',R),ring:function(){return null}});
+  s.push({t:GL('realm.ask',R),ring:function(){return null}});
   s.push({t:GL('george.toure'),ring:function(){return rectOf($('navAcct'))}});
   return s}
  function intro(from){if(introOn)return;introOn=true;stopTour();showEnd(true);STEPS=steps();hush();clearTimeout(leaveT);
@@ -174,8 +194,8 @@ var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('g
    intro(0)},reduce?300:1300)}
  function cheer(html){if(muted||introOn||touring)return;say(html,[{t:'Thank you',go:close}],false)}
  /* ---- questions: the visitor types (or speaks) one, the server asks the AI, and he gives the answer ---- */
- function askRow(v){var on=!!v&&aiOn()&&!introOn;askEl.hidden=!on;aiEl.hidden=!on;micEl.hidden=!Voice.hears;if(!on)micOff()}
- function micSet(v){micEl.setAttribute('aria-pressed',v?'true':'false');micEl.classList.toggle('on',!!v);qEl.placeholder=v?'Listening…':'Ask me anything…'}
+ function askRow(v){var on=!!v&&!introOn;askEl.hidden=!on;aiEl.hidden=!(on&&aiOn());micEl.hidden=!Voice.hears;if(!on)micOff()}
+ function micSet(v){micEl.setAttribute('aria-pressed',v?'true':'false');micEl.classList.toggle('on',!!v);qEl.placeholder=v?'Listening…':'Type your question…'}
  function micOff(){if(Voice.listening()){Voice.hush()}micSet(false)}
  function kOf(id){for(var i=0;i<ART.length;i++)if(ART[i].id===id)return i;return -1}
  function toArt(k){var h=null;HANGS.forEach(function(q){if(!q.soon&&q.k===k&&(!h||SECS[q.sec].kind!=='twist'&&SECS[h.sec].kind==='twist'))h=q});if(!h)return;stopTour();stopAuto();if(Math.abs(h.sec-curSec)<=1)goStop(h.stop);else jumpTo(STOPS[h.stop])}
@@ -190,8 +210,10 @@ var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('g
    else if(a.k==='commission')b.push({t:'Commission a painting',pri:!b.length,go:function(){close();openPage('commission')}});
    else if(a.k==='buying')b.push({t:'Delivery & returns',pri:!b.length,go:function(){close();openPage('buying')}});
    else if(a.k==='members')b.push({t:'Join or sign in',pri:!b.length,go:function(){close();window.openAcct()}});
+   else if(a.k==='welcome')b.push({t:'Teach me the controls',pri:!b.length,go:function(){intro(1)}});
+   else if(a.k==='press')b.push({t:'For galleries & press',pri:!b.length,go:function(){close();openPage('press')}});
    else if(a.k==='contact')b.push({t:'Ask Pam',pri:!b.length,go:function(){close();window.openMsg()}})});return b}
- function ask(q){q=String(q||'').replace(/\s+/g,' ').trim().slice(0,300);if(!q||asking||!aiOn())return;asking=true;stopTour();stopAuto();qEl.value='';micOff();
+ function ask(q){q=String(q||'').replace(/\s+/g,' ').trim().slice(0,300);if(!q||asking)return;stopTour();stopAuto();qEl.value='';micOff();if(!aiOn()){prepared(q);return}asking=true;
   var hh=hereHang(),S=SECS[curSec],body={a:'ask',q:q,hist:hist.slice(-8),at:hh&&ART[hh.k]?ART[hh.k].id:'',room:S?S.name:''};
   say('<span class="gThink">'+GL('george.think')+'</span>',[],true,null,{ask:1,quiet:1,busy:1});var my=askN;
   api(body).then(function(j){asking=false;if(my!==askN)return;   // he was sent away, or asked something else, while he thought
@@ -205,7 +227,7 @@ var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('g
  function vShow(){vEl.hidden=!Voice.ok;vEl.setAttribute('aria-pressed',Voice.on()?'true':'false');vEl.classList.toggle('off',!Voice.on())}
  vEl.addEventListener('click',function(){Voice.set(!Voice.on());vShow();if(Voice.on()&&lastSaid&&bub.classList.contains('on'))Voice.say(lastSaid)});vShow();
  /* T (or his tab): call him over, ready for a question */
- function talk(){if(introOn)return;stopTour();muted=false;menu();if(aiOn())setTimeout(function(){try{qEl.focus({preventScroll:true})}catch(e){}},reduce?60:820)}
+ function talk(){if(introOn)return;stopTour();muted=false;menu();setTimeout(function(){try{qEl.focus({preventScroll:true})}catch(e){}},reduce?60:820)}
  /* Enter or Space during the welcome = its main button */
  function next(){if(!introOn)return false;var b=opts.querySelector('.pri');if(!b)return false;b.click();return true}
  return{start:start,stopTour:stopTour,intro:intro,cheer:cheer,talk:talk,next:next,ask:ask,touring:function(){return touring},introOn:function(){return introOn}}})();window.__G=George;
@@ -259,7 +281,7 @@ var titleEl=$('title');
 function begin(quiet){if(started)return;started=true;document.documentElement.classList.add('in');titleEl.setAttribute('aria-hidden','true');$('begin').tabIndex=-1;canvas.style.cursor='grab';lastIn=performance.now();
  if(!quiet){goTo(STOPS[0],{dur:reduce?0:2.6});George.start()}else George.start()}
 $('begin').addEventListener('click',function(){Voice.prime();begin(false);try{canvas.focus({preventScroll:true})}catch(e){}});
-$('beginHow').textContent=TOUCH?'Push the joystick to walk · drag to look · tap a painting to inspect it · or choose “Walk for me”':'W A S D or the arrow keys to walk (or drag the joystick) · Shift to hurry · drag to look · E to inspect a painting';
+$('beginHow').textContent=STICK?'Push the joystick to walk · drag to look · tap a painting to inspect it · or choose “Walk for me”':'W A S D or the arrow keys to walk · Shift to hurry · drag to look · E to inspect a painting · or choose “Walk for me”';
 /* a shared link to one painting: step straight to it */
 window.goArt=function(k){var h=null;HANGS.forEach(function(q){if(!q.soon&&q.k===k&&(!h||SECS[q.sec].kind!=='twist'&&SECS[h.sec].kind==='twist'))h=q});if(!h)return false;begin(true);jumpTo(STOPS[h.stop]);return true};
 window.goSide=function(){begin(true);var S=null;SECS.forEach(function(q){if(!S&&q.coll!=null)S=q});if(S)jumpTo(STOPS[entryStop(S.i)])};

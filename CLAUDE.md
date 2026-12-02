@@ -57,7 +57,7 @@ git add -A && git commit -m "…" && git push        # Vercel publishes main aut
   the graphics quality; `?debug` reports shader errors.
 - To try King George's questions on your own computer: `node dev/test/mockai.js &` (a pretend AI), then start the local site as
   `ANTHROPIC_API_KEY=test GEORGE_TEST_URL=http://127.0.0.1:8795/v1/messages node dev/test/devserver.js &`. `world.py` then
-  checks a question and its answer too; without them it checks that the question box is not offered. (`GEORGE_TEST_URL` is
+  checks an AI answer; without them it checks his prepared answers instead. (`GEORGE_TEST_URL` is
   only honoured for an address on the same computer.)
 - The share card and watermarks use the fonts Lora Italic and Inter. Their paths are hard-coded in `dev/build/sharecard.py`
   and `dev/build/wmlib.py` (Linux paths). Point them at local copies if those steps fail.
@@ -73,8 +73,8 @@ git add -A && git commit -m "…" && git push        # Vercel publishes main aut
 - `RESEND_API_KEY`, `MAIL_FROM`: email. **Not set yet.** Until it is, the site sends no buyer confirmations,
   sign-up confirmations or members' "new work" emails, and enquiries appear only in the dashboard.
 - `STRIPE_SECRET_KEY`: card payment links (not set yet). `GOOGLE_CLIENT_ID`: Google sign-in. `SESSION_SECRET`: optional.
-- `ANTHROPIC_API_KEY`: King George's answers to visitors' questions. **Not set yet.** Until it is, he keeps his voice, his
-  welcome and his menu, but the question box is never shown. Optional: `GEORGE_DAILY_MAX` (most questions answered in a day,
+- `ANTHROPIC_API_KEY`: King George's AI answers to visitors' questions. **Not set yet.** Until it is, his question box
+  gives his prepared answers instead (see "Things to keep true"). Optional: `GEORGE_DAILY_MAX` (most questions answered in a day,
   all visitors together; 400 unless set) and `GEORGE_MODEL` (which Claude model answers; `claude-haiku-5-5` unless set).
 - Never put keys, passwords or tokens in the code or in chat. Pam enters them in Vercel herself.
 
@@ -101,18 +101,35 @@ git add -A && git commit -m "…" && git push        # Vercel publishes main aut
   - Visitors who ask their device for less motion get a hall that doesn't twist or wind, walks that arrive at once, and no
     drifting or flickering. Keep that true for anything new that moves.
   - Everything can be reached without walking: Walk for me, the Map, previous/next, and King George's tour. Keep it so.
-  - Walking: W A S D or the arrow keys, Shift to hurry, the on-screen joystick (computers and phones), a click or tap on the
-    floor. The mouse wheel does not walk (Pam's choice). E opens the painting you are at, Z its close-up, T calls King George.
+  - The walk is the collections only: the Courtyard, then one room per collection (the first in the Twisting Hall, then the
+    Cloud Room, the Hall of Doors, the Starlit Arches, the Stair Room, the Ripple Room, and round again), then the Balcony.
+    Paintings in no collection hang in a last room, "New from the studio", so nothing is left out. There is no "This Month's
+    Favourites" (Pam removed it, December 2026): each painting hangs once. The catalogue's old `favs` list is still stored and
+    saved untouched, but nothing shows it and the dashboard no longer edits it.
+  - Walking: W A S D or the arrow keys, Shift to hurry, a click or tap on the floor, and on phones and tablets only an
+    on-screen joystick (shown when the main pointer is a finger, `pointer:coarse`; computers never show it: Pam's choice).
+    The mouse wheel does not walk (Pam's choice). E opens the painting you are at, Z its close-up, T calls King George.
   - The showcase: walking past a painting you haven't looked at yet turns the camera to it and holds, once per painting per
     visit; a fresh press of a walking key (or the joystick, a drag, Escape) lets go and the view turns back the way you were
     heading. It never takes over for visitors who ask for less motion, and it never draws anything over a painting (the bars
     and the slow creep closer are skipped when a painting already fills its wall).
+  - The Enquiries card on the Balcony wears the world's dark-glass look (like the Map) and has a close button; once closed, a
+    small "Enquiries" button brings it back, and it returns by itself the next time the visitor walks out there.
+  - The controls that float over the world wear its dark glass (night purple, white edge, a soft pink-violet glow): the top
+    pills, the Map, the room bubble at the foot of the screen, the phone's card naming each room, and the Enquiries card.
+    Still in the earlier cream "paper" look: King George's bubble and tab, the price bar, and the pop-up forms (painting
+    details, Enquire to buy, Contact, Account). Pam is restyling piece by piece; ask before changing those.
   - The little hidden eyes are only a game: no prize, discount or sign-up may ever be attached to them.
   - A new room kind needs: an entry in `KINDS` and `ROOMS` (30-plan.js), a builder in `BUILDERS` (40-build.js), its air in
     `AIR` (60-walk.js) and a panel colour in `SLABS` (50-render.js).
 - King George's voice is the visitor's own browser reading his words aloud (no recordings); the speaker button in his bubble
   turns it off, and the choice is kept on their device. His welcome to the realm (first visit, after Begin) teaches the
   controls; its words are Pam's to edit in Dashboard → Site text ("King George — the welcome to the realm").
+- Calling King George (his button, his tab, or T) offers two things only (Pam's choice, December 2026): a box to type a
+  question in, and a tour ("Take me on a tour" / "No, thank you"). No list of ready-made questions. Until the AI is switched
+  on, a typed question gets the prepared answer that fits it (`prepared()` in 70-ui.js: buying, prints, commissions, the
+  collectors' circle, contact, the way round, the controls, the painting you are at), and anything else is passed to Pam; the
+  question never leaves the visitor's browser. Those prepared answers are Pam's to edit in Dashboard → Site text.
 - King George's questions (the server's `ask`, only when `ANTHROPIC_API_KEY` is set): the AI is given the published catalogue
   and Pam's confirmed buying details and nothing else (`georgeFacts`, `georgeSystem` in app.src.js). Keep its rules: only state
   what is in those facts, never invent, no discounts, promises, reservations or investment talk, say it is an AI if asked. Its

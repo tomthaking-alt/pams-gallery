@@ -906,9 +906,9 @@ html.world #pnow{display:none!important}
  html.world #artBar .abprev{right:58px}html.world #artBar .abnext{right:2px}html.world #artBar .abv.end{opacity:.4}html.world.in body.abOn #walk{display:none!important}}
 /* on wider screens a room's name hangs in the air inside it, so the card that repeats it is kept for screen readers only */
 @media (min-width:701px){html.world #wallText{position:fixed!important;left:-200vw!important;top:0!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:1!important;transform:none!important}}
-/* the joystick: a round pad in the corner (62-stick.js) */
+/* the joystick: a round pad in the corner, on phones and tablets only (62-stick.js): computers have the keys and the mouse */
 #joy{position:fixed;right:max(24px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 26px);z-index:4;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),rgba(20,10,48,.55) 72%);border:1px solid rgba(255,255,255,.6);box-shadow:0 0 24px rgba(190,120,255,.3),inset 0 0 22px rgba(255,255,255,.08);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);touch-action:none;cursor:grab;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s,bottom .3s;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-html.world.in #joy{opacity:.92;visibility:visible}
+@media (pointer:coarse){html.world.in #joy{opacity:.92;visibility:visible}}
 #joy.on{cursor:grabbing;opacity:1}
 #joyKnob{position:absolute;left:50%;top:50%;width:46%;height:46%;margin:-23% 0 0 -23%;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff,#eadcff 45%,#b79cf0);box-shadow:0 4px 14px rgba(10,4,30,.5),0 0 18px rgba(255,140,240,.55);transition:transform .18s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
 #joy.on #joyKnob{transition:none}
@@ -916,7 +916,7 @@ html.world.in #joy{opacity:.92;visibility:visible}
 #joy .ju{left:50%;top:10px;margin-left:-5px;transform:rotate(-45deg)}#joy .jd{left:50%;bottom:10px;margin-left:-5px;transform:rotate(135deg)}
 #joy .jl{top:50%;left:10px;margin-top:-5px;transform:rotate(-135deg)}#joy .jr{top:50%;right:10px;margin-top:-5px;transform:rotate(45deg)}
 body.joyLift #joy{bottom:calc(env(safe-area-inset-bottom,0px) + var(--abh,67px) + 34px)}
-@media (min-width:1100px){html.world #artBar{max-width:calc(100vw - 372px)}}   /* on a wide screen the price bar keeps clear of both corners (King George's, and the joystick's) */
+@media (min-width:1100px) and (pointer:coarse){html.world #artBar{max-width:calc(100vw - 372px)}}   /* on a wide tablet the price bar keeps clear of both corners (King George's, and the joystick's) */
 body.gIntro #joy{z-index:6}
 @media (max-width:1060px){body.enqOn #joy:not(.on){opacity:0;pointer-events:none}}   /* on the balcony the enquiry card takes the middle of a smaller screen: the joystick steps aside (previous, the Map and King George still lead away) */
 @media (max-width:700px){#joy{width:104px;height:104px;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 74px)}
@@ -948,6 +948,44 @@ body.hasBanner #cineHint{display:none}
 #gAi{margin:.5rem 0 0;font-size:.74rem;line-height:1.4;color:#5f5247}#gAi[hidden]{display:none}
 #gAi button{font:inherit;color:#5a4320;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 #gBub.think #gTxt{font-style:italic;color:#5f5247}
+/* the room bubble at the foot of the screen (previous · where you are · next), in the world's dark glass */
+html.world #walk{background:linear-gradient(180deg,rgba(30,17,64,.84),rgba(12,7,32,.88));color:#f3ecff;border:1px solid rgba(255,255,255,.4);box-shadow:0 0 26px rgba(190,120,255,.35),0 10px 30px rgba(4,2,14,.45),inset 0 0 16px rgba(255,255,255,.05)}
+html.world #walk button{color:#fff}
+html.world #walk #now{color:#f3ecff}html.world #walk #now i{color:#fff}
+html.world #walk button:hover,html.world #walk button:focus-visible{background:rgba(255,255,255,.16)}
+html.world #walk button:focus-visible{outline:2px solid #8fe9ff;outline-offset:-2px}
+html.world #walk button.end:hover{background:none}
+/* on phones, the card that names the room as you enter it (its collection, and how many paintings): the same dark glass,
+   lifted clear of King George's tab and the joystick */
+@media (max-width:700px){html.world #wallText{bottom:calc(env(safe-area-inset-bottom,0px) + 190px);background:linear-gradient(180deg,rgba(30,17,64,.86),rgba(12,7,32,.9));border:1px solid rgba(255,255,255,.4);color:#f3ecff;box-shadow:0 0 30px rgba(190,120,255,.35),0 12px 34px rgba(4,2,14,.5)}
+ html.world #wallText .wk{color:#d9ccf5}html.world #wallText .wt{color:#fff;text-shadow:0 0 18px rgba(255,120,240,.55)}html.world #wallText .wd{color:#e6dcf8}html.world #wallText .wn{color:#cfe9ff}}
+/* the Enquiries card on the balcony, in the world's own look (dark glass and glow, like the Map), with a close button;
+   once closed, a small 'Enquiries' pill brings it back */
+html.world #enqPanel{color:#f3ecff;background:radial-gradient(110% 60% at 50% 0%,rgba(255,110,240,.2),rgba(255,110,240,0) 60%),radial-gradient(90% 60% at 50% 100%,rgba(80,220,255,.12),rgba(80,220,255,0) 65%),linear-gradient(180deg,rgba(30,17,64,.94),rgba(12,7,32,.96));border:1px solid rgba(255,255,255,.35);border-radius:22px;box-shadow:0 0 70px rgba(190,120,255,.4),0 30px 80px rgba(4,2,14,.55),inset 0 0 26px rgba(255,255,255,.05);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);scrollbar-color:rgba(255,255,255,.4) transparent}
+html.world #enqPanel::after{display:none}
+html.world #enqPanel .kick{color:#d9ccf5}
+html.world #enqPanel .kick::before,html.world #enqPanel .kick::after{background:linear-gradient(90deg,rgba(143,233,255,0),#8fe9ff)}
+html.world #enqPanel h2{color:#fff;font-weight:500;text-shadow:0 0 26px rgba(255,120,240,.65)}
+html.world #enqPanel .orn path{stroke:#8fe9ff}html.world #enqPanel .orn circle{fill:#8fe9ff}html.world #enqPanel .orn .gem{fill:#ff9df2;stroke:none}
+html.world #enqPanel .lead,html.world #enqPanel .mail{color:#e6dcf8}
+html.world #enqPanel .pick{color:#f3ecff}
+html.world #enqWorks{scrollbar-color:rgba(255,255,255,.4) transparent}
+html.world #enqWorks .ef{padding:0;background:none;border:1px solid rgba(255,255,255,.4);box-shadow:0 10px 24px rgba(4,2,14,.6),0 0 18px rgba(190,120,255,.3)}
+html.world #enqWorks button:hover .ef,html.world #enqWorks button:focus-visible .ef{box-shadow:0 0 0 2px #8fe9ff,0 16px 28px rgba(4,2,14,.6),0 0 26px rgba(255,120,240,.5)}
+html.world #enqWorks button:focus-visible{outline-color:#8fe9ff}
+html.world #enqWorks .et{color:#fff}html.world #enqWorks .ep{color:#cfc3ea}
+html.world #enqPanel .pbtn{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.5)}
+html.world #enqPanel .pbtn:hover{background:rgba(255,255,255,.16);box-shadow:0 0 22px rgba(255,110,240,.45)}
+html.world #enqPanel .pbtn.main{background:#fff;color:#1a0f3a;border-color:#fff;box-shadow:0 0 26px rgba(255,110,240,.55)}
+html.world #enqPanel .pbtn:focus-visible,html.world #enqPanel .more .linkb:focus-visible{outline-color:#8fe9ff}
+html.world #enqPanel .note{color:#ffd6fa}
+html.world #enqPanel .more .linkb{color:#fff;text-decoration-color:rgba(143,233,255,.9)}html.world #enqPanel .more .linkb:hover{color:#8fe9ff}
+html.world #enqPanel .follow a{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.4)}html.world #enqPanel .follow .fl{color:#cfc3ea}
+#enqPanel .ex{position:absolute;top:.6rem;right:.6rem;z-index:1;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff;font-size:1.55rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#enqPanel .ex:hover{background:rgba(255,255,255,.2)}#enqPanel .ex:focus-visible{outline:2px solid #8fe9ff;outline-offset:2px}
+#enqOpen{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:4;min-height:44px;padding:0 1.4rem;border-radius:99px;border:1px solid rgba(255,255,255,.65);background:rgba(20,10,48,.62);color:#fff;font:inherit;font-size:.76rem;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 0 26px rgba(255,110,240,.4)}
+@media (max-width:700px){html.world body.enqOn #gTab{opacity:0;pointer-events:none}}   /* on a phone the card needs the whole screen: King George's tab waits until it is closed */
+#enqOpen[hidden]{display:none}#enqOpen:hover{background:rgba(40,22,84,.8)}#enqOpen:focus-visible{outline:2px solid #8fe9ff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){#cine i,#cineHint,#joy,#joyKnob{transition:none}#gAsk #gMic.on{animation:none}}
 </style>
 </head>
@@ -959,13 +997,14 @@ body.hasBanner #cineHint{display:none}
 <div id="title"><h1>Pam’s Gallery</h1><p>Welcome · come in and look around</p><button id="begin" type="button">Begin</button><div id="beginHow"></div></div>
 <div id="hud"><button id="wfm" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.5s-7-4.4-9.2-8.6C1.2 8.8 3 5.2 6.4 4.8c2-.2 3.7.8 4.6 2.4l1 1.4 1-1.4c.9-1.6 2.6-2.6 4.6-2.4 3.4.4 5.2 4 3.6 7.1-2.2 4.2-9.2 8.6-9.2 8.6z"/></svg><span class="tx">Walk for me</span></button><span class="sp"></span><span id="eyes" role="status" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg><b>0 / 8</b></span><button id="mapBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4 3 6.5v13.5L9 17.5l6 2.5 6-2.5V4L15 6.5 9 4zM9 4v13.5M15 6.5V20"/></svg><span class="tx">Map</span></button></div>
 <div id="cine" aria-hidden="true"><i class="ct"></i><i class="cb"></i><span id="cineHint"></span></div><div id="joy" aria-hidden="true"><i class="ja ju"></i><i class="ja jd"></i><i class="ja jl"></i><i class="ja jr"></i><span id="joyKnob"></span></div>
-<div id="gDim" aria-hidden="true"></div><div id="gRing" aria-hidden="true"></div><div id="george" aria-live="polite"><button id="gBtn" type="button" aria-label="King George the wood pigeon, your gallery guide"><span id="gSvg" aria-hidden="true"><span class="bob"><span class="pose"><img class="gf" src="/lib/george-idle-v1.webp" alt="" draggable="false"><img class="gf gbl" src="/lib/george-blink-v1.webp" alt="" draggable="false"><img class="gf gtk" src="/lib/george-talk-v1.webp" alt="" draggable="false"></span></span></span></button><div id="gBub" role="dialog" aria-label="King George says"><button class="x" id="gX" aria-label="Close">&times;</button><button id="gVoice" type="button" aria-pressed="true" aria-label="King George’s voice" title="Turn King George’s voice on or off" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="wv" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="mu" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><div class="who">King George</div><div id="gTxt"></div><div class="dots" id="gDots" aria-hidden="true"></div><form id="gAsk" autocomplete="off" hidden><label class="sr" for="gQ">Ask King George a question</label><input id="gQ" name="q" type="text" maxlength="300" placeholder="Ask me anything…" enterkeyhint="send"><button type="button" id="gMic" aria-pressed="false" aria-label="Speak your question" title="Speak your question" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button><button type="submit" id="gSend" aria-label="Ask King George" title="Ask"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></button></form><p id="gAi" hidden>These answers are written by an AI and can be wrong. For anything that matters, <button type="button" id="gAiPam">ask Pam</button>.</p><div class="opts" id="gOpts"></div></div></div><button id="gTab" type="button" aria-label="Call King George"><svg viewBox="0 0 24 16" width="22" height="15" aria-hidden="true"><path d="M2 14 L3 3 L8 8 L12 1 L16 8 L21 3 L22 14 Z" fill="#c99a3c" stroke="#8f6a22" stroke-width="1" stroke-linejoin="round"/></svg><span>King George</span></button><div id="wall" hidden><video id="wallV" playsinline muted autoplay></video><img id="wallBg" alt="" hidden><div id="wallArt"><img id="wallImg" alt=""><canvas id="wall3d" hidden aria-hidden="true"></canvas></div><div id="wallMsg" hidden></div><div class="wtop"><span id="wallHint">Point at your wall · drag to move · pinch or use the slider to resize</span><button id="wallX" type="button">Done</button></div><div class="wbot"><div class="wframes" id="wallFrames" role="group" aria-label="Choose a frame" hidden></div><div class="wrow"><label class="wlab">Size <input type="range" id="wallSize" min="15" max="85" value="42" aria-label="Painting size"></label><label class="wlab" id="wallTurnL" hidden>Turn <input type="range" id="wallTurn" min="-35" max="35" value="0" aria-label="Turn the painting to match the wall"></label></div><button id="wallCamB" type="button">Use camera</button><label id="wallPhotoL">Use a photo<input type="file" accept="image/*" id="wallFile" hidden></label></div></div><div id="walk" role="group" aria-label="Previous and next stop"><button id="prev" aria-label="Back" class="end">&#8249;</button><span id="now" aria-live="polite">Welcome</span><button id="wzoom" type="button" aria-label="Zoom in on this painting" title="Zoom in on this painting" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button><button id="next" aria-label="Next">&#8250;</button></div>
+<div id="gDim" aria-hidden="true"></div><div id="gRing" aria-hidden="true"></div><div id="george" aria-live="polite"><button id="gBtn" type="button" aria-label="King George the wood pigeon, your gallery guide"><span id="gSvg" aria-hidden="true"><span class="bob"><span class="pose"><img class="gf" src="/lib/george-idle-v1.webp" alt="" draggable="false"><img class="gf gbl" src="/lib/george-blink-v1.webp" alt="" draggable="false"><img class="gf gtk" src="/lib/george-talk-v1.webp" alt="" draggable="false"></span></span></span></button><div id="gBub" role="dialog" aria-label="King George says"><button class="x" id="gX" aria-label="Close">&times;</button><button id="gVoice" type="button" aria-pressed="true" aria-label="King George’s voice" title="Turn King George’s voice on or off" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="wv" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="mu" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><div class="who">King George</div><div id="gTxt"></div><div class="dots" id="gDots" aria-hidden="true"></div><form id="gAsk" autocomplete="off" hidden><label class="sr" for="gQ">Ask King George a question</label><input id="gQ" name="q" type="text" maxlength="300" placeholder="Type your question…" enterkeyhint="send"><button type="button" id="gMic" aria-pressed="false" aria-label="Speak your question" title="Speak your question" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button><button type="submit" id="gSend" aria-label="Ask King George" title="Ask"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></button></form><p id="gAi" hidden>These answers are written by an AI and can be wrong. For anything that matters, <button type="button" id="gAiPam">ask Pam</button>.</p><div class="opts" id="gOpts"></div></div></div><button id="gTab" type="button" aria-label="Call King George"><svg viewBox="0 0 24 16" width="22" height="15" aria-hidden="true"><path d="M2 14 L3 3 L8 8 L12 1 L16 8 L21 3 L22 14 Z" fill="#c99a3c" stroke="#8f6a22" stroke-width="1" stroke-linejoin="round"/></svg><span>King George</span></button><div id="wall" hidden><video id="wallV" playsinline muted autoplay></video><img id="wallBg" alt="" hidden><div id="wallArt"><img id="wallImg" alt=""><canvas id="wall3d" hidden aria-hidden="true"></canvas></div><div id="wallMsg" hidden></div><div class="wtop"><span id="wallHint">Point at your wall · drag to move · pinch or use the slider to resize</span><button id="wallX" type="button">Done</button></div><div class="wbot"><div class="wframes" id="wallFrames" role="group" aria-label="Choose a frame" hidden></div><div class="wrow"><label class="wlab">Size <input type="range" id="wallSize" min="15" max="85" value="42" aria-label="Painting size"></label><label class="wlab" id="wallTurnL" hidden>Turn <input type="range" id="wallTurn" min="-35" max="35" value="0" aria-label="Turn the painting to match the wall"></label></div><button id="wallCamB" type="button">Use camera</button><label id="wallPhotoL">Use a photo<input type="file" accept="image/*" id="wallFile" hidden></label></div></div><div id="walk" role="group" aria-label="Previous and next stop"><button id="prev" aria-label="Back" class="end">&#8249;</button><span id="now" aria-live="polite">Welcome</span><button id="wzoom" type="button" aria-label="Zoom in on this painting" title="Zoom in on this painting" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button><button id="next" aria-label="Next">&#8250;</button></div>
 <button id="pnow" type="button"></button>
 <div id="wallText" aria-live="polite"><p class="wk"></p><h3 class="wt"></h3><p class="wd"></p><p class="wn"></p></div>
 <div id="artBar" aria-live="polite"><button class="abv abprev" type="button" aria-label="Previous painting">&#8249;</button><button class="abi" type="button" aria-label="About this painting"><span class="abt"></span><span class="abm"></span></button><div class="abp"></div><div class="aba"><button class="abz" type="button" aria-label="Zoom in on this painting"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button><button class="abl" type="button" aria-pressed="false" aria-label="Like this painting"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.5s-7-4.4-9.2-8.6C1.2 8.8 3 5.2 6.4 4.8c2-.2 3.7.8 4.6 2.4l1 1.4 1-1.4c.9-1.6 2.6-2.6 4.6-2.4 3.4.4 5.2 4 3.6 7.1-2.2 4.2-9.2 8.6-9.2 8.6z"/></svg><b></b></button><button class="abs" type="button" aria-label="Share this painting"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button class="abd" type="button">Details</button><button class="abg" type="button">Enquire to buy</button></div><button class="abv abnext" type="button" aria-label="Next painting">&#8250;</button></div>
 <button id="pzoom" type="button" aria-label="Zoom in on this painting" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
 <div id="tip"></div>
 <section id="enqPanel" aria-labelledby="enqTitle" aria-hidden="true">
+ <button class="ex" id="enqX" type="button" aria-label="Close Enquiries">&times;</button>
  <p class="kick" aria-hidden="true">The Balcony</p>
  <h2 id="enqTitle">Enquiries</h2>
  <svg class="orn" viewBox="0 0 240 14" width="240" height="14" aria-hidden="true"><path d="M8 7H102M138 7H232" stroke="#b8893a" stroke-width="1.2" stroke-linecap="round"/><circle cx="108" cy="7" r="1.7" fill="#b8893a"/><circle cx="132" cy="7" r="1.7" fill="#b8893a"/><path class="gem" d="M120 1.2 125.8 7 120 12.8 114.2 7Z" fill="#b8893a"/></svg>
@@ -978,6 +1017,7 @@ body.hasBanner #cineHint{display:none}
  <p class="more"><button class="linkb" id="enqCol" type="button">See the collections</button></p>
  <div class="follow" data-follow hidden></div>
 </section>
+<button id="enqOpen" type="button" hidden>Enquiries</button>
 <noscript><div class="nos">The 3D gallery needs JavaScript. <a href="/works">See every painting in the simple gallery</a>, or email Pam at pts98 [at] hotmail.co.uk.</div></noscript>
 <div id="loading" role="status" aria-label="Opening Pam’s Gallery">
  <div class="lbg" id="ldBg" aria-hidden="true"><img id="ldPoster" alt="" decoding="async"></div>
@@ -1215,7 +1255,7 @@ body.hasBanner #cineHint{display:none}
  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap"><div><p class="kick">Owner</p><h2 id="dH">Gallery dashboard</h2></div><div class="btns" style="margin-top:0"><button class="btn" type="button" id="dRefresh">Refresh</button><button class="btn" type="button" id="dClose">Close</button></div></div>
  <div class="stats" id="dStats"></div>
  <div class="chart" id="dChart" aria-label="Visits over the last 14 days"></div>
- <div class="tabs dtabs" role="tablist"><button type="button" role="tab" data-t="o" aria-selected="true">Enquiries &amp; sales</button><button type="button" role="tab" data-t="m" aria-selected="false">Messages</button><button type="button" role="tab" data-t="a" aria-selected="false">Paintings</button><button type="button" role="tab" data-t="g" aria-selected="false">Favourites &amp; collections</button><button type="button" role="tab" data-t="r" aria-selected="false">Prints</button><button type="button" role="tab" data-t="t" aria-selected="false">Site text</button><button type="button" role="tab" data-t="s" aria-selected="false">Settings</button><button type="button" role="tab" data-t="w" aria-selected="false">Grow ★</button><button type="button" role="tab" data-t="v" aria-selected="false">Visitors</button><button type="button" role="tab" data-t="p" aria-selected="false">Members</button></div>
+ <div class="tabs dtabs" role="tablist"><button type="button" role="tab" data-t="o" aria-selected="true">Enquiries &amp; sales</button><button type="button" role="tab" data-t="m" aria-selected="false">Messages</button><button type="button" role="tab" data-t="a" aria-selected="false">Paintings</button><button type="button" role="tab" data-t="g" aria-selected="false">Collections</button><button type="button" role="tab" data-t="r" aria-selected="false">Prints</button><button type="button" role="tab" data-t="t" aria-selected="false">Site text</button><button type="button" role="tab" data-t="s" aria-selected="false">Settings</button><button type="button" role="tab" data-t="w" aria-selected="false">Grow ★</button><button type="button" role="tab" data-t="v" aria-selected="false">Visitors</button><button type="button" role="tab" data-t="p" aria-selected="false">Members</button></div>
  <div id="dBody"></div>
  <p class="err" id="dErr" role="alert"></p>
 </div></dialog>
@@ -1323,7 +1363,7 @@ function paintCanvas(p,MAX){
 function solidCanvas(col){var c=cnv(4,4),x=c.getContext('2d');x.fillStyle=col;x.fillRect(0,0,4,4);return c}
 var PAINT={};function paintFor(k){return PAINT[k]||(PAINT[k]=paintCanvas(ART[k],Math.min(innerWidth,innerHeight)<700?1024:1536))}
 var THUMB={};function thumb(k){if(THUMB[k])return THUMB[k];var p=ART[k];THUMB[k]=p.img||paintFor(k).toDataURL('image/jpeg',.88);return THUMB[k]}
-/* ---------- the live catalogue: paintings, this month's favourites, collections and prints, all edited from Pam's dashboard ---------- */
+/* ---------- the live catalogue: paintings, collections and prints, all edited from Pam's dashboard (FAVS, the old 'This Month's Favourites', is still read and saved but no longer shown anywhere) ---------- */
 var EMB={},FAVS=[],PRINTS=[];
 ART.forEach(function(p,i){p.id='p'+(i+1);p.emb=p.id;p.ar=i<6;p.mode='request';p.price='';p.p='Price on request';p.wm=p.wm||'';if(typeof p.d!=='string')p.d='';EMB[p.id]={img:p.img,full:p.full||p.img,tn:p.tn||p.img,wm:p.wm,t:p.t,m:p.m,d:p.d,w:p.w,h:p.h,bg:p.bg}});
 FAVS=ART.slice(0,6).map(function(p,i){return i});
@@ -1363,16 +1403,17 @@ var SITE={email:EMAIL,phone:'',place:'',social:{},banner:{on:false,text:''},comm
 var GDEF={
  'realm.name':'Pameo',
  'realm.greet':'Greetings, traveller. Welcome to {realm}, the realm between waking and dreaming, where painted visions hang upon the air. I am King George, keeper of these halls, and we have been expecting you.',
- 'realm.walkc':'To walk these halls, press **W A S D** or the **arrow keys**, or drag the **joystick** in the corner. Hold **Shift** to hurry, and **drag** anywhere to look about you.',
+ 'realm.walkc':'To walk these halls, press **W A S D** or the **arrow keys**. Hold **Shift** to hurry, and **drag** anywhere to look about you.',
  'realm.walkp':'To walk these halls, push the **joystick** in the corner, or **tap** the floor where you wish to stand. **Drag** anywhere to look about you.',
  'realm.artc':'Every work here is a rare, one-of-a-kind artefact from the hand of Pam. Walk past one and it will reveal itself to you. Press **E** to inspect it, and **Z** to study every brushstroke.',
  'realm.artp':'Every work here is a rare, one-of-a-kind artefact from the hand of Pam. Walk past one and it will reveal itself to you. **Tap** it to inspect it, or to see it upon your own wall.',
  'realm.bar':'When an artefact calls to you, its price appears below it, with **Enquire to buy**. Pam answers every enquiry herself. The **magnifier** beside it shows every brushstroke.',
  'realm.ways':'Should your feet grow weary, **Walk for me** will carry you past every work, and the **Map** will whisk you to any hall. Keep watch, too: {n} little eyes are hidden about the realm.',
- 'realm.ask':'And should you have a question, about an artefact, its price, or the way, simply **ask me**. Type it, or speak it aloud.',
- 'realm.call':'And should you need me, {tap} me in my corner. I am never far.',
+ 'realm.ask':'And should you have a question, about an artefact, its price, or the way, {tap} me in my corner and simply **ask**.',
  'realm.end':'That is all you need, traveller. Now go: the Twisting Hall awaits. Where shall we begin?',
- 'george.askme':'King George, at your service. Ask me anything about the gallery, or choose below.',
+ 'george.askme':'King George, at your service. Ask me anything about the gallery. Or shall I give you a tour?',
+  'george.unsure':'That one is beyond a pigeon, I fear. Pam will know: do ask her.',
+  'george.who':'I am King George, a wood pigeon and the keeper of these halls. I guide travellers about the realm, and Pam herself answers whatever I cannot.',
  'george.think':'Hmm, let me think…',
  'george.askfail':'Forgive me, my thoughts have flown off for a moment. Do try again shortly, or ask Pam herself.',
  'george.nomic':'I cannot hear you: the microphone is switched off for this site in your browser. You can still type your question.',
@@ -1389,7 +1430,6 @@ var GDEF={
 'george.room':'This is {room}. {title}',
 'george.eyes':'You have found all {n} hidden eyes! Not even I had spotted them all. Pam would be delighted.',
  'george.balcony':'Out here is the balcony. If a painting has caught your eye, you can write to Pam right here.',
- 'george.menu':'King George, at your service. How may I help?',
  'george.buy':'Every painting is an original. Stop at any painting, or tap it, and choose “Enquire to buy” — you can make an offer too. Some paintings go to auction: just place a bid before it closes. Pam replies personally to arrange secure payment and delivery.',
  'george.prints':'Indeed! Prints of Pam’s paintings come in a choice of sizes, each with its own price. Pick a size and send a request — Pam replies personally.',
  'george.noprints':'You are very welcome to ask Pam about a print of any painting.',
@@ -1426,7 +1466,7 @@ var PDEF={'press.kick':'For galleries, dealers & press','press.title':'Pam — p
  'george.trade':'Welcome! Galleries, dealers and the press will find Pam’s statement, background, selected works and a press kit on one page.'};
 var TXN={'King George — the welcome to the realm':'King George says these aloud to first-time visitors, so write them as you would speak them. Words in {curly brackets} fill themselves in, so keep them as they are: {realm} is the realm’s name (the first box); {tap} becomes “tap” on phones and “click” on computers ({Tap} with a capital); {n} is the number of hidden eyes. Put **two stars** around words to make them bold.',
  'King George — around the gallery':'Words in {curly brackets} fill themselves in, so keep them as they are: {painting} is the painting’s name; {number}, {collection} and {description} are the collection’s number, name and description; {room} and {title} are a room’s name and what hangs in it; {n} is the number of hidden eyes; {tap} becomes “tap” or “click”. Put **two stars** around words to make them bold.',
- 'King George — when visitors tap him':'{email} is your email address. Put **two stars** around words to make them bold.',
+ 'King George — when visitors tap him':'When a visitor calls King George he offers a box to type a question in, and a tour. These are his prepared answers: he gives the one that fits the question. (Once his AI is switched on he answers in his own words from your catalogue instead; then only his first words, and the lines for when he is thinking, cannot answer or cannot hear, are still used.) {email} is your email address. Put **two stars** around words to make them bold.',
  'Delivery, returns & authenticity page':'Please check these match what you actually offer — especially delivery and returns.'};
 /* King George's words: the owner's wording (or the original), made safe, with bold and the filled-in words */
 function GL(k,v){var t=esc(siteT(k)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'),T=TOUCH,V={tap:T?'tap':'click',Tap:T?'Tap':'Click',email:'<b>'+esc(EMAIL)+'</b>'};v=v||{};
@@ -1441,10 +1481,10 @@ var TX=[['film.title','Opening film','Title','#loading .lt'],['film.sub','Openin
  ['buy.done','Forms','Thank-you after an enquiry','#buyDone .note',1],['msg.done','Forms','Thank-you after a message','#msgDone .note',1],
  ['george.name','King George — his name','His name (shown above his speech and on his button)','#gBub .who'],
  ['realm.name','King George — the welcome to the realm','The realm’s name',null],['realm.greet','King George — the welcome to the realm','His greeting',null,1],
- ['realm.walkc','King George — the welcome to the realm','Step 1 (how to walk) — on computers',null,1],['realm.walkp','King George — the welcome to the realm','Step 1 (how to walk) — on phones',null,1],
+ ['realm.walkc','King George — the welcome to the realm','Step 1 (how to walk) — on computers',null,1],['realm.walkp','King George — the welcome to the realm','Step 1 (how to walk) — on phones and tablets',null,1],
  ['realm.artc','King George — the welcome to the realm','Step 2 (the paintings) — on computers',null,1],['realm.artp','King George — the welcome to the realm','Step 2 (the paintings) — on phones',null,1],
  ['realm.bar','King George — the welcome to the realm','Step 3 (the price bar)',null,1],['realm.ways','King George — the welcome to the realm','Step 4 (Walk for me, the Map and the hidden eyes)',null,1],
- ['realm.ask','King George — the welcome to the realm','Step 5 — when visitors can ask him questions',null,1],['realm.call','King George — the welcome to the realm','Step 5 — when they cannot',null,1],
+ ['realm.ask','King George — the welcome to the realm','Step 5 (asking him a question)',null,1],
  ['george.toure','King George — the welcome to the realm','Step 6 (collectors’ circle)',null,1],['realm.end','King George — the welcome to the realm','At the end of the welcome',null,1],
  ['george.alone','King George — the welcome to the realm','If the visitor would rather explore alone',null,1],
  ['george.skip','King George — the welcome to the realm','If the visitor skips the welcome',null,1],['george.back','King George — the welcome to the realm','Welcome back (returning visitors)',null,1],
@@ -1455,11 +1495,12 @@ var TX=[['film.title','Opening film','Title','#loading .lt'],['film.sub','Openin
  ['george.coll','King George — around the gallery','At the start of each collection’s room',null,1],
  
  
- ['george.menu','King George — when visitors tap him','His question',null],['george.askme','King George — when visitors tap him','His question, when visitors can ask him anything',null],
- ['george.think','King George — when visitors tap him','While he thinks about a question',null],['george.askfail','King George — when visitors tap him','If he cannot answer just now',null,1],['george.nomic','King George — when visitors tap him','If the visitor’s microphone is switched off',null,1],['george.buy','King George — when visitors tap him','“How do I buy a painting?”',null,1],
- ['george.prints','King George — when visitors tap him','“Can I buy a print?” (when you have prints)',null,1],['george.noprints','King George — when visitors tap him','“Can I buy a print?” (before you have prints)',null,1],
- ['george.members','King George — when visitors tap him','“The collectors’ circle”',null,1],['george.contact','King George — when visitors tap him','“Contact Pam”',null,1],
- ['george.wall','King George — when visitors tap him','“See a painting on my wall” (when not at a painting)',null,1],
+ ['george.askme','King George — when visitors tap him','What he says first (above the question box and the tour button)',null,1],
+ ['george.think','King George — when visitors tap him','While he thinks about a question',null],['george.askfail','King George — when visitors tap him','If he cannot answer just now',null,1],['george.nomic','King George — when visitors tap him','If the visitor’s microphone is switched off',null,1],['george.buy','King George — when visitors tap him','Asked about buying, prices or delivery',null,1],
+ ['george.prints','King George — when visitors tap him','Asked about prints (when you have prints)',null,1],['george.noprints','King George — when visitors tap him','Asked about prints (before you have prints)',null,1],
+ ['george.members','King George — when visitors tap him','Asked about the collectors’ circle or joining',null,1],['george.contact','King George — when visitors tap him','Asked how to reach you',null,1],
+  ['george.who','King George — when visitors tap him','Asked who he is',null,1],['george.unsure','King George — when visitors tap him','A question he has no prepared answer for',null,1],
+ ['george.wall','King George — when visitors tap him','Asked to see a painting on their wall (when not standing at one)',null,1],
  ['press.kick','Galleries & press page','Small heading',null],['press.title','Galleries & press page','Heading',null],['press.lede','Galleries & press page','Introduction',null,1],
  ['press.statement','Galleries & press page','Artist statement — a DRAFT written from your paintings; please rewrite it in your own words',null,1],['press.bio','Galleries & press page','Background (leave empty to use your About text)',null,1],
  ['press.shows','Galleries & press page','Exhibitions & shows — one per line, e.g. 2025 · Open Studios, Brighton (leave empty to hide)',null,1],
@@ -1477,7 +1518,7 @@ var TX=[['film.title','Opening film','Title','#loading .lt'],['film.sub','Openin
  ['members.perks','Collectors’ circle','The members’ perks (separate them with a · dot)',null,1],['members.early','Collectors’ circle','How early access works ({window} becomes the length you set in Settings)',null,1],
  ['newart.title','Collections page','Heading for new works that are not in a collection yet',null],['newart.text','Collections page','Introduction for those new works',null,1],
  ['prot.note','Protecting your artwork','The message people see if they try to save or copy a painting',null,1],
- ['george.comm','King George — when visitors tap him','“Can Pam paint something for me?”',null,1],['george.trade','King George — when visitors tap him','“I’m a gallery, dealer or journalist”',null,1],
+ ['george.comm','King George — when visitors tap him','Asked about commissions',null,1],['george.trade','King George — when visitors tap him','Asked by a gallery, dealer or journalist',null,1],
  ['seo.title','Google & link previews','Page title (shown in Google and browser tabs)',null],['seo.desc','Google & link previews','Description (shown under the title in Google)',null,1]];
 function siteT(k){var v=TXT[k];return v!=null&&String(v).trim()!==''?String(v):(TXD&&TXD[k]!=null?TXD[k]:'')}
 function txDefaults(){if(TXD)return;TXD={};TX.forEach(function(x){var e=x[3]&&document.querySelector(x[3]);TXD[x[0]]=e?e.textContent:''});Object.keys(GDEF).forEach(function(k){TXD[k]=GDEF[k]});Object.keys(PDEF).forEach(function(k){TXD[k]=PDEF[k]});TXD['seo.title']=document.title;var md=document.querySelector('meta[name=description]');TXD['seo.desc']=md?md.content:''}
@@ -1652,7 +1693,7 @@ var MUSIC=(function(){var AC=null,master,bus,choir,playing=false,timer=null,next
 
 /* ---------- enquiries panel ---------- */
 var enqP=$('enqPanel');$('enqMail').textContent=EMAIL;$('enqWrite').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Enquiry for Pam’s Gallery');
-if(COLMAIN)$('enqCol').textContent='See this month’s favourites';$('enqCol').addEventListener('click',function(){if(COLMAIN&&window.goSide)window.goSide();else openCollection()});
+$('enqCol').addEventListener('click',function(){if(COLMAIN&&window.goSide)window.goSide();else openCollection()});
 $('enqCopy').addEventListener('click',function(){var note=$('enqNote');function sel(){var r=document.createRange();r.selectNodeContents($('enqMail'));var s=getSelection();s.removeAllRanges();s.addRange(r);note.textContent='Email selected — copy it from here'}
  try{navigator.clipboard.writeText(EMAIL).then(function(){note.textContent='Email copied'},sel)}catch(e){sel()}});
 $('enqAsk').addEventListener('click',function(){openMsg()});
@@ -2173,7 +2214,6 @@ var GROW=[
   {id:'mailing',t:'Email your mailing list when there’s news',d:'Visitors leave their email on the Collections and About pages. When a new painting or collection is ready, email them first and give them 48 hours’ early access before you post it publicly — it makes people feel like insiders.',acts:[{t:'Open the mailing list',go:function(){setTab('p')}}]},
   {id:'auction',t:'Run a monthly auction',d:'Choose one painting, set a fair starting bid and a closing date about a week away (Paintings → the painting → Auction). Announce it on social media, in a banner and to your mailing list. A deadline creates excitement.',acts:[{t:'Open Paintings',go:function(){setTab('a')}},{t:'Set a banner',go:function(){setTab('s')}}]},
   {id:'prints',t:'Offer prints at a few price points',d:'Not everyone can buy an original yet. Prints in several sizes let more people own your work — and many print buyers come back for an original later.',acts:[{t:'Open Prints',go:function(){setTab('r')}}]},
-  {id:'monthly',t:'Refresh “This Month’s Favourites” every month',d:'A new line-up gives people a reason to come back — and you a reason to post.',acts:[{t:'Open Favourites',go:function(){setTab('g')}}]},
   {id:'fast',t:'Answer every enquiry and offer within 24 hours',d:'Speed wins sales. For an offer, accept it or suggest a price you’re happy with, then send a payment link from “Enquiries & sales”.',acts:[{t:'Open Enquiries',go:function(){setTab('o')}}]},
   {id:'seasons',t:'Plan for gift seasons',d:'Before Christmas, Valentine’s Day, Mother’s Day and Father’s Day, post gift ideas (prints and smaller originals), and switch on a banner announcing it.'},
   {id:'cards',t:'Hand out cards with a QR code',d:'Print small cards with a QR code linking to your gallery for markets, events, cafés — and slip one in with every sale.'},
@@ -2189,7 +2229,7 @@ var GROW=[
   {id:'events',t:'Show your work in person',d:'Art fairs, markets, open studios and pop-ups in cafés or shops let people see the real texture of your paintings — bring your QR cards.'}]},
  {t:'6 · Measure and improve',d:'A few minutes a week shows you what’s working.',items:[
   {id:'weekly',t:'Check “Visitors” every week',d:'See which countries, devices and websites bring people to your gallery — then do more of what works.',acts:[{t:'Open Visitors',go:function(){setTab('v')}}]},
-  {id:'loved',t:'Watch which paintings get the most ♥',d:'Likes show you what people love. Feature those paintings in This Month’s Favourites and in your posts.',acts:[{t:'Open Paintings',go:function(){setTab('a')}}]},
+  {id:'loved',t:'Watch which paintings get the most ♥',d:'Likes show you what people love. Feature those paintings in your posts.',acts:[{t:'Open Paintings',go:function(){setTab('a')}}]},
   {id:'newwork',t:'Add new paintings as soon as they’re finished',d:'Fresh work gives people a reason to return and something new to share — and the locked “Coming soon” frames build anticipation.'}]}
 ];
 var GROWD=null,growT=0;function growSave(){clearTimeout(growT);growT=setTimeout(function(){api({a:'growSave',grow:GROWD})},700)}
@@ -2211,7 +2251,7 @@ function drawGrow(body){if(!GROWD){body.appendChild(el('p','empty','Loading…')
    if(acts.children.length)tx.appendChild(acts);tx.appendChild(nt);tx.appendChild(nt._cnt);row.appendChild(tx);w.appendChild(row)})});
  body.appendChild(w)}
 function tableOf(heads){var w=el('div','tbl'),t=el('table'),th=el('thead'),tr=el('tr');heads.forEach(function(h){tr.appendChild(el('th',null,h))});th.appendChild(tr);t.appendChild(th);var tb=el('tbody');t.appendChild(tb);w.appendChild(t);return{w:w,tb:tb}}
-/* ---------- owner: paintings, favourites, collections and prints ---------- */
+/* ---------- owner: paintings, collections and prints ---------- */
 var ED=null,EDdirty=false,EDopen={},EDmsg='',vRange='all';
 /* never lose a change: unpublished changes are kept on this device at once and on the server as a draft two seconds after the
    last change (straight away when the page is hidden or the dashboard closes); every publish is kept as a version with a note of what changed */
@@ -2528,14 +2568,14 @@ function drawArts(body){pubBar(body);var head=el('div','edhead');head.appendChil
  if(ED.arts.length>=120)head.appendChild(el('p','edhint','That’s 120 paintings — the most the gallery can hold. Remove one to add another.'));else head.appendChild(photoPicker('Add a painting',function(url,w,h){var a={id:newId(),t:'',m:'Oil on board',s:'',year:String(new Date().getFullYear()),d:'',p:'',mode:'request',status:'Available',w:w,h:h,bg:'#cfc6d6',img:url,ar:false};ED.arts.unshift(a);EDopen={};EDopen[a.id]=1;markDirty();drawTab()},'btn main edup'));
  body.appendChild(head);var nS=ED.arts.filter(function(a){return !a.s||/request/i.test(a.s)}).length,nY=ED.arts.filter(function(a){return !a.year}).length;
  if(nS||nY)body.appendChild(el('p','note edmiss','Collectors and dealers look for the size and year first. Still missing: '+[nS?'size on '+nS+' painting'+(nS>1?'s':''):'',nY?'year on '+nY:''].filter(Boolean).join(', ')+'. Open a painting below to add them.'));
- body.appendChild(el('p','edhint','Add a photo of a new painting, then fill in its details. To show it in the gallery, add it to This Month’s Favourites or to a collection on the next tab. Remember to press “Publish changes” when you’re happy.'));
+ body.appendChild(el('p','edhint','Add a photo of a new painting, then fill in its details. It hangs in the gallery’s “New from the studio” room until you add it to a collection on the next tab; then it hangs with that collection. Remember to press “Publish changes” when you’re happy.'));
  var list=el('div','edlist');ED.arts.forEach(function(a,i){list.appendChild(artRow(a,i))});body.appendChild(list)}
 function artRow(a,i){var row=el('div','edrow'+(EDopen[a.id]?' open':'')),top=el('div','edtop'),th=el('img','edth');th.src=edSrc(a.img);th.alt='';top.appendChild(th);
  var info=el('div','edinfo');info.appendChild(el('b',null,a.t||'Untitled — add a title'));var lk=DASH&&DASH.likes&&DASH.likes.filter(function(x){return x.id===a.id})[0];info.appendChild(el('span',null,a.status+' · '+(a.mode==='auction'?'Auction':a.mode==='price'&&a.p?a.p:'Price on request')+(lk?' · ♥ '+lk.n:'')));top.appendChild(info);
  var acts=el('div','edacts');acts.appendChild(sbtn(EDopen[a.id]?'Done':'Edit',function(){EDopen[a.id]=!EDopen[a.id];drawTab()}));
  acts.appendChild(sbtn('↑',function(){moveIn(ED.arts,i,-1)},'sb ic','Move up'));acts.appendChild(sbtn('↓',function(){moveIn(ED.arts,i,1)},'sb ic','Move down'));
  var cf=el('div','edconfirm');cf.hidden=true;acts.appendChild(sbtn('Remove',function(){cf.hidden=false},'sb warn'));top.appendChild(acts);row.appendChild(top);
- cf.appendChild(el('span',null,'Remove “'+(a.t||'Untitled')+'”? It will also come out of the favourites, collections and prints.'));
+ cf.appendChild(el('span',null,'Remove “'+(a.t||'Untitled')+'”? It will also come out of its collections and prints.'));
  cf.appendChild(sbtn('Remove it',function(){ED.arts.splice(i,1);ED.favs=ED.favs.filter(function(x){return x!==a.id});ED.colls.forEach(function(c){c.works=c.works.filter(function(x){return x!==a.id})});ED.prints=ED.prints.filter(function(q){return q.art!==a.id||q.img});markDirty();drawTab()},'sb warn'));
  cf.appendChild(sbtn('Keep it',function(){cf.hidden=true}));row.appendChild(cf);
  if(!EDopen[a.id])return row;
@@ -2572,12 +2612,7 @@ function artRow(a,i){var row=el('div','edrow'+(EDopen[a.id]?' open':'')),top=el(
 function pickRow(a,btns){var li=el('li','pk'),im=el('img');im.src=edSrc(a.img);im.alt='';li.appendChild(im);li.appendChild(el('span',null,a.t||'Untitled'));var d=el('div','edacts');btns.forEach(function(b){d.appendChild(b)});li.appendChild(d);return li}
 function addPicker(opts,cb,ph){var w=el('div','edadd'),sl=el('select');sl.setAttribute('aria-label',ph);var o0=el('option',null,ph);o0.value='';sl.appendChild(o0);opts.forEach(function(a){var o=el('option',null,a.t||'Untitled');o.value=a.id;sl.appendChild(o)});sl.disabled=!opts.length;sl.addEventListener('change',function(){if(sl.value)cb(sl.value)});w.appendChild(sl);return w}
 function drawGallery(body){pubBar(body);
- var s1=el('section','edsec');s1.appendChild(el('h3',null,'This Month’s Favourites'));s1.appendChild(el('p','edhint','Up to six paintings, in the order visitors meet them when they turn right at the entrance.'));
- var fl=el('ol','edpick');ED.favs.forEach(function(id,i){var a=artById(id);if(!a)return;fl.appendChild(pickRow(a,[sbtn('↑',function(){moveIn(ED.favs,i,-1)},'sb ic','Move up'),sbtn('↓',function(){moveIn(ED.favs,i,1)},'sb ic','Move down'),sbtn('Take off',function(){ED.favs.splice(i,1);markDirty();drawTab()},'sb warn')]))});s1.appendChild(fl);
- if(ED.favs.length<6)s1.appendChild(addPicker(ED.arts.filter(function(a){return ED.favs.indexOf(a.id)<0}),function(id){ED.favs.push(id);markDirty();drawTab()},'Add a painting to the favourites…'));
- else s1.appendChild(el('p','edhint','That’s six — take one off to add another.'));
- body.appendChild(s1);
- var s2=el('section','edsec');s2.appendChild(el('h3',null,'Collections'));s2.appendChild(el('p','edhint',''+(COLMAIN?'Every collection hangs in the main gallery hall, in this order, round the walls from the right; this month’s favourites have the room through the portal.':'Every collection gets its own wall in the 3D Collections hall. Each wall is as long as its collection needs, and the hall grows to fit them all.')+' Every collection also appears on the Collections page.'));
+ var s2=el('section','edsec');s2.appendChild(el('h3',null,'Collections'));s2.appendChild(el('p','edhint',''+'Every collection has a room of its own in the gallery, in this order: the first hangs in the Twisting Hall, the next in the Cloud Room, and so on. Each room grows to fit its collection. A painting that is in no collection hangs in a last room, “New from the studio”.'+' Every collection also appears on the Collections page.'));
  ED.colls.forEach(function(c,ci){var card=el('div','edcoll'),hd=el('div','edtop');hd.appendChild(el('b',null,'Collection '+roman(ci)));
   var acts=el('div','edacts');acts.appendChild(sbtn('↑',function(){moveIn(ED.colls,ci,-1)},'sb ic','Move up'));acts.appendChild(sbtn('↓',function(){moveIn(ED.colls,ci,1)},'sb ic','Move down'));acts.appendChild(sbtn('Remove',function(){ED.colls.splice(ci,1);markDirty();drawTab()},'sb warn'));hd.appendChild(acts);card.appendChild(hd);
   var f=el('div','edform');f.appendChild(field('Name',inp(c.t,'e.g. The Dreaming Garden',function(v){c.t=v},null,60)));

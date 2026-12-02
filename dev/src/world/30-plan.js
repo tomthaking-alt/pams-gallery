@@ -1,6 +1,8 @@
 /* ---------- the plan: which rooms there are, and which painting hangs where ----------
-   The walk: the Courtyard -> the Twisting Hall (this month's favourites) -> one room for each collection (the Cloud Room, the
-   Hall of Doors, the Starlit Arches, the Stair Room, the Ripple Room, then round again) -> the Balcony.
+   The walk: the Courtyard -> one room for each collection (the Twisting Hall first, then the Cloud Room, the Hall of Doors,
+   the Starlit Arches, the Stair Room, the Ripple Room, then round again) -> the Balcony. Paintings that are in no collection
+   hang together in a last room, 'New from the studio', so nothing Pam adds is ever left out. (There is no 'This Month's
+   Favourites' any more: Pam's choice, December 2026. Each painting hangs once.)
    Rooms grow with the number of paintings, so Pam can add works and collections from her dashboard without touching this. */
 var SCALE=1.7,CY=1.66,TH=.7;            // paintings are shown at 1.7 x their catalogue size; the height of their middle; wall thickness between rooms
 var SECS=[],HANGS=[],STOPS=[];
@@ -12,7 +14,7 @@ var KINDS={
  stars:{name:'The Starlit Arches',W:4.2,H:7.6,bay:5.0,lead:5.5,min:28},
  stairs:{name:'The Stair Room',W:6.0,H:7.0,bay:4.6,lead:5,min:24},
  ripple:{name:'The Ripple Room',W:5.0,H:4.4,bay:4.2,lead:4.5,min:22}};
-var ROOMS=['cloud','doors','stars','stairs','ripple'];
+var ROOMS=['twist','cloud','doors','stars','stairs','ripple'];
 /* a painting's size on the wall. Paintings hang as bare canvases (no frames in the world), so w,h = ow,oh; the two pairs are
    kept because the rest of the code speaks of a painting's 'outer' size */
 function frameSize(k){var p=ART[k],w=Math.max(.2,p.w*SCALE),h=Math.max(.2,p.h*SCALE);return{w:w,h:h,ow:w,oh:h}}
@@ -23,12 +25,12 @@ function planWorld(){var z=0,i;SECS.length=0;HANGS.length=0;
   for(var j=0;j<n;j++){var k=j<works.length?works[j]:null,side=j%2?1:-1,zz=S.z0-K.lead-bay*(j+.5),sz=k==null?{w:.95,h:1.33,ow:.95,oh:1.33}:frameSize(k),fit=Math.min(1,(K.H-.8)/sz.oh,(2*bay-1)/sz.ow);   // a very large work is shown a little smaller, so it always fits its wall
    var h={k:k,soon:k==null,sec:S.i,side:side,z:zz,w:sz.w*fit,h:sz.h*fit,ow:sz.ow*fit,oh:sz.oh*fit,y:Math.max(CY,sz.oh*fit/2+.32),i:HANGS.length};HANGS.push(h);S.hangs.push(h)}
   return S}
- var inColl={},favs=FAVS.filter(function(k){return ART[k]});COLLECTIONS.forEach(function(c){c.works.forEach(function(k){inColl[k]=1})});
- var loose=ART.map(function(p,k){return k}).filter(function(k){return !inColl[k]&&favs.indexOf(k)<0});
+ var inColl={};COLLECTIONS.forEach(function(c){c.works.forEach(function(k){inColl[k]=1})});
+ var loose=ART.map(function(p,k){return k}).filter(function(k){return !inColl[k]});
  add({id:'court',kind:'court',name:'The Courtyard',W:9,H:0,len:22,open:true});
- hall('twist',{id:'twist',title:'This Month’s Favourites',works:favs.length?favs:loose.splice(0,6)});
  var groups=[];COLLECTIONS.forEach(function(c,ci){if(c.works.some(function(k){return ART[k]})||c.soon>0)groups.push({id:'c'+ci,coll:ci,title:c.t,desc:c.d,works:c.works,soon:c.soon})});
  if(loose.length)groups.push({id:'new',title:siteT('newart.title')||'New from the studio',desc:'',works:loose});
+ if(!groups.length)groups.push({id:'twist',title:'',desc:'',works:[]});   // a gallery with nothing in it yet still has its hall
  groups.forEach(function(g,gi){hall(ROOMS[gi%ROOMS.length],g)});
  add({id:'balcony',kind:'balcony',name:'The Balcony',W:9,H:0,len:20,open:true});
  /* the path's shape: the Twisting Hall turns one full turn about its own middle; the Hall of Doors winds from side to side */

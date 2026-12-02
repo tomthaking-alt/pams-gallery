@@ -1,6 +1,6 @@
 /* ---------- walking and looking ----------
    me = where the visitor stands on the ribbon (x across, z along) and where they look (yaw = turned left of straight ahead,
-   pitch = up). Drag to look; W A S D, the arrow keys or the joystick in the corner (62-stick.js) to walk, Shift to hurry; tap or
+   pitch = up). Drag to look; W A S D or the arrow keys (on phones, the joystick in the corner: 62-stick.js) to walk, Shift to hurry; tap or
    click the floor to walk there, a painting to walk up to it. E opens the painting you are standing at (or walks you to the
    nearest one), Z its close-up. glide = a walk the gallery is doing for you (to a painting, on a tour, or the showcase in
    64-show.js). The mouse wheel does not walk (Pam's choice, December 2026). */
@@ -119,7 +119,7 @@ addEventListener('keydown',function(e){if(!started||covered()||typing(e)||e.meta
  else if(e.key==='e'||e.key==='E'){e.preventDefault();inspect()}
  else if(e.key==='z'||e.key==='Z'){var kz=hereArt();if(kz!=null){e.preventDefault();openZoom(kz,null)}}
  else if(e.key==='t'||e.key==='T'){if(window.__G){e.preventDefault();window.__G.talk()}}
- else if(e.key==='Escape'){if(show&&!showLocked())showEnd()}
+ else if(e.key==='Escape'){if(show&&!showLocked())showEnd();else if(document.body.classList.contains('enqOn'))$('enqX').click()}
  else if(e.key==='Enter'||e.key===' '){if(window.__G&&window.__G.next()){e.preventDefault();return}var k=hereArt();if(k!=null){e.preventDefault();openArt(k)}}});
 addEventListener('keyup',function(e){delete keys[e.code];if(show)delete show.held[e.code]});addEventListener('blur',function(){keys={};if(show)show.held={}});
 

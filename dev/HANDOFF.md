@@ -1,4 +1,4 @@
-# Pam's Gallery: where things stand (1 December 2026)
+# Pam's Gallery: where things stand (2 December 2026)
 
 ## The surreal world (branch `surreal-world`: a preview, not yet live)
 
@@ -6,10 +6,10 @@ Pam asked for the gallery to look and navigate like pamsaviary.com, in a surreal
 "Art exhibition": above all a trippy twisting hallway and a glossy, faintly mirrored floor. King George and every shop
 feature stay. The branch replaces the Greek hall with a walk-around world:
 
-- **The walk**: the Courtyard (a rainbow door on a mirror lake) → the Twisting Hall (this month's favourites) → one room per
-  collection (the Cloud Room, the Hall of Doors, the Starlit Arches, the Stair Room, the Ripple Room, then round again) →
-  the Balcony (enquiries, under the moon). Rooms are made from the catalogue, so new works and collections appear by themselves.
-- **Getting about**: Begin; W A S D or arrow keys (Shift to hurry); the on-screen joystick, on computers and phones; drag to
+- **The walk**: the Courtyard (a rainbow door on a mirror lake) → one room per collection (the first in the Twisting Hall,
+  then the Cloud Room, the Hall of Doors, the Starlit Arches, the Stair Room, the Ripple Room, then round again; paintings in
+  no collection hang in a last room, "New from the studio") → the Balcony (enquiries, under the moon). Rooms are made from the catalogue, so new works and collections appear by themselves.
+- **Getting about**: Begin; W A S D or arrow keys (Shift to hurry); an on-screen joystick on phones and tablets only; drag to
   look; click or tap the floor; Walk for me; the Map; previous / next; King George's tour. Everything walks faster than in the
   first preview, and the mouse wheel no longer walks (Pam's request, 1 December).
 - **Second round (1 December, Pam's requests)**:
@@ -31,6 +31,18 @@ feature stay. The branch replaces the Greek hall with a walk-around world:
 - **Also new**: eight little hidden eyes to find (just for fun), specks of light in the air, room names hanging in the air.
 - **Unchanged**: the price bar, painting windows, zoom, View on your wall, enquiries, offers, auctions, prints, commissions,
   accounts and early access, the dashboard, the plain pages (`/works`, `/art/…`), the fallback for browsers without 3D.
+- **Third round (2 December, Pam's requests)**:
+  - *No monthly favourites*: the walk is the collections only, the first of them in the Twisting Hall, each painting hung
+    once. The dashboard's tab is now just "Collections"; the old favourites list stays in the saved catalogue, unused.
+  - *Joystick on phones and tablets only*: computers no longer show it.
+  - *King George's menu*: no list of questions any more. Calling him gives a box to type a question in, and "Take me on a
+    tour" / "No, thank you". Until the AI key is added, a typed question gets the prepared answer that fits it (buying,
+    prints, commissions, the circle, contact, the way round, the controls, the painting you are at); anything else he
+    passes to Pam. With the key, the AI answers instead.
+  - *The Enquiries card on the balcony*: restyled in the world's dark, glowing look, with a close button; a small
+    "Enquiries" button brings it back.
+  - *The room bubble at the foot of the screen* (and the phone's card naming each room): the same dark glass. Still cream:
+    King George's bubble, the price bar and the pop-up forms; ask Pam whether she wants those changed too.
 - **Checked**: the browser checks (`dev/test/ui/world.py`), King George's questions (`dev/test/george.js`) and the server
   tests pass on the local copy.
 - **Not done yet / to decide with Pam**: her look at the preview on her own phone and computer (walking speed, the feel of

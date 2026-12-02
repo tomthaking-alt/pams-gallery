@@ -1,11 +1,13 @@
 """The walk-around world, tested in a real (headless) browser on a computer-sized and a phone-sized screen.
 usage: python3 dev/test/ui/world.py            (needs the local site running: see CLAUDE.md, 'Build, test, publish')
-It checks: the world opens and Begin starts it; King George's welcome to the realm; walking with the keys and the joystick,
-dragging to look, clicking the floor (and that the mouse wheel no longer walks); the Map; Walk for me; next and previous; the
+It checks: the world opens and Begin starts it; King George's welcome to the realm; walking with the keys (and, on the phone,
+the joystick, which computers do not show), dragging to look, clicking the floor (and that the mouse wheel no longer walks);
+that the walk is the collections only, the first in the Twisting Hall, each painting hung once; the Map; Walk for me; next and previous; the
 price bar and a painting's details (E opens them); that paintings hang without frames; the showcase when you walk past a
-painting (and that visitors who ask for less motion are never taken over); King George's menu, his voice button and his
-question box (offered only when the server has an AI key: start the local site with the pretend AI, dev/test/mockai.js, to
-check a question and its answer); 'View on your wall' still builds a 3D frame; a shared link walks to its painting; and a
+painting (and that visitors who ask for less motion are never taken over); that calling King George offers just a question
+box and a tour, his voice button, and his answers (his prepared ones when the server has no AI key; start the local site with
+the pretend AI, dev/test/mockai.js, to check an AI answer instead); the Enquiries card on the balcony (the world's dark look,
+its close button and the button that brings it back); 'View on your wall' still builds a 3D frame; a shared link walks to its painting; and a
 browser without 3D graphics gets the simple list of works instead.
 Screenshots go to dev/out/shots/world_*.png. It takes a few minutes: the browser draws the 3D without a graphics card."""
 import os, sys, time, json
@@ -62,21 +64,35 @@ def run(b, phone):
     pg.click('#begin'); time.sleep(1.5)
     s = state(pg)
     check(T + ': Begin starts the walk', s['started'] and abs(s['z'] + 6) < .2, s)
+    check(T + ': the room bubble at the foot of the screen wears the world’s dark look', pg.evaluate("(function(){var w=document.getElementById('walk'),c=getComputedStyle(w),n=getComputedStyle(document.getElementById('now')),m=/rgba?\\((\\d+), ?(\\d+), ?(\\d+)/.exec(n.color);return c.display!=='none'&&/gradient/.test(c.backgroundImage)&&m&&+m[1]>200&&+m[3]>200})()"),
+          pg.evaluate("getComputedStyle(document.getElementById('now')).color+' '+getComputedStyle(document.getElementById('walk')).backgroundImage.slice(0,40)"))
     check(T + ': King George welcomes a first-time visitor to the realm', wait_for(pg, "document.getElementById('gBub').classList.contains('on')&&/Greetings, traveller/.test(document.getElementById('gTxt').textContent)&&document.body.classList.contains('gIntro')", 12),
           pg.evaluate("document.getElementById('gTxt').textContent"))
     pg.screenshot(path=SH + 'world_%s_welcome.png' % T)
     pg.evaluate("document.querySelector('#gOpts .pri').click()"); time.sleep(1.2)
-    check(T + ': his first lesson is how to walk, and he points at the joystick', pg.evaluate("/joystick/.test(document.getElementById('gTxt').textContent)&&!!document.querySelector('#gRing.on,.gRingX.on')"),
-          pg.evaluate("document.getElementById('gTxt').textContent"))
+    if phone:
+        check(T + ': his first lesson is how to walk, and he points at the joystick', pg.evaluate("/joystick/.test(document.getElementById('gTxt').textContent)&&!!document.querySelector('#gRing.on,.gRingX.on')"),
+              pg.evaluate("document.getElementById('gTxt').textContent"))
+    else:
+        check(T + ': his first lesson is how to walk with the keys (no joystick on a computer)', pg.evaluate("/W A S D/.test(document.getElementById('gTxt').textContent)&&!/joystick/i.test(document.getElementById('gTxt').textContent)"),
+              pg.evaluate("document.getElementById('gTxt').textContent"))
     check(T + ': the question box is not offered during the welcome', pg.evaluate("document.getElementById('gAsk').hidden"))
     pg.evaluate("document.getElementById('gX').click()"); time.sleep(1.5)
     pg.evaluate("document.getElementById('gX').click()"); wait_for(pg, "!document.getElementById('gBub').classList.contains('on')&&!document.body.classList.contains('gIntro')", 10)   # (and his parting word)
-    check(T + ': the joystick is on the screen', pg.evaluate("(function(){var r=document.getElementById('joy').getBoundingClientRect(),c=getComputedStyle(document.getElementById('joy'));return c.visibility==='visible'&&r.width>=96&&r.right<=innerWidth&&r.bottom<=innerHeight})()"))
     pg.evaluate('__world.set({x:0,z:-6,yaw:0,pitch:0})'); z0 = -6
-    pg.evaluate("""(function(){var j=document.getElementById('joy'),r=j.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,ev=function(t,dy){j.dispatchEvent(new PointerEvent(t,{pointerId:41,clientX:x,clientY:y+dy,bubbles:true,button:0,pointerType:'touch'}))};
-      ev('pointerdown',0);ev('pointermove',-r.height*.33);window.__joyUp=function(){ev('pointerup',-r.height*.33)}})()"""); time.sleep(1.6)
-    zj = state(pg)['z']; pg.evaluate('__joyUp()'); time.sleep(.3)
-    check(T + ': pushing the joystick up walks forward', zj < z0 - .15 and pg.evaluate('__world.joy.on===false'), zj)
+    push = """(function(){var j=document.getElementById('joy'),r=j.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,ev=function(t,dy){j.dispatchEvent(new PointerEvent(t,{pointerId:41,clientX:x,clientY:y+dy,bubbles:true,button:0,pointerType:'touch'}))};
+      ev('pointerdown',0);ev('pointermove',-r.height*.33);window.__joyUp=function(){ev('pointerup',-r.height*.33)}})()"""
+    if phone:
+        check(T + ': the joystick is on the screen', pg.evaluate("(function(){var r=document.getElementById('joy').getBoundingClientRect(),c=getComputedStyle(document.getElementById('joy'));return c.visibility==='visible'&&r.width>=96&&r.right<=innerWidth&&r.bottom<=innerHeight})()"))
+        pg.evaluate(push); time.sleep(1.6)
+        zj = state(pg)['z']; pg.evaluate('__joyUp()'); time.sleep(.3)
+        check(T + ': pushing the joystick up walks forward', zj < z0 - .15 and pg.evaluate('__world.joy.on===false'), zj)
+    else:
+        pg.evaluate(push); time.sleep(1); pg.evaluate('__joyUp()')
+        check(T + ': a computer shows no joystick (and nothing answers where it would be)', pg.evaluate("getComputedStyle(document.getElementById('joy')).visibility==='hidden'&&!document.body.classList.contains('joyLift')") and abs(state(pg)['z'] - z0) < .02, state(pg))
+    check(T + ': the walk is the collections only, the first of them in the Twisting Hall', pg.evaluate("(function(){var S=__world.SECS;return S[0].kind==='court'&&S[1].kind==='twist'&&S[S.length-1].kind==='balcony'&&S.slice(1,-1).every(function(q){return q.coll!=null||q.id==='new'})&&!S.some(function(q){return /Favourites/.test(q.title||'')})&&(COLLECTIONS.length?S[1].coll===0:true)})()"),
+          pg.evaluate("JSON.stringify(__world.SECS.map(function(q){return [q.kind,q.id,q.title]}))"))
+    check(T + ': every painting hangs once', pg.evaluate("(function(){var n={};__world.HANGS.forEach(function(h){if(!h.soon)n[h.k]=(n[h.k]||0)+1});return ART.every(function(a,k){return n[k]===1})})()"))
     if not phone:
         z0 = state(pg)['z']
         pg.keyboard.down('w'); time.sleep(2); pg.keyboard.up('w'); time.sleep(.3)
@@ -103,6 +119,9 @@ def run(b, phone):
     pg.screenshot(path=SH + 'world_%s_map.png' % T)
     pg.click('#mapBox .mpb:nth-of-type(3)'); time.sleep(1)
     check(T + ': the Map goes to the room chosen', state(pg)['sec'] == 2, state(pg))
+    if phone:
+        check(T + ': the card naming the room wears the world’s dark look too', pg.evaluate("(function(){var w=document.getElementById('wallText'),m=/rgba?\\((\\d+), ?(\\d+), ?(\\d+)/.exec(getComputedStyle(w.querySelector('.wt')).color);return w.classList.contains('on')&&m&&+m[1]>200&&+m[3]>200&&/gradient/.test(getComputedStyle(w).backgroundImage)})()"),
+              pg.evaluate("document.getElementById('wallText').className+' '+getComputedStyle(document.querySelector('#wallText .wt')).color"))
     pg.click('#wfm'); time.sleep(1.2)
     s = state(pg)
     check(T + ': Walk for me walks to the first painting', s['auto'] and s['at'] is not None, s)
@@ -132,19 +151,37 @@ def run(b, phone):
     pg.evaluate("if($('dlg').open)$('dlg').close()")
     pg.evaluate("document.getElementById('gTab').click()"); time.sleep(1)
     opts = pg.evaluate("[].map.call(document.querySelectorAll('#gOpts button'),function(b){return b.textContent}).join(' / ')")
-    check(T + ': King George’s menu offers a tour and the map', 'Take me on a tour' in opts and 'Open the map' in opts, opts)
+    check(T + ': calling King George offers just a question box and a tour', opts == 'Take me on a tour / No, thank you' and pg.evaluate("!document.getElementById('gAsk').hidden&&getComputedStyle(document.getElementById('gQ')).display!=='none'"), opts)
     if pg.evaluate("!!(window.speechSynthesis&&window.SpeechSynthesisUtterance)"):
         pg.evaluate("document.getElementById('gVoice').click()"); time.sleep(.2)
         check(T + ': his voice can be switched off, and the choice is remembered', pg.evaluate("document.getElementById('gVoice').getAttribute('aria-pressed')==='false'&&localStorage.getItem('georgeVoice')==='0'"))
     ai = pg.evaluate("!!(window.CFG&&CFG.ai)")
+    ask = lambda q: pg.evaluate("document.getElementById('gQ').value=%s;document.getElementById('gSend').click()" % json.dumps(q))
+    said = lambda: pg.evaluate("document.getElementById('gTxt').textContent+' || '+[].map.call(document.querySelectorAll('#gOpts button'),function(b){return b.textContent}).join(' / ')")
     if not ai:
-        check(T + ': no AI key on the server: the question box is not offered', pg.evaluate("document.getElementById('gAsk').hidden&&document.getElementById('gAi').hidden"))
+        check(T + ': no AI key on the server: no small print about AI', pg.evaluate("document.getElementById('gAi').hidden"))
+        ask('How do I buy a painting, and what does delivery cost?'); time.sleep(1.2)
+        check(T + ': …a question about buying gets his prepared answer', 'Enquire to buy' in said() and 'Delivery & returns' in said() and pg.evaluate("!document.getElementById('gAsk').hidden"), said())
+        ask('Can Pam paint something for me?'); time.sleep(1.2)
+        check(T + ': …and one about commissions gets that answer', 'commissions' in said() and 'Commission a painting' in said(), said())
+        ask('What is the airspeed of an unladen swallow?'); time.sleep(1.2)
+        check(T + ': …and anything he has no answer for is passed to Pam', 'Pam will know' in said() and 'Ask Pam' in said(), said())
+        pg.screenshot(path=SH + 'world_%s_question.png' % T)
     else:
         check(T + ': with an AI key: the question box is offered, with its small print', pg.evaluate("!document.getElementById('gAsk').hidden&&/written by an AI/.test(document.getElementById('gAi').textContent)"))
         pg.evaluate("document.getElementById('gQ').value='What is this painting?';document.getElementById('gSend').click()")
         check(T + ': a question gets an answer, with buttons for what it suggests', wait_for(pg, "/pretend answer/.test(document.getElementById('gTxt').textContent)&&document.querySelectorAll('#gOpts button').length>0", 20),
               pg.evaluate("document.getElementById('gTxt').textContent"))
         pg.screenshot(path=SH + 'world_%s_answer.png' % T)
+    # the Enquiries card on the balcony: in the world's dark look, and it can be closed and brought back
+    pg.evaluate("document.getElementById('gX').click();__world.go(__world.STOPS.length-1)"); time.sleep(1.5)
+    check(T + ': on the balcony the Enquiries card appears, in the world’s dark look', pg.evaluate("(function(){var p=document.getElementById('enqPanel'),c=getComputedStyle(p),m=/rgba?\\((\\d+), ?(\\d+), ?(\\d+)/.exec(c.color);return document.body.classList.contains('enqOn')&&c.visibility==='visible'&&m&&+m[1]>200&&+m[3]>200&&/gradient/.test(c.backgroundImage)})()"),
+          pg.evaluate("getComputedStyle(document.getElementById('enqPanel')).color"))
+    pg.screenshot(path=SH + 'world_%s_enquiries.png' % T)
+    pg.evaluate("document.getElementById('enqX').click()"); time.sleep(.5)
+    check(T + ': its close button puts it away, leaving a small Enquiries button', pg.evaluate("getComputedStyle(document.getElementById('enqPanel')).visibility==='hidden'&&!document.body.classList.contains('enqOn')&&!document.getElementById('enqOpen').hidden"))
+    pg.evaluate("document.getElementById('enqOpen').click()"); time.sleep(.5)
+    check(T + ': …which brings it back', pg.evaluate("getComputedStyle(document.getElementById('enqPanel')).visibility==='visible'&&document.getElementById('enqOpen').hidden"))
     check(T + ': no errors on the page', not errs, errs[:3])
     pg.context.close()
 
