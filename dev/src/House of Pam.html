@@ -925,11 +925,11 @@ body.gIntro #joy{z-index:6}
 @media (max-width:389px){html.world.in body.abOn #gTab span{display:none}}
 /* the showcase: dark bars close in at the top and foot of the screen while a painting is shown (64-show.js) */
 #cine{position:fixed;inset:0;z-index:3;pointer-events:none}
-#cine i{position:absolute;left:0;right:0;height:0;background:#04020d;transition:height .6s cubic-bezier(.3,.8,.3,1)}
+#cine i{position:absolute;left:0;right:0;height:0;background:#04020d;transition:height .35s cubic-bezier(.3,.8,.3,1)}
 #cine .ct{top:0}#cine .cb{bottom:0}
 html.cine #cine .ct{height:calc(var(--barh,56px) + 30px)}html.cine #cine .cb{height:5vh}
 #cineHint{position:absolute;left:0;right:0;top:calc(var(--barh,56px) + 8px);text-align:center;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#f3eaff;opacity:0;transition:opacity .4s;white-space:nowrap}
-html.cine #cineHint{opacity:.95;transition:opacity .5s .9s}
+html.cine #cineHint{opacity:.95;transition:opacity .4s .5s}
 body.hasBanner #cineHint{display:none}
 @media (max-width:900px){#cineHint{display:none}}
 /* King George: his voice button, the question box and its small print */
@@ -948,6 +948,11 @@ body.hasBanner #cineHint{display:none}
 #gAi{margin:.5rem 0 0;font-size:.74rem;line-height:1.4;color:#5f5247}#gAi[hidden]{display:none}
 #gAi button{font:inherit;color:#5a4320;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 #gBub.think #gTxt{font-style:italic;color:#5f5247}
+/* King George is always in his corner now (the pigeon himself, not a 'King George' tab standing in for him): the old tab is
+   never shown, and on phones he stands just above the price card or the room bubble */
+html.world #gTab{display:none!important}
+@media (max-width:700px){html.world.in body.abOn #george:not(.stage){bottom:calc(env(safe-area-inset-bottom,0px) + var(--abh,150px) + 22px)}
+ html.world body.enqOn #george:not(.stage){opacity:0;pointer-events:none}}
 /* the price bubble under each painting (its title, price and 'Enquire to buy'), in the world's dark glass: on computers
    the long pill, on phones the card and its two round previous/next buttons */
 html.world #artBar{background:linear-gradient(180deg,rgba(30,17,64,.9),rgba(12,7,32,.93));border:1px solid rgba(255,255,255,.4);color:#f3ecff;box-shadow:0 0 30px rgba(190,120,255,.38),0 14px 36px rgba(4,2,14,.5),inset 0 0 18px rgba(255,255,255,.05)}

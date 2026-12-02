@@ -44,6 +44,9 @@ feature stay. The branch replaces the Greek hall with a walk-around world:
   - *The room bubble at the foot of the screen* (and the phone's card naming each room), and *the price bubble under each
     painting* (title, price, "Enquire to buy"): the same dark glass. Still cream: King George's bubble and the pop-up forms
     (painting details, the Enquire to buy form, Contact, Account); ask Pam whether she wants those changed too.
+- **Fourth round (2 December)**: the price bubble under each painting in the dark look; A and D turn (no sidestep); King
+  George always stands in his corner (no "King George" tab in his place); the showcase happens every time you walk past a
+  painting, and is quicker (the camera turns in under a second).
 - **Checked**: the browser checks (`dev/test/ui/world.py`), King George's questions (`dev/test/george.js`) and the server
   tests pass on the local copy.
 - **Not done yet / to decide with Pam**: her look at the preview on her own phone and computer (walking speed, the feel of

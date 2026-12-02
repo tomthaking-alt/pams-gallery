@@ -2,7 +2,7 @@
 <html lang="en" class="world">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eg0A3CGeUoHD+7FnHvHOIZzID5zeob40o8OK2G8KqmA=' 'sha256-v0MpFBIp/2qxRDEbQDXlNf3jx20QcxBZfeEX9vzAqZA=' 'sha256-PqRSnNK7UqO6/wI84H+f5gBmPpOypDKyyqnAxN4arxM=' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eg0A3CGeUoHD+7FnHvHOIZzID5zeob40o8OK2G8KqmA=' 'sha256-v0MpFBIp/2qxRDEbQDXlNf3jx20QcxBZfeEX9vzAqZA=' 'sha256-Y9UQBBMwMC0pelPoWkW6Jv0R1FBcfsNX4h9WEzlF5U0=' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pam’s Gallery — Original Paintings</title>
 <meta name="description" content="Original oil and acrylic paintings by Pam. Browse the collections, see sizes and prices, and enquire to buy. Trade and dealer enquiries welcome.">
@@ -926,11 +926,11 @@ body.gIntro #joy{z-index:6}
 @media (max-width:389px){html.world.in body.abOn #gTab span{display:none}}
 /* the showcase: dark bars close in at the top and foot of the screen while a painting is shown (64-show.js) */
 #cine{position:fixed;inset:0;z-index:3;pointer-events:none}
-#cine i{position:absolute;left:0;right:0;height:0;background:#04020d;transition:height .6s cubic-bezier(.3,.8,.3,1)}
+#cine i{position:absolute;left:0;right:0;height:0;background:#04020d;transition:height .35s cubic-bezier(.3,.8,.3,1)}
 #cine .ct{top:0}#cine .cb{bottom:0}
 html.cine #cine .ct{height:calc(var(--barh,56px) + 30px)}html.cine #cine .cb{height:5vh}
 #cineHint{position:absolute;left:0;right:0;top:calc(var(--barh,56px) + 8px);text-align:center;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#f3eaff;opacity:0;transition:opacity .4s;white-space:nowrap}
-html.cine #cineHint{opacity:.95;transition:opacity .5s .9s}
+html.cine #cineHint{opacity:.95;transition:opacity .4s .5s}
 body.hasBanner #cineHint{display:none}
 @media (max-width:900px){#cineHint{display:none}}
 /* King George: his voice button, the question box and its small print */
@@ -949,6 +949,11 @@ body.hasBanner #cineHint{display:none}
 #gAi{margin:.5rem 0 0;font-size:.74rem;line-height:1.4;color:#5f5247}#gAi[hidden]{display:none}
 #gAi button{font:inherit;color:#5a4320;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 #gBub.think #gTxt{font-style:italic;color:#5f5247}
+/* King George is always in his corner now (the pigeon himself, not a 'King George' tab standing in for him): the old tab is
+   never shown, and on phones he stands just above the price card or the room bubble */
+html.world #gTab{display:none!important}
+@media (max-width:700px){html.world.in body.abOn #george:not(.stage){bottom:calc(env(safe-area-inset-bottom,0px) + var(--abh,150px) + 22px)}
+ html.world body.enqOn #george:not(.stage){opacity:0;pointer-events:none}}
 /* the price bubble under each painting (its title, price and 'Enquire to buy'), in the world's dark glass: on computers
    the long pill, on phones the card and its two round previous/next buttons */
 html.world #artBar{background:linear-gradient(180deg,rgba(30,17,64,.9),rgba(12,7,32,.93));border:1px solid rgba(255,255,255,.4);color:#f3ecff;box-shadow:0 0 30px rgba(190,120,255,.38),0 14px 36px rgba(4,2,14,.5),inset 0 0 18px rgba(255,255,255,.05)}
@@ -3984,8 +3989,9 @@ var joy={x:0,y:0,on:false},joyEl=$('joy'),STICK=!!(window.matchMedia&&matchMedia
  joyEl.addEventListener('contextmenu',function(e){e.preventDefault()});addEventListener('blur',function(){end(null)})})();
 /* ---------- the showcase: walk past a painting and the camera turns to it and holds, like a cut-scene ----------
    show = the painting being showcased (or null). Two ways in:
-     - walking past one you have not looked at yet (keys or joystick): the camera takes over, glides to the painting's
-       viewing spot and holds there (show.auto). Once per painting per visit, so walking back is never interrupted.
+     - walking past one (keys or joystick): the camera takes over, turns briskly to the painting's viewing spot and holds
+       there (show.auto). Every time you pass it (Pam's choice, December 2026): a painting is ready again once you are a
+       few steps away from it.
      - arriving at a painting any other way (next/previous, Walk for me, a tour, a click, or simply walking up to it).
    While it shows: dark bars close in at the top and foot of the screen (html.cine), the view creeps slowly closer, and the
    painting is swapped for its sharpest picture (sharpen). Nothing is ever drawn over the painting or changes its colours.
@@ -4007,17 +4013,17 @@ function sharpen(h){var T=h.T,p=ART[h.k];if(!T||T.hi||T.hiAsked||LITE||!p||!p.fu
  im.onerror=function(){T.hiAsked=false};im.src=p.full}
 function cineHint(){var e=$('cineHint');if(e)e.textContent=TOUCH?'Tap the painting to inspect it':'E  inspect  ·  Z  look closer  ·  walk on when you’re ready'}
 function showStart(h,auto){if(show){if(show.h===h)return;showEnd(true)}
- h.seen=true;show={h:h,auto:!!auto,t0:NOWS,lock:auto?NOWS+1.7:0,held:{},joyHeld:joy.on,ret:auto?{yaw:me.yaw,pitch:me.pitch}:null};for(var c in keys)show.held[c]=1;
+ h.seen=true;show={h:h,auto:!!auto,t0:NOWS,lock:auto?NOWS+1.0:0,held:{},joyHeld:joy.on,ret:auto?{yaw:me.yaw,pitch:me.pitch}:null};for(var c in keys)show.held[c]=1;
  /* how much of the screen the painting fills from its viewing spot: the view only creeps closer while there is room to spare,
     and a painting too big for its hall gets no bars (nothing may ever cover part of a painting) */
  var st=STOPS[h.stop],dist=Math.abs(h.x-st.x),th=Math.tan(FOV0*Math.PI/360),fh=h.oh/(2*dist*th),fw=h.ow/(2*dist*th*C3.aspect);
  showK=clamp(Math.min(1-fh/.7,1-fw/.94),0,.075);
  sharpen(h);if(h.am)h.am.uniforms.uBias.value=-.35;document.documentElement.classList.toggle('cine',fh<.74);cineHint();
- if(auto){vel.f=vel.s=0;turnBack=null;tgtStop=h.stop;goTo(STOPS[h.stop],{dur:1.15,direct:true,keep:true,then:function(){tgtStop=null}})}
+ if(auto){vel.f=vel.s=0;turnBack=null;tgtStop=h.stop;goTo(STOPS[h.stop],{dur:.7,direct:true,keep:true,then:function(){tgtStop=null}})}
  dirty=3}
 /* quiet = just let go (the visitor is being taken somewhere else, or is looking round for themselves) */
 function showEnd(quiet){if(!show)return;var s=show;show=null;showMute=s.h;if(s.h.am)s.h.am.uniforms.uBias.value=0;document.documentElement.classList.remove('cine');
- if(!quiet&&s.ret&&!reduce){if(glide){stopGlide();tgtStop=null}turnBack={a:me.yaw,b:nearAng(s.ret.yaw,me.yaw),pa:me.pitch,pb:s.ret.pitch,t0:NOWS,dur:.5}}
+ if(!quiet&&s.ret&&!reduce){if(glide){stopGlide();tgtStop=null}turnBack={a:me.yaw,b:nearAng(s.ret.yaw,me.yaw),pa:me.pitch,pb:s.ret.pitch,t0:NOWS,dur:.38}}
  dirty=3}
 function showTick(dt){var c;
  if(turnBack){var t=clamp((NOWS-turnBack.t0)/turnBack.dur,0,1),e=ease(t);me.yaw=mix(turnBack.a,turnBack.b,e);me.pitch=mix(turnBack.pa,turnBack.pb,e);dirty=Math.max(dirty,2);if(t>=1)turnBack=null}
@@ -4027,13 +4033,15 @@ function showTick(dt){var c;
   if(quiet||(!glide&&!showLocked()&&hh!==show.h))showEnd(true);   // walked or turned away
   else if(!showLocked()){var fresh=joy.on&&!show.joyHeld;for(c in WALKKEYS)if(keys[c]&&!show.held[c])fresh=true;
    if(fresh){userTook();showEnd()}   // (in that order: userTook() also cancels a turn-back, and showEnd() starts one)
-   else if(show.auto&&NOWS-show.t0>4.6){var held=joy.on&&show.joyHeld;for(c in WALKKEYS)if(keys[c]&&show.held[c])held=true;if(held)showEnd()}}}   // still holding 'forward' from before: the walk carries on
+   else if(show.auto&&NOWS-show.t0>3.2){var held=joy.on&&show.joyHeld;for(c in WALKKEYS)if(keys[c]&&show.held[c])held=true;if(held)showEnd()}}}   // still holding 'forward' from before: the walk carries on
  else if(hh){if(hh!==showMute)showStart(hh,false)}
  else if(started&&!glide&&!quiet&&!reduce&&!auto&&!turnBack&&Math.hypot(vel.f,vel.s)>.9&&!(window.__G&&window.__G.touring())){   // walking past one not yet looked at
   var S=SECS[curSec],L=S?S.hangs:[];for(var i=0;i<L.length;i++){var h=L[i];if(!h.soon&&!h.seen&&h.stop!=null&&Math.abs(me.z-h.z)<1.25){showStart(h,true);break}}}
+ /* a painting that has been shown is ready to be shown again once you are a few steps past it */
+ var S2=SECS[curSec];if(S2&&!show)for(var j=0;j<S2.hangs.length;j++){var q=S2.hangs[j];if(q.seen&&Math.abs(me.z-q.z)>3)q.seen=false}
  /* the view creeps a little closer while a painting is showcased, and eases back afterwards */
  var tz=show&&!glide&&!reduce?1:0;
- if(showZ!==tz||Math.abs(C3.fov-FOV0*(1-showK*sm(0,1,showZ)))>.001){showZ=tz>showZ?Math.min(1,showZ+dt/6):Math.max(0,showZ-dt/.5);C3.fov=FOV0*(1-showK*sm(0,1,showZ));C3.updateProjectionMatrix();dirty=Math.max(dirty,2)}}
+ if(showZ!==tz||Math.abs(C3.fov-FOV0*(1-showK*sm(0,1,showZ)))>.001){showZ=tz>showZ?Math.min(1,showZ+dt/3.5):Math.max(0,showZ-dt/.4);C3.fov=FOV0*(1-showK*sm(0,1,showZ));C3.updateProjectionMatrix();dirty=Math.max(dirty,2)}}
 /* ---------- King George's voice, and the visitor's ----------
    Speaking: the visitor's own browser reads King George's words aloud (the Web Speech API): nothing is recorded and no sound
    file is used. A deep, slow British voice is chosen when the device has one. Visitors can turn it off with the speaker
@@ -4085,7 +4093,7 @@ function artBarSet(k){if(k!=null&&!ART[k])k=null;var p=k!=null?ART[k]:null,au=p&
  abFit(); requestAnimationFrame(function(){document.documentElement.style.setProperty('--abh',abEl.offsetHeight+'px')})}
 function abFit(){abEl.classList.remove('abWrap','abStack');var t=abEl.querySelector('.abt'),c=getComputedStyle(t),f=parseFloat(c.fontSize);if(abEl.scrollWidth>abEl.clientWidth+1||t.clientWidth<(c.whiteSpace=='nowrap'?4:3)*f){abEl.classList.add('abWrap');if(abEl.scrollWidth>abEl.clientWidth+1||t.clientWidth<3*f||t.scrollWidth>t.clientWidth+1)abEl.classList.add('abStack')}abLift()}   // the price bar: .abWrap when something would stick out of it or the title would show fewer than about 8 letters; .abStack (the price under the title) when even that is not enough, or a word of the title does not fit
 function abLift(){document.body.classList.toggle('joyLift',STICK&&abK!=null&&innerWidth>700&&abEl.getBoundingClientRect().right>innerWidth-168);   // wider screens: the joystick steps up when the bar reaches its corner
- var on=abK!=null&&innerWidth>=1200;if(on){var L=abEl.offsetLeft,g=$('gTab'),r=g.getBoundingClientRect();if(!r.width){g.style.display='inline-flex';r=g.getBoundingClientRect();g.style.display=''}on=L<r.right+12||L<400&&abEl.offsetHeight>74}document.body.classList.toggle('abLift',on)}   // from 1200 px: .abLift when the bar reaches King George's corner (his tab, or the bubble over a taller bar), so he and his tab move up above it
+ var on=abK!=null&&innerWidth>=1200;if(on){var L=abEl.offsetLeft;on=L<112||L<400&&abEl.offsetHeight>74}document.body.classList.toggle('abLift',on)}   // from 1200 px: .abLift when the bar reaches King George's corner (he stands there, 84 px wide; or his bubble over a taller bar), so he moves up above it
 function abFitNow(){if(abK!=null){abFit();document.documentElement.style.setProperty('--abh',abEl.offsetHeight+'px')}}   // after turning the phone, resizing the window or late fonts: refit, and keep King George's tab clear of the bar
 addEventListener('resize',abFitNow);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(abFitNow);
 window.abRefresh=function(){if(abK!=null){abEl.dataset.v='';artBarSet(abK)}};window.abOn=function(){return abK!=null};
@@ -4136,8 +4144,11 @@ var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('g
  function act(c,ms){svg.classList.add(c);setTimeout(function(){svg.classList.remove(c)},ms)}
  (function blink(){setTimeout(function(){act('blink',140);blink()},2200+Math.random()*3800)})();
  (function idle(){setTimeout(function(){if(!bub.classList.contains('on')){var r=Math.random();act(r<.4?'tilt':r<.7?'peck':'hop',r<.7?700:500)}idle()},3500+Math.random()*4000)})();
- function enter(cb){clearTimeout(leaveT);tab.classList.remove('on');if(present){cb();return}present=true;root.classList.add('in');act('hop',500);setTimeout(cb,reduce?0:700)}
- function leave(){if(touring||bub.classList.contains('on'))return;present=false;root.classList.remove('in');setTimeout(function(){if(!present&&started)tab.classList.add('on')},600)}
+ /* He is always there (Pam's choice, December 2026): once the visit has begun the pigeon stands in his corner and never
+    flies off; the old 'King George' tab that stood in for him is no longer used. Click or tap him to talk. */
+ function enter(cb){clearTimeout(leaveT);if(present){cb();return}present=true;root.classList.add('in');act('hop',500);setTimeout(cb,reduce?0:700)}
+ function arrive(){if(!present){present=true;root.classList.add('in')}}
+ function leave(){}
  /* o.ask = show the question box under his words; o.quiet = not read aloud; o.busy = he is thinking about a question */
  function say(html,buttons,stay,at,o){clearTimeout(hideT);clearInterval(typing);enter(function(){speak(html,buttons,stay,at,o)})}
  function speak(html,buttons,stay,at,o){o=o||{};clearTimeout(hideT);clearInterval(typing);bubAt={x:me.x,z:me.z};moving=false;bub.classList.add('on');opts.innerHTML='';if(!o.busy)askN++;askRow(o.ask);
@@ -4189,7 +4200,7 @@ var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('g
   if(hh&&has(/\bthis\b|painting|picture|artefact|artifact|\bpiece\b|artwork|tell me (more|about)|what is it|about it/)){about();return}
   say(GL('george.unsure'),[{t:'Ask Pam',pri:1,go:function(){close();window.openMsg()}},{t:'Take me on a tour',go:tourFrom}],true,null,A)}
  $('gBtn').addEventListener('click',function(){if(introOn)return;if(bub.classList.contains('on')&&!touring){close()}else{stopTour();menu()}});
- $('gX').addEventListener('click',function(){if(introOn){endIntro('skip');return}stopTour();close()});tab.addEventListener('click',show);
+ $('gX').addEventListener('click',function(){if(introOn){endIntro('skip');return}stopTour();close()});
  /* walked away while he was talking about something: he stops */
  setInterval(function(){if(!bub.classList.contains('on')||moving||introOn||touring||!bubAt)return;if(Math.hypot(me.x-bubAt.x,me.z-bubAt.z)>4.5)close()},400);
  /* ---- the welcome to the realm: King George greets the traveller and teaches the controls, a step at a time (skippable) ---- */
@@ -4259,9 +4270,9 @@ var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('g
    setTimeout(function(){enter(function(){
      if(mode==='lead'){tourFrom()}
     else{say(GL(mode==='alone'?'george.alone':'george.skip'),[],false);ring(function(){return rectOf($('gBtn'))});setTimeout(function(){if(!introOn)ring(null)},2600)}})},120)},360)}
- function start(){if(started)return;started=true;if(store('georgeAway')==='1'){muted=true;tab.classList.add('on');return}
-  if(/^#art-/.test(location.hash)||store('georgeIntro')==='done'){tab.classList.add('on');return}   // returning visitors and shared links: he waits quietly on his tab
-  setTimeout(function(){store('georgeIntro','done');if(auto||covered()||Math.hypot(me.x-STOPS[0].x,me.z-STOPS[0].z)>14){tab.classList.add('on');return}   // already far off exploring: he waits on his tab
+ function start(){if(started)return;started=true;if(store('georgeAway')==='1'){muted=true;arrive();return}
+  if(/^#art-/.test(location.hash)||store('georgeIntro')==='done'){arrive();return}   // returning visitors and shared links: he waits quietly in his corner
+  setTimeout(function(){store('georgeIntro','done');if(auto||covered()||Math.hypot(me.x-STOPS[0].x,me.z-STOPS[0].z)>14){arrive();return}   // already far off exploring: he waits in his corner
    intro(0)},reduce?300:1300)}
  function cheer(html){if(muted||introOn||touring)return;say(html,[{t:'Thank you',go:close}],false)}
  /* ---- questions: the visitor types (or speaks) one, the server asks the AI, and he gives the answer ---- */

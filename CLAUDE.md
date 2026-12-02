@@ -110,8 +110,8 @@ git add -A && git commit -m "…" && git push        # Vercel publishes main aut
     choice: no sidestep), Shift to hurry, a click or tap on the floor, and on phones and tablets only an
     on-screen joystick (shown when the main pointer is a finger, `pointer:coarse`; computers never show it: Pam's choice).
     The mouse wheel does not walk (Pam's choice). E opens the painting you are at, Z its close-up, T calls King George.
-  - The showcase: walking past a painting you haven't looked at yet turns the camera to it and holds, once per painting per
-    visit; a fresh press of a walking key (or the joystick, a drag, Escape) lets go and the view turns back the way you were
+  - The showcase: walking past a painting turns the camera briskly to it and holds, every time you pass it (Pam's choice:
+    it is ready again once you are a few steps away); a fresh press of a walking key (or the joystick, a drag, Escape) lets go and the view turns back the way you were
     heading. It never takes over for visitors who ask for less motion, and it never draws anything over a painting (the bars
     and the slow creep closer are skipped when a painting already fills its wall).
   - The Enquiries card on the Balcony wears the world's dark-glass look (like the Map) and has a close button; once closed, a
@@ -124,6 +124,8 @@ git add -A && git commit -m "…" && git push        # Vercel publishes main aut
   - The little hidden eyes are only a game: no prize, discount or sign-up may ever be attached to them.
   - A new room kind needs: an entry in `KINDS` and `ROOMS` (30-plan.js), a builder in `BUILDERS` (40-build.js), its air in
     `AIR` (60-walk.js) and a panel colour in `SLABS` (50-render.js).
+- King George is always on screen once the visit has begun (Pam's choice): the pigeon stands in his corner and never flies
+  off, and the old "King George" tab that stood in for him is no longer shown. Click or tap him (or press T) to talk.
 - King George's voice is the visitor's own browser reading his words aloud (no recordings); the speaker button in his bubble
   turns it off, and the choice is kept on their device. His welcome to the realm (first visit, after Begin) teaches the
   controls; its words are Pam's to edit in Dashboard → Site text ("King George — the welcome to the realm").

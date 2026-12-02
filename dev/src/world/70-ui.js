@@ -14,7 +14,7 @@ function artBarSet(k){if(k!=null&&!ART[k])k=null;var p=k!=null?ART[k]:null,au=p&
  abFit(); requestAnimationFrame(function(){document.documentElement.style.setProperty('--abh',abEl.offsetHeight+'px')})}
 function abFit(){abEl.classList.remove('abWrap','abStack');var t=abEl.querySelector('.abt'),c=getComputedStyle(t),f=parseFloat(c.fontSize);if(abEl.scrollWidth>abEl.clientWidth+1||t.clientWidth<(c.whiteSpace=='nowrap'?4:3)*f){abEl.classList.add('abWrap');if(abEl.scrollWidth>abEl.clientWidth+1||t.clientWidth<3*f||t.scrollWidth>t.clientWidth+1)abEl.classList.add('abStack')}abLift()}   // the price bar: .abWrap when something would stick out of it or the title would show fewer than about 8 letters; .abStack (the price under the title) when even that is not enough, or a word of the title does not fit
 function abLift(){document.body.classList.toggle('joyLift',STICK&&abK!=null&&innerWidth>700&&abEl.getBoundingClientRect().right>innerWidth-168);   // wider screens: the joystick steps up when the bar reaches its corner
- var on=abK!=null&&innerWidth>=1200;if(on){var L=abEl.offsetLeft,g=$('gTab'),r=g.getBoundingClientRect();if(!r.width){g.style.display='inline-flex';r=g.getBoundingClientRect();g.style.display=''}on=L<r.right+12||L<400&&abEl.offsetHeight>74}document.body.classList.toggle('abLift',on)}   // from 1200 px: .abLift when the bar reaches King George's corner (his tab, or the bubble over a taller bar), so he and his tab move up above it
+ var on=abK!=null&&innerWidth>=1200;if(on){var L=abEl.offsetLeft;on=L<112||L<400&&abEl.offsetHeight>74}document.body.classList.toggle('abLift',on)}   // from 1200 px: .abLift when the bar reaches King George's corner (he stands there, 84 px wide; or his bubble over a taller bar), so he moves up above it
 function abFitNow(){if(abK!=null){abFit();document.documentElement.style.setProperty('--abh',abEl.offsetHeight+'px')}}   // after turning the phone, resizing the window or late fonts: refit, and keep King George's tab clear of the bar
 addEventListener('resize',abFitNow);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(abFitNow);
 window.abRefresh=function(){if(abK!=null){abEl.dataset.v='';artBarSet(abK)}};window.abOn=function(){return abK!=null};
@@ -65,8 +65,11 @@ var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('g
  function act(c,ms){svg.classList.add(c);setTimeout(function(){svg.classList.remove(c)},ms)}
  (function blink(){setTimeout(function(){act('blink',140);blink()},2200+Math.random()*3800)})();
  (function idle(){setTimeout(function(){if(!bub.classList.contains('on')){var r=Math.random();act(r<.4?'tilt':r<.7?'peck':'hop',r<.7?700:500)}idle()},3500+Math.random()*4000)})();
- function enter(cb){clearTimeout(leaveT);tab.classList.remove('on');if(present){cb();return}present=true;root.classList.add('in');act('hop',500);setTimeout(cb,reduce?0:700)}
- function leave(){if(touring||bub.classList.contains('on'))return;present=false;root.classList.remove('in');setTimeout(function(){if(!present&&started)tab.classList.add('on')},600)}
+ /* He is always there (Pam's choice, December 2026): once the visit has begun the pigeon stands in his corner and never
+    flies off; the old 'King George' tab that stood in for him is no longer used. Click or tap him to talk. */
+ function enter(cb){clearTimeout(leaveT);if(present){cb();return}present=true;root.classList.add('in');act('hop',500);setTimeout(cb,reduce?0:700)}
+ function arrive(){if(!present){present=true;root.classList.add('in')}}
+ function leave(){}
  /* o.ask = show the question box under his words; o.quiet = not read aloud; o.busy = he is thinking about a question */
  function say(html,buttons,stay,at,o){clearTimeout(hideT);clearInterval(typing);enter(function(){speak(html,buttons,stay,at,o)})}
  function speak(html,buttons,stay,at,o){o=o||{};clearTimeout(hideT);clearInterval(typing);bubAt={x:me.x,z:me.z};moving=false;bub.classList.add('on');opts.innerHTML='';if(!o.busy)askN++;askRow(o.ask);
@@ -118,7 +121,7 @@ var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('g
   if(hh&&has(/\bthis\b|painting|picture|artefact|artifact|\bpiece\b|artwork|tell me (more|about)|what is it|about it/)){about();return}
   say(GL('george.unsure'),[{t:'Ask Pam',pri:1,go:function(){close();window.openMsg()}},{t:'Take me on a tour',go:tourFrom}],true,null,A)}
  $('gBtn').addEventListener('click',function(){if(introOn)return;if(bub.classList.contains('on')&&!touring){close()}else{stopTour();menu()}});
- $('gX').addEventListener('click',function(){if(introOn){endIntro('skip');return}stopTour();close()});tab.addEventListener('click',show);
+ $('gX').addEventListener('click',function(){if(introOn){endIntro('skip');return}stopTour();close()});
  /* walked away while he was talking about something: he stops */
  setInterval(function(){if(!bub.classList.contains('on')||moving||introOn||touring||!bubAt)return;if(Math.hypot(me.x-bubAt.x,me.z-bubAt.z)>4.5)close()},400);
  /* ---- the welcome to the realm: King George greets the traveller and teaches the controls, a step at a time (skippable) ---- */
@@ -188,9 +191,9 @@ var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('g
    setTimeout(function(){enter(function(){
      if(mode==='lead'){tourFrom()}
     else{say(GL(mode==='alone'?'george.alone':'george.skip'),[],false);ring(function(){return rectOf($('gBtn'))});setTimeout(function(){if(!introOn)ring(null)},2600)}})},120)},360)}
- function start(){if(started)return;started=true;if(store('georgeAway')==='1'){muted=true;tab.classList.add('on');return}
-  if(/^#art-/.test(location.hash)||store('georgeIntro')==='done'){tab.classList.add('on');return}   // returning visitors and shared links: he waits quietly on his tab
-  setTimeout(function(){store('georgeIntro','done');if(auto||covered()||Math.hypot(me.x-STOPS[0].x,me.z-STOPS[0].z)>14){tab.classList.add('on');return}   // already far off exploring: he waits on his tab
+ function start(){if(started)return;started=true;if(store('georgeAway')==='1'){muted=true;arrive();return}
+  if(/^#art-/.test(location.hash)||store('georgeIntro')==='done'){arrive();return}   // returning visitors and shared links: he waits quietly in his corner
+  setTimeout(function(){store('georgeIntro','done');if(auto||covered()||Math.hypot(me.x-STOPS[0].x,me.z-STOPS[0].z)>14){arrive();return}   // already far off exploring: he waits in his corner
    intro(0)},reduce?300:1300)}
  function cheer(html){if(muted||introOn||touring)return;say(html,[{t:'Thank you',go:close}],false)}
  /* ---- questions: the visitor types (or speaks) one, the server asks the AI, and he gives the answer ---- */

@@ -1,7 +1,8 @@
 /* ---------- the showcase: walk past a painting and the camera turns to it and holds, like a cut-scene ----------
    show = the painting being showcased (or null). Two ways in:
-     - walking past one you have not looked at yet (keys or joystick): the camera takes over, glides to the painting's
-       viewing spot and holds there (show.auto). Once per painting per visit, so walking back is never interrupted.
+     - walking past one (keys or joystick): the camera takes over, turns briskly to the painting's viewing spot and holds
+       there (show.auto). Every time you pass it (Pam's choice, December 2026): a painting is ready again once you are a
+       few steps away from it.
      - arriving at a painting any other way (next/previous, Walk for me, a tour, a click, or simply walking up to it).
    While it shows: dark bars close in at the top and foot of the screen (html.cine), the view creeps slowly closer, and the
    painting is swapped for its sharpest picture (sharpen). Nothing is ever drawn over the painting or changes its colours.
@@ -23,17 +24,17 @@ function sharpen(h){var T=h.T,p=ART[h.k];if(!T||T.hi||T.hiAsked||LITE||!p||!p.fu
  im.onerror=function(){T.hiAsked=false};im.src=p.full}
 function cineHint(){var e=$('cineHint');if(e)e.textContent=TOUCH?'Tap the painting to inspect it':'E  inspect  ·  Z  look closer  ·  walk on when you’re ready'}
 function showStart(h,auto){if(show){if(show.h===h)return;showEnd(true)}
- h.seen=true;show={h:h,auto:!!auto,t0:NOWS,lock:auto?NOWS+1.7:0,held:{},joyHeld:joy.on,ret:auto?{yaw:me.yaw,pitch:me.pitch}:null};for(var c in keys)show.held[c]=1;
+ h.seen=true;show={h:h,auto:!!auto,t0:NOWS,lock:auto?NOWS+1.0:0,held:{},joyHeld:joy.on,ret:auto?{yaw:me.yaw,pitch:me.pitch}:null};for(var c in keys)show.held[c]=1;
  /* how much of the screen the painting fills from its viewing spot: the view only creeps closer while there is room to spare,
     and a painting too big for its hall gets no bars (nothing may ever cover part of a painting) */
  var st=STOPS[h.stop],dist=Math.abs(h.x-st.x),th=Math.tan(FOV0*Math.PI/360),fh=h.oh/(2*dist*th),fw=h.ow/(2*dist*th*C3.aspect);
  showK=clamp(Math.min(1-fh/.7,1-fw/.94),0,.075);
  sharpen(h);if(h.am)h.am.uniforms.uBias.value=-.35;document.documentElement.classList.toggle('cine',fh<.74);cineHint();
- if(auto){vel.f=vel.s=0;turnBack=null;tgtStop=h.stop;goTo(STOPS[h.stop],{dur:1.15,direct:true,keep:true,then:function(){tgtStop=null}})}
+ if(auto){vel.f=vel.s=0;turnBack=null;tgtStop=h.stop;goTo(STOPS[h.stop],{dur:.7,direct:true,keep:true,then:function(){tgtStop=null}})}
  dirty=3}
 /* quiet = just let go (the visitor is being taken somewhere else, or is looking round for themselves) */
 function showEnd(quiet){if(!show)return;var s=show;show=null;showMute=s.h;if(s.h.am)s.h.am.uniforms.uBias.value=0;document.documentElement.classList.remove('cine');
- if(!quiet&&s.ret&&!reduce){if(glide){stopGlide();tgtStop=null}turnBack={a:me.yaw,b:nearAng(s.ret.yaw,me.yaw),pa:me.pitch,pb:s.ret.pitch,t0:NOWS,dur:.5}}
+ if(!quiet&&s.ret&&!reduce){if(glide){stopGlide();tgtStop=null}turnBack={a:me.yaw,b:nearAng(s.ret.yaw,me.yaw),pa:me.pitch,pb:s.ret.pitch,t0:NOWS,dur:.38}}
  dirty=3}
 function showTick(dt){var c;
  if(turnBack){var t=clamp((NOWS-turnBack.t0)/turnBack.dur,0,1),e=ease(t);me.yaw=mix(turnBack.a,turnBack.b,e);me.pitch=mix(turnBack.pa,turnBack.pb,e);dirty=Math.max(dirty,2);if(t>=1)turnBack=null}
@@ -43,10 +44,12 @@ function showTick(dt){var c;
   if(quiet||(!glide&&!showLocked()&&hh!==show.h))showEnd(true);   // walked or turned away
   else if(!showLocked()){var fresh=joy.on&&!show.joyHeld;for(c in WALKKEYS)if(keys[c]&&!show.held[c])fresh=true;
    if(fresh){userTook();showEnd()}   // (in that order: userTook() also cancels a turn-back, and showEnd() starts one)
-   else if(show.auto&&NOWS-show.t0>4.6){var held=joy.on&&show.joyHeld;for(c in WALKKEYS)if(keys[c]&&show.held[c])held=true;if(held)showEnd()}}}   // still holding 'forward' from before: the walk carries on
+   else if(show.auto&&NOWS-show.t0>3.2){var held=joy.on&&show.joyHeld;for(c in WALKKEYS)if(keys[c]&&show.held[c])held=true;if(held)showEnd()}}}   // still holding 'forward' from before: the walk carries on
  else if(hh){if(hh!==showMute)showStart(hh,false)}
  else if(started&&!glide&&!quiet&&!reduce&&!auto&&!turnBack&&Math.hypot(vel.f,vel.s)>.9&&!(window.__G&&window.__G.touring())){   // walking past one not yet looked at
   var S=SECS[curSec],L=S?S.hangs:[];for(var i=0;i<L.length;i++){var h=L[i];if(!h.soon&&!h.seen&&h.stop!=null&&Math.abs(me.z-h.z)<1.25){showStart(h,true);break}}}
+ /* a painting that has been shown is ready to be shown again once you are a few steps past it */
+ var S2=SECS[curSec];if(S2&&!show)for(var j=0;j<S2.hangs.length;j++){var q=S2.hangs[j];if(q.seen&&Math.abs(me.z-q.z)>3)q.seen=false}
  /* the view creeps a little closer while a painting is showcased, and eases back afterwards */
  var tz=show&&!glide&&!reduce?1:0;
- if(showZ!==tz||Math.abs(C3.fov-FOV0*(1-showK*sm(0,1,showZ)))>.001){showZ=tz>showZ?Math.min(1,showZ+dt/6):Math.max(0,showZ-dt/.5);C3.fov=FOV0*(1-showK*sm(0,1,showZ));C3.updateProjectionMatrix();dirty=Math.max(dirty,2)}}
+ if(showZ!==tz||Math.abs(C3.fov-FOV0*(1-showK*sm(0,1,showZ)))>.001){showZ=tz>showZ?Math.min(1,showZ+dt/3.5):Math.max(0,showZ-dt/.4);C3.fov=FOV0*(1-showK*sm(0,1,showZ));C3.updateProjectionMatrix();dirty=Math.max(dirty,2)}}
