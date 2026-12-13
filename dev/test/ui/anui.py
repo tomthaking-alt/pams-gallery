@@ -25,7 +25,7 @@ def until(pg,js,limit=30):
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     for label,kw in [('desktop',dict(viewport={'width':1280,'height':900})),('phone',dict(viewport={'width':390,'height':844},is_mobile=True,has_touch=True))]:
-        ctx=b.new_context(**kw);ctx.add_init_script("try{localStorage.setItem('georgeIntro','done');localStorage.setItem('georgeAway','1');localStorage.setItem('pgFilm','1');localStorage.setItem('pgTok','%s');localStorage.removeItem('pgRange')}catch(e){}"%OT)
+        ctx=b.new_context(**kw);ctx.add_init_script("try{localStorage.setItem('pgHelp','1');localStorage.setItem('pgFilm','1');localStorage.setItem('pgTok','%s');localStorage.removeItem('pgRange')}catch(e){}"%OT)
         pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:200]));pg.route('**/api/app',route)
         pg.goto('http://localhost:8794/lab/dbg.html?q=low',wait_until='commit');ready(pg);pg.evaluate("window.__freeze=true")
         pg.evaluate("openDash()");time.sleep(2);MODE['v']='slow'

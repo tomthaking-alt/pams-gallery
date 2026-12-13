@@ -13,7 +13,7 @@ def ready(pg):
 def run(b,label,tok):
     msgs=[]
     ctx=b.new_context(viewport={'width':1100,'height':760})
-    init="try{localStorage.setItem('georgeIntro','done');localStorage.setItem('georgeAway','1');"+("localStorage.setItem('pgTok','%s');"%tok if tok else "")+"}catch(e){}"
+    init="try{localStorage.setItem('pgHelp','1');"+("localStorage.setItem('pgTok','%s');"%tok if tok else "")+"}catch(e){}"
     ctx.add_init_script(init)
     pg=ctx.new_page();pg.on('pageerror',lambda e:msgs.append('ERR '+str(e)));pg.on('console',lambda m:msgs.append(m.type+' '+m.text[:200]) if m.type in ('error',) else None)
     pg.goto('http://localhost:8794/lab/dbg.html?q=low',wait_until='commit');ready(pg);pg.evaluate("window.__freeze=true")

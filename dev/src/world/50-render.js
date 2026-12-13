@@ -162,7 +162,7 @@ function hangAll(){FRAMEM=FRAMEM||rigidMat({vcol:1});var soonT=null,shT=canvasTe
   if(sh.material.uniforms.uOn.value>0)placeRigid(h.sec,sh,x,h.y,h.z,ry,null,new THREE.Matrix4().makeTranslation(.03,-.055,.004).multiply(_m4b.makeScale(h.w*1.684,h.h*1.684,1)));
   var T=h.soon?null:artTex(h.k),am=artMat(h.soon?(soonT=soonT||canvasTex(soonCanvas())):T.tex,{on:h.soon||T.ok?1:0,col:p?p.bg:'#1a1430'});if(T)T.users.push(am);
   var L=new THREE.Matrix4().makeTranslation(0,0,CANVD+.0015).multiply(_m4b.makeScale(h.w,h.h,1)),q=placeRigid(h.sec,new THREE.Mesh(QUAD,am),x,h.y,h.z,ry,twinMatOf(am,h.y,h.h),L);
-  // where it is in the world, for pointing at it and for King George
+  // where it is in the world, for pointing at it
   var e=q.matrix.elements;h.c=new THREE.Vector3(e[12],e[13],e[14]);h.ax=new THREE.Vector3(e[0],e[1],e[2]).normalize();h.ay=new THREE.Vector3(e[4],e[5],e[6]).normalize();h.n=new THREE.Vector3(e[8],e[9],e[10]).normalize();
   h.hw=h.w/2;h.hh=h.h/2;h.x=x;h.ry=ry;h.T=T;h.am=am})}
 function plaqueCanvas(p){var k=mobile||LITE?.4:.55;return textCanvas(Math.round(1280*k),Math.round(720*k),function(x){x.scale(2*k,2*k);var W=640,H=360;x.fillStyle='#17122b';x.fillRect(0,0,W,H);x.strokeStyle='rgba(217,191,144,.75)';x.lineWidth=3;x.strokeRect(9,9,W-18,H-18);x.fillStyle='#f6f0ff';

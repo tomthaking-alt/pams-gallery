@@ -2,7 +2,7 @@
 <html lang="en" class="world">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eg0A3CGeUoHD+7FnHvHOIZzID5zeob40o8OK2G8KqmA=' 'sha256-v0MpFBIp/2qxRDEbQDXlNf3jx20QcxBZfeEX9vzAqZA=' 'sha256-OofFjKqWX3E0QAMJQd6KM4hh+HDmseMigE3eyR43rUc=' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eg0A3CGeUoHD+7FnHvHOIZzID5zeob40o8OK2G8KqmA=' 'sha256-WdfjRiQf0p54r27I/IFcSpY+kEwArVGUAXXK7apO8Xg=' 'sha256-d/2BMRgs0AnsIL8151g28+Smn0T3NJ3i7guyfGKfniU=' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pam’s Gallery — Original Paintings</title>
 <meta name="description" content="Original oil and acrylic paintings by Pam. Browse the collections, see sizes and prices, and enquire to buy. Trade and dealer enquiries welcome.">
@@ -40,7 +40,7 @@ h1,h2,.serif{font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;fo
 .dreampill a:focus-visible{outline:2px solid #ffdcae;outline-offset:1px}
 #lookBtn[aria-pressed="true"]{color:var(--walnut)}@media (max-width:700px){#lookBtn{min-width:40px;min-height:40px;font-size:1.05rem}}
 body.hasBanner .dreampill{top:calc(var(--barh,56px) + 40px)}
-@media (min-width:701px){#where{display:none}body.atDoor:not(.gIntro) #walk,body.atDoor:not(.gIntro) #hint{visibility:hidden;opacity:0;pointer-events:none}body.atDoor #gBub{bottom:136px}}
+@media (min-width:701px){#where{display:none}body.atDoor:not(.gIntro) #walk,body.atDoor:not(.gIntro) #hint{visibility:hidden;opacity:0;pointer-events:none}}
 .ink #title{padding-bottom:11vh}.ink #title h1{color:#221c18;text-shadow:0 0 18px #f6f2ea,0 0 36px #f6f2ea}.ink #title p{color:#2a221c;font-weight:500;text-shadow:0 0 4px #f6f2ea,0 0 10px #f6f2ea,0 0 18px #f6f2ea;background:rgba(246,242,234,.78);padding:.45em 1.1em;border-radius:99px}   /* the ink look: the title sits in the open paper sky, clear of the drawn railing */
 .dream #title h1{text-shadow:0 2px 22px rgba(30,14,70,.9),0 0 64px rgba(120,80,255,.5)}.dream #title p{text-shadow:0 1px 12px rgba(24,10,60,.95)}
 #title p{margin:1rem 0 0;font-size:clamp(.72rem,1.6vw,.85rem);letter-spacing:.42em;text-transform:uppercase;color:#fff6e6;text-shadow:0 1px 12px rgba(40,20,5,.7)}
@@ -98,9 +98,9 @@ body.hasBanner .dreampill{top:calc(var(--barh,56px) + 40px)}
 .ink #loading figcaption{color:#2a1d14;text-shadow:0 1px 10px rgba(248,244,236,.95)}
 .ink #loading .lfr{box-shadow:0 26px 52px rgba(40,26,14,.32),0 3px 8px rgba(40,26,14,.28)}
 .ink #loading .lmsg{color:#4e3a2a;text-shadow:0 0 8px rgba(248,244,236,.95)}.ink #loading .lb{background:rgba(28,18,12,.16)}
-.ink #loading .ldust i{background:#c49a4c}.ink #loading .lfa{filter:drop-shadow(0 6px 8px rgba(40,26,14,.22))}
+.ink #loading .ldust i{background:#c49a4c}
 .ink #ldGo{background:#1c120c;color:#fbf8f2;border-color:#1c120c;box-shadow:0 12px 32px rgba(28,18,12,.28)}.ink #ldGo:hover{background:#3a2a20}.ink #ldGo:focus-visible{outline-color:#b8862f}
-#loading.doors .lw,#loading.doors .lstage,#loading.doors .lfoot,#loading.doors .lbird,#loading.doors .ldust{opacity:0;transition:opacity .6s ease}
+#loading.doors .lw,#loading.doors .lstage,#loading.doors .lfoot,#loading.doors .ldust{opacity:0;transition:opacity .6s ease}
 #loading.doors .lbg::after{opacity:0}
 #loading .ldust{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 #loading .ldust i{position:absolute;border-radius:50%;background:#f3d999;opacity:0;animation:ldDust 20s linear infinite;will-change:transform,opacity}
@@ -123,17 +123,8 @@ body.hasBanner .dreampill{top:calc(var(--barh,56px) + 40px)}
 #loading .lwin::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,238,205,.1),rgba(0,0,0,.14))}
 #loading .lwin img{display:block;max-width:none;will-change:transform;backface-visibility:hidden}
 #loading figcaption{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(1.05rem,2.6vw,1.3rem);color:#ecdcbc;text-shadow:0 1px 12px rgba(0,0,0,.6);text-align:center;padding:0 16px}
-#loading .lbird{position:absolute;left:0;top:30%;width:0;height:0;pointer-events:none;animation:ldFly 12s linear 2.8s infinite both;will-change:transform}
-@keyframes ldFly{0%{transform:translate3d(-130px,0,0)}30%{transform:translate3d(calc(100vw + 30px),-4vh,0)}30.01%,100%{transform:translate3d(calc(100vw + 30px),-4vh,0)}}
-#loading .lbb{position:relative;width:112px;height:64px;transform:scale(var(--gs,.8));animation:ldBob .9s ease-in-out infinite alternate}
-@media (max-width:700px){#loading .lbb{--gs:.56}}
-@keyframes ldBob{from{translate:0 -5px}to{translate:0 5px}}
-#loading .lfa{position:absolute;left:0;top:-13px;width:112px;height:90px;object-fit:contain;animation:ldFlapA .3s steps(1) infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
-#loading .lfa.dn{animation-name:ldFlapB}
-@keyframes ldFlapA{0%{opacity:1}50%{opacity:0}}
-@keyframes ldFlapB{0%{opacity:0}50%{opacity:1}}
 #loading.off *{animation:none!important}
-@media (prefers-reduced-motion:reduce){#loading .lbird,#loading .ldust{display:none}#loading .lfl{animation:none}#loading .lw{transition:none}}
+@media (prefers-reduced-motion:reduce){#loading .ldust{display:none}#loading .lfl{animation:none}#loading .lw{transition:none}}
 #loading .lfoot{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 4vh);display:flex;flex-direction:column;align-items:center;gap:.75rem;padding:0 16px}
 #loading .lb{width:min(220px,60vw);height:2px;background:rgba(243,230,204,.16);border-radius:2px;overflow:hidden;transition:opacity .5s}
 #loading .lb i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c99a4a,#f3d999);transform-origin:left center;transform:scaleX(.03);transition:transform .6s ease}
@@ -157,41 +148,7 @@ body.hasBanner .dreampill{top:calc(var(--barh,56px) + 40px)}
 #cap button{font:inherit;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;border:0;border-radius:99px;padding:.55rem .95rem;background:#1c120c;color:#fbf8f2;cursor:pointer;min-height:40px}
 @media (min-aspect-ratio:21/20){#cap{display:none}}
 @media (max-width:600px){#title p{letter-spacing:.2em;font-size:.7rem;line-height:1.7}}
-
-/* ---------- George, the wood pigeon who guides visitors ---------- */
-#george{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 24px);z-index:6;width:84px;height:84px;transform:translateY(160%);transition:transform .7s cubic-bezier(.3,1.5,.5,1);-webkit-tap-highlight-color:transparent}
-#george.in{transform:translateY(0)}
-#george.away{transform:translateX(-140%)}
-@media (max-width:700px){#walk,#hint{display:none!important}#george{bottom:calc(env(safe-area-inset-bottom,0px) + 14px);width:70px;height:70px}#gBub{left:76px;bottom:4px;width:calc(100vw - 104px);max-height:46vh;overflow:auto;border-radius:16px 16px 16px 4px}#gTab{bottom:calc(env(safe-area-inset-bottom,0px) + 16px)}}
-#gBtn{all:unset;display:block;width:100%;height:100%;cursor:pointer;border-radius:50%}
-#gBtn:focus-visible{outline:2px solid #b89a62;outline-offset:4px}
-/* King George in clay: three matching frames (standing, eyes shut, beak open) swapped like stop-motion */
-#gSvg{display:block;position:relative;width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(20,12,8,.28))}
-#gSvg .bob,#gSvg .pose{position:absolute;inset:0;display:block}
-#gSvg .bob{animation:gBob 2.6s ease-in-out infinite;transform-origin:50% 96%}
-#gSvg .pose{transform-origin:55% 90%;transition:transform .25s ease}
-#gSvg .gf{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-select:none}
-#gSvg .gbl,#gSvg .gtk{opacity:0}
-#gSvg.blink .gbl{opacity:1}
-#gSvg.talk .gtk{animation:gTalkF .24s steps(1) infinite}
-#gSvg.tilt .pose{transform:rotate(-7deg)}
-#gSvg.peck .pose{transform:translate(3px,4px) rotate(9deg)}
-#gSvg.hop .bob{animation:gHop .5s ease-out 1}
-@keyframes gBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.012,.99)}}
-@keyframes gTalkF{0%{opacity:1}50%{opacity:0}}
-@keyframes gHop{0%{transform:translateY(0)}40%{transform:translateY(-14px)}100%{transform:translateY(0)}}
-#gBub{position:absolute;left:62px;bottom:72px;width:min(320px,calc(100vw - 92px));background:rgba(252,250,246,.97);color:#1f1610;border:1px solid rgba(184,154,98,.55);border-radius:16px 16px 16px 4px;padding:.85rem .95rem .8rem;box-shadow:0 14px 36px rgba(20,12,8,.3);font-size:.93rem;line-height:1.5;opacity:0;transform:translateY(8px) scale(.97);transform-origin:0 100%;pointer-events:none;transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s;visibility:hidden}
-#gBub.on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition-delay:0s}#george.stage #gBub{visibility:visible}
-#gBub .who{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:1.05rem;color:#8a6a36;margin-bottom:.15rem}
-#gBub i{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.06em}
-#gTxt b{font-weight:600;color:#7a5220}
-#gBub .opts{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.65rem}
-#gBub .opts button,#gBub .opts a{font:inherit;font-size:.8rem;border:1px solid rgba(28,18,12,.22);background:#fff;color:#1c120c;border-radius:99px;padding:.45rem .8rem;min-height:36px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-#gBub .opts .pri{background:#1c120c;color:#fbf8f2;border-color:#1c120c}
-#gBub .x{position:absolute;top:.35rem;right:.45rem;border:0;background:none;font-size:1.1rem;color:#7a6a5a;cursor:pointer;width:32px;height:32px;border-radius:50%}
-#gTab{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 24px);z-index:6;border:1px solid rgba(184,154,98,.55);border-radius:99px;background:rgba(252,250,246,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 22px rgba(20,12,8,.2);padding:.5rem .95rem .5rem .75rem;min-height:44px;font:inherit;font-size:.8rem;letter-spacing:.04em;color:#1c120c;cursor:pointer;display:none;align-items:center;gap:.5rem;opacity:0;transition:opacity .4s ease}
-#gTab.on{display:inline-flex;opacity:1}
-@media (prefers-reduced-motion:reduce){#gSvg .bob,#gSvg.talk .gtk,#gSvg.hop .bob{animation:none}#george{transition:none}}
+@media (max-width:700px){#walk,#hint{display:none!important}}
 /* ---------- view a painting on your own wall ---------- */
 #wall{position:fixed;inset:0;z-index:20;background:#111;color:#fff;touch-action:none;overflow:hidden}
 #wall video,#wall #wallBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -204,7 +161,6 @@ body.hasBanner .dreampill{top:calc(var(--barh,56px) + 40px)}
 #wall button,#wall label{font:inherit;font-size:.85rem;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.35);color:#fff;border-radius:99px;padding:.6rem 1rem;min-height:44px;display:inline-flex;align-items:center;cursor:pointer}
 #wall input[type=range]{width:min(260px,60vw);accent-color:#e3c27a}
 #wallMsg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(320px,86vw);text-align:center;font-size:.95rem;line-height:1.5;background:rgba(0,0,0,.62);padding:1rem;border-radius:12px;z-index:3}#wallMsg p{margin:0 0 .8rem}#wallMsg .wh{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.5rem;margin-bottom:.3rem}#wallMsg .wnote{font-size:.78rem;opacity:.8;margin:.6rem 0 0}#wallMsg .wbtn{font:inherit;background:#f3d999;color:#2a1c14;border:0;border-radius:99px;padding:.7rem 1.1rem;cursor:pointer;display:block;width:100%;margin:.5rem 0 0;min-height:44px}#wallMsg .wbtn.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}#wall:not([data-mode]) .wbot,#wall[data-mode=''] .wbot{display:none}#wallArt.drag{cursor:grabbing}#wallArt.three{border:0!important;border-image:none!important;height:auto;box-shadow:none!important;background:none}#wallArt.three::before,#wallArt.three::after,#wallArt.three img{display:none}#wall3d{position:absolute;left:-30%;top:-30%;width:160%;height:160%;pointer-events:none;display:block}#wall3d[hidden]{display:none}#wall .wframes{display:flex;gap:.45rem;overflow-x:auto;width:100%;padding:.2rem .1rem .4rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch}#wall .wframes[hidden]{display:none}#wall .wchip{flex:none;font-size:.8rem;padding:.4rem .8rem .4rem .45rem;gap:.45rem;min-height:40px;background:rgba(0,0,0,.45)}#wall .wchip i{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}#wall .wchip.on{background:#f3d999;color:#2a1c14;border-color:#f3d999}#wall .wrow{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:center}#wall label.wlab{border:0;background:none;padding:0;min-height:0;gap:.45rem;font-size:.82rem}#wall .wlab input[type=range]{width:min(200px,38vw)}#wallMsg .wbtn.link{background:none;border:0;color:#f3d999;text-decoration:underline;min-height:40px}.skiplink{position:fixed;left:12px;top:-60px;z-index:100;background:#2a1c14;color:#fff;padding:.6rem 1rem;border-radius:8px;text-decoration:none;font:500 15px/1.2 system-ui,sans-serif;transition:top .15s}.skiplink:focus{top:12px;outline:2px solid #f3d999;outline-offset:2px}#loading .lpct{opacity:.7;font-variant-numeric:tabular-nums;margin-left:.3em}#loading .ldsimple.hot{display:inline-block;border:1px solid currentColor;border-radius:99px;padding:.45rem .9rem;opacity:1;font-weight:500}
-
 /* ---------- members, buy requests, messages and the owner dashboard ---------- */
 .kick{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 .2rem}
 .fm [hidden],#acct [hidden],#buy [hidden],#msgD [hidden]{display:none!important}
@@ -590,8 +546,7 @@ dialog::backdrop{background:rgba(22,15,11,.7);backdrop-filter:blur(3px)}
 #artBar .abg:hover{background:#3b2219!important}
 #artBar .abv{display:none}
 @media (min-width:701px){#artBar{left:0;right:0;margin:0 auto;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);width:max-content;max-width:calc(100vw - 48px);grid-template-columns:auto minmax(110px,max-content) auto auto auto;grid-template-areas:"l i p a r";gap:.9rem;padding:.6rem .7rem .6rem .6rem;border-radius:99px;transform:translateY(10px)}#artBar.on{transform:none}#artBar .abi{max-width:280px}#artBar .abp{text-align:left}#artBar .abg{flex:none;padding:0 1.4rem}#artBar .abv{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:0;background:none;font:inherit;font-size:1.5rem;line-height:1;color:var(--walnut);cursor:pointer}#artBar .abv:hover,#artBar .abv:focus-visible{background:rgba(176,141,87,.18);outline:none}#artBar .abprev{grid-area:l}#artBar .abnext{grid-area:r}#artBar .abv.end{opacity:.28;cursor:default}body.abOn #walk{opacity:0;visibility:hidden;pointer-events:none}}
-@media (min-width:701px) and (max-width:1199px){body.abOn #gTab{bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}}
-@media (max-width:700px){#artBar{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}body.abOn #gTab{bottom:calc(env(safe-area-inset-bottom,0px) + var(--abh,150px) + 24px)}body:has(#gBub.on) #artBar,body.gIntro #artBar{opacity:0;visibility:hidden;pointer-events:none}#pzoom{display:none!important}}
+@media (max-width:700px){#artBar{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}#pzoom{display:none!important}}
 .card .cbuy{display:inline-flex;align-items:center;justify-content:center;width:auto;max-width:100%;box-sizing:border-box;margin:.55rem 0 0;font:inherit;font-size:.84rem;letter-spacing:.03em;min-height:42px;padding:0 1.15rem;border-radius:99px;border:1px solid var(--walnut);background:var(--walnut);color:#faf6ee;cursor:pointer}
 .card .cbuy:hover{background:#3b2219}
 #artBar [hidden]{display:none!important}
@@ -605,51 +560,18 @@ dialog::backdrop{background:rgba(22,15,11,.7);backdrop-filter:blur(3px)}
 #artBar .abl[aria-pressed="true"] svg{fill:currentColor}
 #artBar .abp small{display:block;font-family:Jost,Helvetica,Arial,sans-serif;font-size:.66rem;letter-spacing:.06em;color:var(--muted);margin-top:.1rem}
 @media (max-width:700px){#artBar .abd{display:none}#artBar .abm::after{content:" · Details ›";color:var(--walnut)}#artBar .abl,#artBar .abs{min-width:44px;padding:0 .45rem!important}}
-/* ---------- the price bar fits every screen ----------
-   701 px and wider (phones on their side, tablets, computers): one row that always fits. Its buttons keep their size (from 701 to about
-   950 px they used to be squeezed out past the right edge), the title gives way (an ellipsis, or two lines on taller screens) but never
-   gets narrower than before (110 px), and a long second price line wraps. Where everything fits, nothing moves (computers look the same).
-   Under 940 px the separate Details button makes way: the title opens the same window, and
-   ' · Details ›' after the medium says so, as on phones. Phones on their side under 701 px (568x320, 667x375) get the same one-row bar,
-   so the painting stays in view; the arrows at the screen's edges walk, as before. Upright phones: when a row can't hold the buttons
-   (320-375 px with 'Ask about similar work' or many likes), the button's words wrap inside it instead of running off the screen, and a
-   long second price line wraps so the title keeps room; under 360 px the buttons also sit a little closer, and a button that would get
-   too narrow for its words takes a row of its own. Only then: where everything already fitted, upright phones look exactly as before.
-   abFit() decides, by adding .abWrap when something would stick out of the bar or the title would show fewer than about 8 letters:
-   on phones it allows the wrapping above; from 701 px it puts the buttons on a second row (much larger text); on phones on their side
-   it goes back to the phones' two-row bar.
-   King George's tab sits above the bar by its real height (--abh), which is 96 px for the usual one-row bar, as before. */
 @media (max-width:700px){#artBar.abWrap .aba{flex-wrap:wrap}#artBar.abWrap .aba .abg{white-space:normal;text-wrap:balance}#artBar.abWrap .abp small{white-space:normal;max-width:9.5em}}
 @media (max-width:359px){#artBar.abWrap .aba{gap:.3rem}#artBar.abWrap .aba .abg{padding:0 .75rem;min-width:6.5em}}
 @media (min-width:560px) and (max-width:700px) and (max-height:500px){#artBar:not(.abWrap){width:max-content;max-width:calc(100vw - max(12px,env(safe-area-inset-left,0px)) - max(12px,env(safe-area-inset-right,0px)));grid-template-columns:minmax(110px,max-content) auto auto;grid-template-areas:"i p a";gap:.55rem;padding:.6rem .55rem .6rem 1.15rem;border-radius:99px}#artBar:not(.abWrap) .abi{max-width:280px}#artBar:not(.abWrap) .abt{white-space:nowrap;display:block;-webkit-line-clamp:none}#artBar:not(.abWrap) .abp{text-align:left;white-space:normal}#artBar:not(.abWrap) .abp small{white-space:normal}#artBar:not(.abWrap) .aba{min-width:max-content;flex-wrap:nowrap;gap:.3rem}#artBar:not(.abWrap) .aba .abg{flex:none;white-space:nowrap}#artBar:not(.abWrap) .abz{width:44px}}
 @media (min-width:701px){#artBar{max-width:calc(100vw - max(24px,env(safe-area-inset-left,0px)) - max(24px,env(safe-area-inset-right,0px)))}#artBar .aba{min-width:max-content}#artBar .abp small{white-space:normal}}
-@media (min-width:701px) and (max-width:1199px){body.abOn #gTab{bottom:calc(env(safe-area-inset-bottom,0px) + var(--abh,67px) + 29px)}}
 @media (min-width:701px) and (max-width:939px){#artBar{gap:.55rem;padding:.6rem .55rem .6rem .5rem}#artBar .aba{gap:.3rem}#artBar .abd{display:none}#artBar .abm::after{content:" · Details ›";color:var(--walnut)}#artBar .abz{width:44px}#artBar .abl,#artBar .abs{min-width:44px;padding:0 .45rem!important}}
 @media (min-width:701px) and (max-width:939px) and (min-height:501px){#artBar .abt{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}}
 @media (min-width:701px){#artBar.abWrap{width:auto;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"l i p r" "a a a a";row-gap:.5rem;border-radius:18px}#artBar.abWrap .aba{min-width:0;flex-wrap:wrap}#artBar.abWrap .abg{flex:1 1 auto}#artBar.abWrap .abd{display:none}#artBar.abWrap .abi{max-width:none}#artBar.abWrap .abm::after{content:" · Details ›";color:var(--walnut)}#artBar.abWrap .abt{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}}
-/* ---------- the price bar, second round (after an independent check) ----------
-   - ' · Details ›' after the medium always shows in full where the separate Details button makes way (701-939 px, the roomier
-     two-row bar from 701 px, phones on their side under 701 px): only the medium in front of it shortens, with '…'. The title,
-     which opens the details, is at least 44 px tall there.
-   - A long price (the dashboard allows 40 letters) wraps once abFit() has put the bar in its roomier layout (.abWrap), and if the
-     title would still be squeezed, abFit() puts the price under the title (.abStack). Only then: where it fitted, nothing moves.
-   - Centred between the notch strips (safe areas), also when a phone reports a cutout on one side only (some Android phones).
-   - The ‹ and › arrows get the same clear 2 px outline as the other buttons when reached with the keyboard.
-   - King George keeps clear of the bar. From 1200 px his tab moves up only when the bar actually reaches his corner (larger text,
-     or very wide details); abLift() decides, and computers at normal text size look the same. When he comes out to talk, on
-     screens taller than 500 px he stands above the bar like his tab (from 701 to 1199 px, and from 1200 px when abLift()
-     says so), and his bubble scrolls if the screen runs short of room. On short screens (phones on their side) he stays
-     where he is today: lifting him there would push his bubble further off the top of the screen.
-   - With reduced motion the bar still fades in and out, but never slides (turning a phone used to slide it sideways). */
 @media (min-width:701px){#artBar{left:max(24px,env(safe-area-inset-left,0px));right:max(24px,env(safe-area-inset-right,0px))}#artBar .abv:focus-visible{outline:2px solid var(--walnut);outline-offset:2px}}
 @media (min-width:560px) and (max-width:700px) and (max-height:500px){#artBar{left:calc(50% + (max(12px,env(safe-area-inset-left,0px)) - max(12px,env(safe-area-inset-right,0px)))/2)}#artBar.abWrap{width:min(680px,calc(100vw - max(12px,env(safe-area-inset-left,0px)) - max(12px,env(safe-area-inset-right,0px))))}#artBar:not(.abWrap) .abm{display:flex}#artBar:not(.abWrap) .abmt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#artBar:not(.abWrap) .abm::after{flex:none;white-space:pre}#artBar:not(.abWrap) .abi{min-height:44px}}
 @media (min-width:701px) and (max-width:939px){#artBar .abm{display:flex}#artBar .abmt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#artBar .abm::after{flex:none;white-space:pre}#artBar .abi{min-height:44px}}
 @media (min-width:701px){#artBar.abWrap .abm{display:flex}#artBar.abWrap .abmt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#artBar.abWrap .abm::after{flex:none;white-space:pre}#artBar.abWrap .abp{white-space:normal;max-width:32vw}#artBar.abStack{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"l i r" "l p r" "a a a"}#artBar.abStack .abp{max-width:none}}
 @media (max-width:700px){#artBar.abWrap .abp{white-space:normal;max-width:38vw}#artBar.abStack{grid-template-columns:minmax(0,1fr);grid-template-areas:"i" "p" "a"}#artBar.abStack .abp{text-align:left;max-width:none}}
-@media (min-width:1200px){body.abOn.abLift #gTab{bottom:calc(env(safe-area-inset-bottom,0px) + var(--abh,67px) + 29px)}}
-@media (min-width:701px) and (prefers-reduced-motion:no-preference){#george:not(.stage){transition:transform .7s cubic-bezier(.3,1.5,.5,1),bottom .45s ease}}
-@media (min-width:701px) and (max-width:1199px) and (min-height:501px){body.abOn #george.in:not(.stage){bottom:calc(env(safe-area-inset-bottom,0px) + var(--abh,67px) + 29px)}body.abOn #george.in:not(.stage) #gBub{max-height:calc(100vh - 200px - var(--abh,67px));overflow:auto}}
-@media (min-width:1200px) and (min-height:501px){body.abOn.abLift #george.in:not(.stage){bottom:calc(env(safe-area-inset-bottom,0px) + var(--abh,67px) + 29px)}body.abOn.abLift #george.in:not(.stage) #gBub{max-height:calc(100vh - 200px - var(--abh,67px));overflow:auto}}
 @media (prefers-reduced-motion:reduce){#artBar{transition:opacity .35s,visibility 0s .35s}#artBar.on{transition:opacity .35s}}
 #aboutText,#colLede,#colAbout,#prints .lede,#enqPanel .lead,#buyDone .note,#msgDone .note{white-space:pre-line}
 .follow{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:1rem 0 0}
@@ -737,7 +659,6 @@ body.hasBanner #pnow,body.hasBanner #wallText{margin-top:34px}
 #wallText .wd{font-size:.86rem;line-height:1.5;color:#4d3d31}
 #wallText .wn{margin-top:.45rem;font-size:.72rem;letter-spacing:.06em;color:#7a5a26}
 #wallText .wn:empty{display:none}
-@media (min-width:701px){body.gIntro #ways{opacity:0;pointer-events:none}}
 @media (max-width:700px){
  /* phones: slim arrows at the edges instead of big buttons; words only at the entrance */
  #ways{top:calc(50% - 104px);bottom:auto;transform:translateY(-50%);align-items:center;padding:0 max(6px,env(safe-area-inset-right,0px)) 0 max(6px,env(safe-area-inset-left,0px))}
@@ -770,14 +691,12 @@ body.hasBanner #pnow,body.hasBanner #wallText{margin-top:34px}
 @media (max-width:700px) and (prefers-reduced-motion:reduce){#ways .ar,#swipeHint .trk::after{animation:none!important}}
 /* phones: the entrance's FAVOURITES/COLLECTIONS words sit clear of the big title; the subtitle fits a 360-px screen */
 @media (max-width:700px){body.atDoor #ways{top:calc(50% - 150px)}#ways{transition:opacity .45s ease,transform .45s ease,top .45s ease}#ways .tx{font-size:.68rem;letter-spacing:.14em}}@media (max-width:700px) and (prefers-reduced-motion:reduce){#ways{transition:opacity .45s ease,transform .45s ease}}@media (max-width:380px){#title p{letter-spacing:.12em;font-size:.66rem}}
-body:has(#gBub.on) #swipeHint{opacity:0!important;transition:none}   /* no swipe hint under King George's bubble */
-body:has(#gBub.on) #wallText{opacity:0!important;transition:none}   /* nor the collection card: his bubble would sit over it (his line names the collection; still read out) */
 @media (max-height:500px){#wallText{opacity:0!important}}   /* short screens (phones on their side): the card would cover the paintings; the walk bar and the wall's title name the collection */
 @media (max-width:700px){#artBar .abt{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.1}}   /* phones: a long title on two lines instead of '...' */
 html:not(.ink) #title p{background:rgba(28,16,8,.42);padding:.45em 1.1em;border-radius:99px}   /* colour look: the subtitle reads over the balustrade */
 @media (max-width:700px){#pzoom{position:fixed;z-index:4;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--walnut);background:rgba(250,249,247,.92);border:1px solid rgba(176,141,87,.6);box-shadow:0 8px 24px rgba(20,12,8,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .3s,transform .3s;-webkit-tap-highlight-color:transparent}
  #pzoom[hidden]{display:flex;opacity:0;transform:scale(.6);pointer-events:none}
- body.gIntro #pzoom,body:has(#gBub.on) #pzoom{opacity:0;pointer-events:none}}
+ }
 /* ---------- zoom: a painting at its full photographed resolution ---------- */
 #dlg .pic{position:relative}
 #dlg .pic img{cursor:zoom-in}
@@ -804,46 +723,6 @@ dialog p{margin:.2rem 0;line-height:1.5}
 .btns{display:flex;gap:.7rem;margin-top:1.5rem;flex-wrap:wrap}
 .btn{font:inherit;font-weight:400;padding:.75rem 1.3rem;border-radius:2px;border:1px solid var(--walnut);background:transparent;color:var(--walnut);cursor:pointer;text-decoration:none}
 .btn.main{background:var(--walnut);color:#faf9f7}
-
-/* ---------- King George's royal welcome (first visit) ---------- */
-#gDim{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .7s ease;background:radial-gradient(130% 95% at 25% 100%,rgba(12,8,6,.66),rgba(12,8,6,.34) 55%,rgba(12,8,6,.16))}
-#gDim.on{opacity:1}
-body.gIntro #hint,body.gIntro #gTab{visibility:hidden}
-#gRing{position:fixed;left:0;top:0;width:0;height:0;z-index:7;pointer-events:none;border:2px solid #e8c983;border-radius:14px;opacity:0;transition:opacity .35s ease,left .45s ease,top .45s ease,width .45s ease,height .45s ease;box-shadow:0 0 0 3px rgba(232,201,131,.22),0 0 26px 4px rgba(232,201,131,.55);animation:gPulse 1.7s ease-in-out infinite}
-#gRing.on{opacity:1}
-@keyframes gPulse{0%,100%{box-shadow:0 0 0 3px rgba(232,201,131,.22),0 0 22px 2px rgba(232,201,131,.45)}50%{box-shadow:0 0 0 7px rgba(232,201,131,.12),0 0 34px 8px rgba(232,201,131,.7)}}
-#gBub .dots{display:none;gap:6px;margin-top:.75rem}
-#gBub .dots.on{display:flex}
-#gBub .dots span{width:7px;height:7px;border-radius:50%;background:rgba(138,106,54,.25);transition:background .3s,transform .3s}
-#gBub .dots span.on{background:#b8893a;transform:scale(1.25)}
-#george.stage,#george.stage.in{left:calc(max(16px,env(safe-area-inset-left,0px)) + 64px);bottom:calc(env(safe-area-inset-bottom,0px) + 92px);width:min(580px,calc(100vw - 112px));height:auto;transform:none;transition:none;animation:gRise .8s cubic-bezier(.2,1.25,.4,1) both;z-index:6}
-#george.stage::before{content:"";position:absolute;left:-74px;bottom:-74px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(246,220,142,.5),rgba(246,220,142,0) 66%);pointer-events:none;animation:gHalo 3.2s ease-in-out infinite}
-#george.stage #gBtn{position:absolute;left:-22px;bottom:-16px;width:136px;height:136px;z-index:2}
-#george.stage #gBub{position:relative;left:auto;bottom:auto;width:auto;max-height:none;margin-left:100px;padding:1.1rem 1.25rem 1.05rem 1.7rem;font-size:1.02rem;line-height:1.55;border-radius:22px;opacity:1;transform:none;pointer-events:auto;box-shadow:0 22px 60px rgba(12,8,6,.45);border-color:rgba(184,154,98,.75)}
-#george.stage #gBub .who{font-size:1.3rem;margin-bottom:.3rem}
-#george.stage #gBub .opts{margin-top:.85rem}
-#george.stage #gBub .opts button{font-size:.88rem;padding:.55rem 1.05rem;min-height:42px}
-#george.stage .skip{border:0!important;background:none!important;color:#7a6a5a!important;text-decoration:underline;text-underline-offset:3px;padding-left:.4rem!important;padding-right:.4rem!important}
-#george.fly{animation:gSink .35s ease-in both}
-@keyframes gRise{from{opacity:0;transform:translateY(46px) scale(.96)}to{opacity:1;transform:none}}
-@keyframes gSink{to{opacity:0;transform:translateY(36px) scale(.97)}}
-@keyframes gHalo{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
-@media (max-width:700px){
- #george.stage,#george.stage.in{left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);width:calc(100vw - 24px)}
- #george.stage::before{left:-30px;bottom:auto;top:-120px;width:200px;height:200px}
- #george.stage #gBtn{left:4px;bottom:auto;top:-70px;width:94px;height:94px}
- #george.stage #gBub{margin-left:0;padding:1.5rem 1.05rem .95rem;font-size:.97rem;max-height:60vh;overflow:auto;border-radius:20px}
- #george.stage #gBub .who{margin-left:88px;margin-top:-.6rem}
-}
-.gRingX{position:fixed;left:0;top:0;width:0;height:0;z-index:7;pointer-events:none;border:2px solid #e8c983;border-radius:14px;opacity:0;transition:opacity .35s ease,left .45s ease,top .45s ease,width .45s ease,height .45s ease;box-shadow:0 0 0 3px rgba(232,201,131,.22),0 0 26px 4px rgba(232,201,131,.55);animation:gPulse 1.7s ease-in-out infinite}.gRingX.on{opacity:1}
-#george.stage,#george.stage.in{z-index:8}   /* his bubble is always in front of the gold ring */
-#george.stage.gPlaced{transition:left .5s cubic-bezier(.3,1.2,.5,1),top .5s cubic-bezier(.3,1.2,.5,1),bottom .5s cubic-bezier(.3,1.2,.5,1)}
-#george.stage::after{content:"";position:absolute;left:var(--gtx,50%);width:18px;height:18px;margin-left:-9px;background:rgba(252,250,246,.97);border:1px solid rgba(184,154,98,.75);transform:rotate(45deg);display:none;z-index:3;pointer-events:none}
-#george.stage.tailUp::after{display:block;top:-9px;border-right:0;border-bottom:0}#george.stage.tailDown::after{display:block;bottom:-9px;border-left:0;border-top:0}
-body.gIntro.gBar #artBar#artBar.on{opacity:1;visibility:visible;pointer-events:none}   /* while he explains prices, the price bar he is talking about stays in view */
-@media (min-width:701px){body.gIntro.abOn:not(.gBar) #walk{opacity:1;visibility:visible;pointer-events:auto}body.gIntro:not(.gBar) #artBar{opacity:0;visibility:hidden;pointer-events:none}}
-#george.stage.tailR::after{display:block;left:auto;right:-9px;top:var(--gty,50%);margin-left:0;margin-top:-9px;border-left:0;border-bottom:0}   /* and while he explains the arrows, the arrows stay in view */
-@media (prefers-reduced-motion:reduce){#gRing,.gRingX,#george.stage::before{animation:none}#george.stage{animation:none}#george.stage.gPlaced{transition:none}}
 /* ================= the surreal world (December 2026): the controls float over a night-coloured world ================= */
 html.world,html.world body{background:#07051a;height:100%;overflow:hidden}
 html.world #gl{touch-action:none;outline:none}
@@ -865,7 +744,7 @@ html.world #title p{color:#f6edff;text-shadow:0 1px 12px rgba(10,4,30,.95),0 0 3
 /* Walk for me, the hidden eyes and the Map: a row of pills under the bar */
 #hud{position:fixed;left:0;right:0;top:calc(var(--barh,56px) + 12px);z-index:4;display:flex;align-items:center;gap:.6rem;padding:0 max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px));pointer-events:none;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
 html.world.in #hud{opacity:1;visibility:visible}
-html.world:not(.in) #walk,html.world:not(.in) #gTab{display:none}
+html.world:not(.in) #walk{display:none}
 body.hasBanner #hud{top:calc(var(--barh,56px) + 46px)}
 #hud .sp{flex:1}
 #hud button,#eyes{pointer-events:auto;display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:0 1.05rem;border-radius:99px;font:inherit;font-weight:400;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:rgba(14,8,36,.62);border:1px solid rgba(255,255,255,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;box-shadow:0 0 18px rgba(190,120,255,.25)}
@@ -877,7 +756,6 @@ body.hasBanner #hud{top:calc(var(--barh,56px) + 46px)}
 @keyframes eyepop{0%{transform:scale(1)}40%{transform:scale(1.22);box-shadow:0 0 30px rgba(255,215,106,.95)}100%{transform:scale(1)}}
 @media (max-width:430px){#hud button,#eyes{padding:0 .8rem;letter-spacing:.12em;font-size:.68rem}}
 @media (prefers-reduced-motion:reduce){#eyes.pop{animation:none}html.world #title,#hud{transition:none}}
-body.gIntro #hud{z-index:6}
 /* the map */
 #mapD{border:1px solid rgba(255,255,255,.35);border-radius:18px;background:linear-gradient(180deg,rgba(30,17,64,.97),rgba(12,7,32,.97));color:#f3ecff;padding:1.3rem 1.1rem 1.1rem;width:min(350px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;text-align:center;box-shadow:0 0 60px rgba(190,120,255,.35)}
 #mapD::backdrop{background:rgba(7,5,26,.6)}
@@ -898,10 +776,20 @@ body.gIntro #hud{z-index:6}
 #mapBox .you{display:none}
 #mapX{margin-top:1rem;font:inherit;font-size:.74rem;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.7);border-radius:99px;min-height:44px;padding:0 2rem;cursor:pointer}
 #mapX:hover,#mapX:focus-visible{background:#fff;color:#1b0f3a;outline:none}
-/* phones: the walk bar (previous / where you are / next) sits at the foot of the screen, with King George just above it */
+/* the short guide on a first visit (70-ui.js): the Map's dark glass, a little wider, lighter behind so the world stays in view */
+#helpD{border:1px solid rgba(255,255,255,.35);border-radius:18px;background:linear-gradient(180deg,rgba(30,17,64,.97),rgba(12,7,32,.97));color:#f3ecff;padding:1.3rem 1.3rem 1.2rem;width:min(420px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;text-align:center;box-shadow:0 0 60px rgba(190,120,255,.35)}
+#helpD::backdrop{background:rgba(7,5,26,.35)}
+#helpD .hk{margin:0 0 .2rem;font-size:.72rem;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:#e3d6fb}
+#helpD h2{margin:0 0 .8rem;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:2.1rem;line-height:1.1;color:#fff;text-shadow:0 0 22px rgba(255,120,240,.6)}
+#helpL{list-style:none;margin:0;padding:0;text-align:left;display:grid;gap:.55rem}
+#helpL li{position:relative;padding:.55rem .8rem .55rem 1.9rem;border-radius:12px;background:rgba(255,255,255,.07);line-height:1.45;font-size:.95rem;color:#f3ecff}
+#helpL li::before{content:"";position:absolute;left:.8rem;top:1.05em;width:7px;height:7px;border-radius:50%;background:#ffd98a;box-shadow:0 0 8px rgba(255,200,110,.9)}
+#helpL b{font-weight:600;color:#fff}
+#helpX{margin-top:1.1rem;font:inherit;font-size:.74rem;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:#1b0f3a;background:#fff;border:1px solid #fff;border-radius:99px;min-height:44px;padding:0 2rem;cursor:pointer}
+#helpX:hover,#helpX:focus-visible{background:#ffd98a;border-color:#ffd98a;outline:2px solid #fff;outline-offset:3px}
 html.world #pnow{display:none!important}
 @media (max-width:700px){html.world.in #walk{display:flex!important;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}html.world.in #walk #now{max-width:52vw}
- html.world.in body:not(.abOn) #gTab{bottom:calc(env(safe-area-inset-bottom,0px) + 70px)}html.world.in body:not(.abOn) #george{bottom:calc(env(safe-area-inset-bottom,0px) + 66px)}}
+ }
 /* phones, at a painting: previous and next sit as two round buttons just above the price card (the walk bar steps aside) */
 @media (max-width:700px){html.world #artBar .abv{display:flex;position:absolute;top:-58px;width:48px;height:48px;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(184,154,98,.45);background:rgba(252,250,246,.96);font:inherit;font-size:1.5rem;line-height:1;color:var(--walnut);box-shadow:0 8px 22px rgba(20,12,8,.25);cursor:pointer}
  html.world #artBar .abprev{right:58px}html.world #artBar .abnext{right:2px}html.world #artBar .abv.end{opacity:.4}html.world.in body.abOn #walk{display:none!important}}
@@ -917,13 +805,11 @@ html.world #pnow{display:none!important}
 #joy .ju{left:50%;top:10px;margin-left:-5px;transform:rotate(-45deg)}#joy .jd{left:50%;bottom:10px;margin-left:-5px;transform:rotate(135deg)}
 #joy .jl{top:50%;left:10px;margin-top:-5px;transform:rotate(-135deg)}#joy .jr{top:50%;right:10px;margin-top:-5px;transform:rotate(45deg)}
 body.joyLift #joy{bottom:calc(env(safe-area-inset-bottom,0px) + var(--abh,67px) + 34px)}
-@media (min-width:1100px) and (pointer:coarse){html.world #artBar{max-width:calc(100vw - 372px)}}   /* on a wide tablet the price bar keeps clear of both corners (King George's, and the joystick's) */
-body.gIntro #joy{z-index:6}
-@media (max-width:1060px){body.enqOn #joy:not(.on){opacity:0;pointer-events:none}}   /* on the balcony the enquiry card takes the middle of a smaller screen: the joystick steps aside (previous, the Map and King George still lead away) */
+@media (min-width:1100px) and (pointer:coarse){html.world #artBar{max-width:calc(100vw - 372px)}}   
+@media (max-width:1060px){body.enqOn #joy:not(.on){opacity:0;pointer-events:none}}   
 @media (max-width:700px){#joy{width:104px;height:104px;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 74px)}
  body.abOn #joy{bottom:calc(env(safe-area-inset-bottom,0px) + var(--abh,150px) + 22px)}
  html.world #artBar .abprev{right:170px}html.world #artBar .abnext{right:114px}}
-@media (max-width:389px){html.world.in body.abOn #gTab span{display:none}}
 /* the showcase: dark bars close in at the top and foot of the screen while a painting is shown (64-show.js) */
 #cine{position:fixed;inset:0;z-index:3;pointer-events:none}
 #cine i{position:absolute;left:0;right:0;height:0;background:#04020d;transition:height .35s cubic-bezier(.3,.8,.3,1)}
@@ -933,27 +819,6 @@ html.cine #cine .ct{height:calc(var(--barh,56px) + 30px)}html.cine #cine .cb{hei
 html.cine #cineHint{opacity:.95;transition:opacity .4s .5s}
 body.hasBanner #cineHint{display:none}
 @media (max-width:900px){#cineHint{display:none}}
-/* King George: his voice button, the question box and its small print */
-#gVoice{position:absolute;top:.35rem;right:2.35rem;border:0;background:none;color:#6b5a4c;cursor:pointer;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:0}
-#gVoice[hidden]{display:none}#gVoice.off .wv,#gVoice:not(.off) .mu{display:none}
-#gVoice:hover,#gVoice:focus-visible,#gBub .x:hover{background:rgba(28,18,12,.08)}
-#gAsk{display:flex;gap:.35rem;margin-top:.7rem;align-items:center}#gAsk[hidden]{display:none}
-#gAsk .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#gQ{flex:1;min-width:0;font:inherit;font-size:16px;padding:.45rem .85rem;min-height:42px;border:1px solid rgba(28,18,12,.4);border-radius:99px;background:#fff;color:#1c120c}
-#gQ:focus{outline:2px solid #8a6a36;outline-offset:1px}
-#gAsk button{flex:none;width:42px;height:42px;padding:0;border-radius:50%;border:1px solid rgba(28,18,12,.3);background:#fff;color:#1c120c;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-#gAsk button[hidden]{display:none}
-#gAsk #gSend{background:#1c120c;color:#fbf8f2;border-color:#1c120c}
-#gAsk #gMic.on{background:#a3271c;color:#fff;border-color:#a3271c;animation:micPulse 1.2s ease-in-out infinite}
-@keyframes micPulse{50%{box-shadow:0 0 0 6px rgba(163,39,28,.22)}}
-#gAi{margin:.5rem 0 0;font-size:.74rem;line-height:1.4;color:#5f5247}#gAi[hidden]{display:none}
-#gAi button{font:inherit;color:#5a4320;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
-#gBub.think #gTxt{font-style:italic;color:#5f5247}
-/* King George is always in his corner now (the pigeon himself, not a 'King George' tab standing in for him): the old tab is
-   never shown, and on phones he stands just above the price card or the room bubble */
-html.world #gTab{display:none!important}
-@media (max-width:700px){html.world.in body.abOn #george:not(.stage){bottom:calc(env(safe-area-inset-bottom,0px) + var(--abh,150px) + 22px)}
- html.world body.enqOn #george:not(.stage){opacity:0;pointer-events:none}}
 /* the price bubble under each painting (its title, price and 'Enquire to buy'), in the world's dark glass: on computers
    the long pill, on phones the card and its two round previous/next buttons */
 html.world #artBar{background:linear-gradient(180deg,rgba(30,17,64,.9),rgba(12,7,32,.93));border:1px solid rgba(255,255,255,.4);color:#f3ecff;box-shadow:0 0 30px rgba(190,120,255,.38),0 14px 36px rgba(4,2,14,.5),inset 0 0 18px rgba(255,255,255,.05)}
@@ -979,8 +844,6 @@ html.world #walk #now{color:#f3ecff}html.world #walk #now i{color:#fff}
 html.world #walk button:hover,html.world #walk button:focus-visible{background:rgba(255,255,255,.16)}
 html.world #walk button:focus-visible{outline:2px solid #8fe9ff;outline-offset:-2px}
 html.world #walk button.end:hover{background:none}
-/* on phones, the card that names the room as you enter it (its collection, and how many paintings): the same dark glass,
-   lifted clear of King George's tab and the joystick */
 @media (max-width:700px){html.world #wallText{bottom:calc(env(safe-area-inset-bottom,0px) + 190px);background:linear-gradient(180deg,rgba(30,17,64,.86),rgba(12,7,32,.9));border:1px solid rgba(255,255,255,.4);color:#f3ecff;box-shadow:0 0 30px rgba(190,120,255,.35),0 12px 34px rgba(4,2,14,.5)}
  html.world #wallText .wk{color:#d9ccf5}html.world #wallText .wt{color:#fff;text-shadow:0 0 18px rgba(255,120,240,.55)}html.world #wallText .wd{color:#e6dcf8}html.world #wallText .wn{color:#cfe9ff}}
 /* the Enquiries card on the balcony, in the world's own look (dark glass and glow, like the Map), with a close button;
@@ -1008,9 +871,8 @@ html.world #enqPanel .follow a{background:rgba(255,255,255,.08);color:#fff;borde
 #enqPanel .ex{position:absolute;top:.6rem;right:.6rem;z-index:1;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff;font-size:1.55rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
 #enqPanel .ex:hover{background:rgba(255,255,255,.2)}#enqPanel .ex:focus-visible{outline:2px solid #8fe9ff;outline-offset:2px}
 #enqOpen{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:4;min-height:44px;padding:0 1.4rem;border-radius:99px;border:1px solid rgba(255,255,255,.65);background:rgba(20,10,48,.62);color:#fff;font:inherit;font-size:.76rem;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 0 26px rgba(255,110,240,.4)}
-@media (max-width:700px){html.world body.enqOn #gTab{opacity:0;pointer-events:none}}   /* on a phone the card needs the whole screen: King George's tab waits until it is closed */
 #enqOpen[hidden]{display:none}#enqOpen:hover{background:rgba(40,22,84,.8)}#enqOpen:focus-visible{outline:2px solid #8fe9ff;outline-offset:3px}
-@media (prefers-reduced-motion:reduce){#cine i,#cineHint,#joy,#joyKnob{transition:none}#gAsk #gMic.on{animation:none}}
+@media (prefers-reduced-motion:reduce){#cine i,#cineHint,#joy,#joyKnob{transition:none}}
 </style>
 <script type="module">import * as T from "/lib/three-r160.module.min.js";window.THREE=T;dispatchEvent(new Event("three-ready"))</script>
 </head>
@@ -1022,7 +884,7 @@ html.world #enqPanel .follow a{background:rgba(255,255,255,.08);color:#fff;borde
 <div id="title"><h1>Pam’s Gallery</h1><p>Welcome · come in and look around</p><button id="begin" type="button">Begin</button><div id="beginHow"></div></div>
 <div id="hud"><button id="wfm" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.5s-7-4.4-9.2-8.6C1.2 8.8 3 5.2 6.4 4.8c2-.2 3.7.8 4.6 2.4l1 1.4 1-1.4c.9-1.6 2.6-2.6 4.6-2.4 3.4.4 5.2 4 3.6 7.1-2.2 4.2-9.2 8.6-9.2 8.6z"/></svg><span class="tx">Walk for me</span></button><span class="sp"></span><span id="eyes" role="status" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg><b>0 / 8</b></span><button id="mapBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4 3 6.5v13.5L9 17.5l6 2.5 6-2.5V4L15 6.5 9 4zM9 4v13.5M15 6.5V20"/></svg><span class="tx">Map</span></button></div>
 <div id="cine" aria-hidden="true"><i class="ct"></i><i class="cb"></i><span id="cineHint"></span></div><div id="joy" aria-hidden="true"><i class="ja ju"></i><i class="ja jd"></i><i class="ja jl"></i><i class="ja jr"></i><span id="joyKnob"></span></div>
-<div id="gDim" aria-hidden="true"></div><div id="gRing" aria-hidden="true"></div><div id="george" aria-live="polite"><button id="gBtn" type="button" aria-label="King George the wood pigeon, your gallery guide"><span id="gSvg" aria-hidden="true"><span class="bob"><span class="pose"><img class="gf" src="/lib/george-idle-v1.webp" alt="" draggable="false"><img class="gf gbl" src="/lib/george-blink-v1.webp" alt="" draggable="false"><img class="gf gtk" src="/lib/george-talk-v1.webp" alt="" draggable="false"></span></span></span></button><div id="gBub" role="dialog" aria-label="King George says"><button class="x" id="gX" aria-label="Close">&times;</button><button id="gVoice" type="button" aria-pressed="true" aria-label="King George’s voice" title="Turn King George’s voice on or off" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="wv" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="mu" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><div class="who">King George</div><div id="gTxt"></div><div class="dots" id="gDots" aria-hidden="true"></div><form id="gAsk" autocomplete="off" hidden><label class="sr" for="gQ">Ask King George a question</label><input id="gQ" name="q" type="text" maxlength="300" placeholder="Type your question…" enterkeyhint="send"><button type="button" id="gMic" aria-pressed="false" aria-label="Speak your question" title="Speak your question" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button><button type="submit" id="gSend" aria-label="Ask King George" title="Ask"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></button></form><p id="gAi" hidden>These answers are written by an AI and can be wrong. For anything that matters, <button type="button" id="gAiPam">ask Pam</button>.</p><div class="opts" id="gOpts"></div></div></div><button id="gTab" type="button" aria-label="Call King George"><svg viewBox="0 0 24 16" width="22" height="15" aria-hidden="true"><path d="M2 14 L3 3 L8 8 L12 1 L16 8 L21 3 L22 14 Z" fill="#c99a3c" stroke="#8f6a22" stroke-width="1" stroke-linejoin="round"/></svg><span>King George</span></button><div id="wall" hidden><video id="wallV" playsinline muted autoplay></video><img id="wallBg" alt="" hidden><div id="wallArt"><img id="wallImg" alt=""><canvas id="wall3d" hidden aria-hidden="true"></canvas></div><div id="wallMsg" hidden></div><div class="wtop"><span id="wallHint">Point at your wall · drag to move · pinch or use the slider to resize</span><button id="wallX" type="button">Done</button></div><div class="wbot"><div class="wframes" id="wallFrames" role="group" aria-label="Choose a frame" hidden></div><div class="wrow"><label class="wlab">Size <input type="range" id="wallSize" min="15" max="85" value="42" aria-label="Painting size"></label><label class="wlab" id="wallTurnL" hidden>Turn <input type="range" id="wallTurn" min="-35" max="35" value="0" aria-label="Turn the painting to match the wall"></label></div><button id="wallCamB" type="button">Use camera</button><label id="wallPhotoL">Use a photo<input type="file" accept="image/*" id="wallFile" hidden></label></div></div><div id="walk" role="group" aria-label="Previous and next stop"><button id="prev" aria-label="Back" class="end">&#8249;</button><span id="now" aria-live="polite">Welcome</span><button id="wzoom" type="button" aria-label="Zoom in on this painting" title="Zoom in on this painting" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button><button id="next" aria-label="Next">&#8250;</button></div>
+<div id="wall" hidden><video id="wallV" playsinline muted autoplay></video><img id="wallBg" alt="" hidden><div id="wallArt"><img id="wallImg" alt=""><canvas id="wall3d" hidden aria-hidden="true"></canvas></div><div id="wallMsg" hidden></div><div class="wtop"><span id="wallHint">Point at your wall · drag to move · pinch or use the slider to resize</span><button id="wallX" type="button">Done</button></div><div class="wbot"><div class="wframes" id="wallFrames" role="group" aria-label="Choose a frame" hidden></div><div class="wrow"><label class="wlab">Size <input type="range" id="wallSize" min="15" max="85" value="42" aria-label="Painting size"></label><label class="wlab" id="wallTurnL" hidden>Turn <input type="range" id="wallTurn" min="-35" max="35" value="0" aria-label="Turn the painting to match the wall"></label></div><button id="wallCamB" type="button">Use camera</button><label id="wallPhotoL">Use a photo<input type="file" accept="image/*" id="wallFile" hidden></label></div></div><div id="walk" role="group" aria-label="Previous and next stop"><button id="prev" aria-label="Back" class="end">&#8249;</button><span id="now" aria-live="polite">Welcome</span><button id="wzoom" type="button" aria-label="Zoom in on this painting" title="Zoom in on this painting" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button><button id="next" aria-label="Next">&#8250;</button></div>
 <button id="pnow" type="button"></button>
 <div id="wallText" aria-live="polite"><p class="wk"></p><h3 class="wt"></h3><p class="wd"></p><p class="wn"></p></div>
 <div id="artBar" aria-live="polite"><button class="abv abprev" type="button" aria-label="Previous painting">&#8249;</button><button class="abi" type="button" aria-label="About this painting"><span class="abt"></span><span class="abm"></span></button><div class="abp"></div><div class="aba"><button class="abz" type="button" aria-label="Zoom in on this painting"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button><button class="abl" type="button" aria-pressed="false" aria-label="Like this painting"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.5s-7-4.4-9.2-8.6C1.2 8.8 3 5.2 6.4 4.8c2-.2 3.7.8 4.6 2.4l1 1.4 1-1.4c.9-1.6 2.6-2.6 4.6-2.4 3.4.4 5.2 4 3.6 7.1-2.2 4.2-9.2 8.6-9.2 8.6z"/></svg><b></b></button><button class="abs" type="button" aria-label="Share this painting"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button class="abd" type="button">Details</button><button class="abg" type="button">Enquire to buy</button></div><button class="abv abnext" type="button" aria-label="Next painting">&#8250;</button></div>
@@ -1048,12 +910,11 @@ html.world #enqPanel .follow a{background:rgba(255,255,255,.08);color:#fff;borde
  <div class="lbg" id="ldBg" aria-hidden="true"><img id="ldPoster" alt="" decoding="async"></div>
  <div class="ldust" aria-hidden="true"><i style="left:6%;top:82%;width:2.4px;height:2.4px;animation-duration:19s;animation-delay:-3s"></i><i style="left:14%;top:40%;width:1.6px;height:1.6px;animation-duration:23s;animation-delay:-11s"></i><i style="left:22%;top:68%;width:2.2px;height:2.2px;animation-duration:17s;animation-delay:-6s"></i><i style="left:31%;top:90%;width:1.4px;height:1.4px;animation-duration:25s;animation-delay:-15s"></i><i style="left:39%;top:30%;width:2.0px;height:2.0px;animation-duration:21s;animation-delay:-2s"></i><i style="left:47%;top:75%;width:1.6px;height:1.6px;animation-duration:18s;animation-delay:-9s"></i><i style="left:55%;top:52%;width:2.6px;height:2.6px;animation-duration:24s;animation-delay:-13s"></i><i style="left:63%;top:86%;width:1.5px;height:1.5px;animation-duration:20s;animation-delay:-4s"></i><i style="left:71%;top:36%;width:2.1px;height:2.1px;animation-duration:22s;animation-delay:-16s"></i><i style="left:79%;top:64%;width:1.7px;height:1.7px;animation-duration:19s;animation-delay:-7s"></i><i style="left:87%;top:88%;width:2.4px;height:2.4px;animation-duration:26s;animation-delay:-12s"></i><i style="left:94%;top:46%;width:1.5px;height:1.5px;animation-duration:18s;animation-delay:-1s"></i><i style="left:10%;top:20%;width:1.8px;height:1.8px;animation-duration:24s;animation-delay:-18s"></i><i style="left:58%;top:14%;width:1.6px;height:1.6px;animation-duration:21s;animation-delay:-5s"></i><i style="left:84%;top:22%;width:2.0px;height:2.0px;animation-duration:23s;animation-delay:-10s"></i><i style="left:35%;top:58%;width:1.4px;height:1.4px;animation-duration:20s;animation-delay:-14s"></i></div>
  <div class="lstage" id="ldStage" aria-hidden="true"></div>
- <div class="lbird" aria-hidden="true"><div class="lbb"><img class="lfa" src="/lib/george-fly-up-v1.webp" alt=""><img class="lfa dn" src="/lib/george-fly-down-v1.webp" alt=""></div></div>
  <div class="lw"><div class="lt" data-t="film.title">Pam’s Gallery</div><div class="ls" data-t="film.sub">Original paintings</div></div>
  <div class="lfoot"><div class="lb" role="progressbar" aria-label="Loading the gallery" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ldpb"><i id="ldbar"></i></div><div class="lmsg"><span id="ldmsg">Opening the doors…</span> <span class="lpct" id="ldpct" aria-hidden="true"></span></div><a class="ldsimple" href="/works">Prefer a simple view? See all works</a><button id="ldGo" type="button" hidden>Enter the gallery<span aria-hidden="true"> ›</span></button></div>
 </div>
 <script>
-/* ---------- the opening film: Pam's paintings drift past in gold frames while the gallery loads, and King George flies by.
+/* ---------- the opening film: Pam's paintings drift past in gold frames while the gallery loads.
    Everything moves with CSS transforms, which the graphics card animates on its own, so the film stays smooth while the gallery is being built. ---------- */
 (function(){"use strict";
  var L=document.getElementById('loading'),stage=document.getElementById('ldStage'),bar=document.getElementById('ldbar'),msg=document.getElementById('ldmsg'),go=document.getElementById('ldGo');
@@ -1284,6 +1145,7 @@ html.world #enqPanel .follow a{background:rgba(255,255,255,.08);color:#fff;borde
  <div id="dBody"></div>
  <p class="err" id="dErr" role="alert"></p>
 </div></dialog>
+<dialog id="helpD" aria-labelledby="helpH"><p class="hk">Welcome</p><h2 id="helpH">How to explore</h2><ul id="helpL"></ul><button type="button" id="helpX">Start exploring</button></dialog>
 <dialog id="mapD" aria-labelledby="mapH"><h2 id="mapH">Map</h2><p class="mps">Choose a place to go there</p><div id="mapBox"></div><button type="button" id="mapX">Close</button></dialog>
 <dialog id="about" aria-labelledby="ah">
  <div class="abw"><figure><img src="/lib/g-77e811b21eb7.jpg" alt="Pam standing beside one of her large painted murals of masked faces" loading="lazy" decoding="async"><figcaption>Pam with one of her murals</figcaption></figure>
@@ -1425,42 +1287,6 @@ var CATP=new Promise(function(res){var done=false,t=setTimeout(function(){done=t
 function $(id){return document.getElementById(id)}
 /* ---------- the site's words, contact details, links and selling options: all set from Pam's dashboard ---------- */
 var SITE={email:EMAIL,phone:'',place:'',social:{},banner:{on:false,text:''},commissions:true,offers:true,share:true,likes:true,cur:'GBP'},CFG={google:'',pay:false},TXT={},TXD=null;
-var GDEF={
- 'realm.name':'Pameo',
- 'realm.greet':'Greetings, traveller. Welcome to {realm}, the realm between waking and dreaming, where painted visions hang upon the air. I am King George, keeper of these halls, and we have been expecting you.',
- 'realm.walkc':'To walk these halls, press **W A S D** or the **arrow keys**. Hold **Shift** to hurry, and **drag** anywhere to look about you.',
- 'realm.walkp':'To walk these halls, push the **joystick** in the corner, or **tap** the floor where you wish to stand. **Drag** anywhere to look about you.',
- 'realm.artc':'Every work here is a rare, one-of-a-kind artefact from the hand of Pam. Walk past one and it will reveal itself to you. Press **E** to inspect it, and **Z** to study every brushstroke.',
- 'realm.artp':'Every work here is a rare, one-of-a-kind artefact from the hand of Pam. Walk past one and it will reveal itself to you. **Tap** it to inspect it, or to see it upon your own wall.',
- 'realm.bar':'When an artefact calls to you, its price appears below it, with **Enquire to buy**. Pam answers every enquiry herself. The **magnifier** beside it shows every brushstroke.',
- 'realm.ways':'Should your feet grow weary, **Walk for me** will carry you past every work, and the **Map** will whisk you to any hall. Keep watch, too: {n} little eyes are hidden about the realm.',
- 'realm.ask':'And should you have a question, about an artefact, its price, or the way, {tap} me in my corner and simply **ask**.',
- 'realm.end':'That is all you need, traveller. Now go: the Twisting Hall awaits. Where shall we begin?',
- 'george.askme':'King George, at your service. Ask me anything about the gallery. Or shall I give you a tour?',
-  'george.unsure':'That one is beyond a pigeon, I fear. Pam will know: do ask her.',
-  'george.who':'I am King George, a wood pigeon and the keeper of these halls. I guide travellers about the realm, and Pam herself answers whatever I cannot.',
- 'george.think':'Hmm, let me think…',
- 'george.askfail':'Forgive me, my thoughts have flown off for a moment. Do try again shortly, or ask Pam herself.',
- 'george.nomic':'I cannot hear you: the microphone is switched off for this site in your browser. You can still type your question.',
- 'george.toure':'And do join our **collectors’ circle**, free: members see new paintings first and receive a signed print for completing a collection.',
- 'george.alone':'Very well. I shall be right here in the corner — {tap} me whenever you need me.',
- 'george.skip':'As you wish. I am right here if you need me.',
- 'george.back':'Welcome back to the gallery! {Tap} me whenever you would like a guide.',
- 'george.arta':'Here we have {painting}. {Tap} the painting to see its details and price.',
- 'george.artb':'This one is {painting}. Take your time — {tap} it if you’d like to know more.',
- 'george.artc':'Ah, {painting}. One of my favourites. {Tap} it for the details.',
- 'george.artd':'And this is {painting}. {Tap} the painting to enquire about it.',
- 'george.artwall':'You can even see it on your own wall!',
- 'george.coll':'Collection {number}: {collection}. {description} Walk on and I shall take you up close to each painting — the canvases marked “in the studio” are new works still in Pam’s studio.',
-'george.room':'This is {room}. {title}',
-'george.eyes':'You have found all {n} hidden eyes! Not even I had spotted them all. Pam would be delighted.',
- 'george.balcony':'Out here is the balcony. If a painting has caught your eye, you can write to Pam right here.',
- 'george.buy':'Every painting is an original. Stop at any painting, or tap it, and choose “Enquire to buy” — you can make an offer too. Some paintings go to auction: just place a bid before it closes. Pam replies personally to arrange secure payment and delivery.',
- 'george.prints':'Indeed! Prints of Pam’s paintings come in a choice of sizes, each with its own price. Pick a size and send a request — Pam replies personally.',
- 'george.noprints':'You are very welcome to ask Pam about a print of any painting.',
- 'george.members':'Join our collectors’ circle, free: see new paintings before anyone else, and receive a signed print when you complete a collection.',
- 'george.contact':'You may send Pam a message right here, or email her at {email}. She replies to every message personally.',
- 'george.wall':'Walk up to any painting first, then tap me again — or tap the painting and choose “View on your wall”.'};
 if(LOOKTOG)(function(){var mu=$('music');if(!mu)return;var b=document.createElement('button');b.id='lookBtn';b.type='button';
  function lab(){var on=LOOKNOW==='paint';b.setAttribute('aria-pressed',on?'true':'false');b.title=on?'Back to the ink drawing':'See the room in colour';b.setAttribute('aria-label',b.title);b.innerHTML='<span aria-hidden="true">◐</span><span class="mw"> '+(on?'Ink':'Colour')+'</span>'}
  lab();b.addEventListener('click',function(){if(window.__setLook){window.__setLook(LOOKNOW==='paint'?'ink':'paint');lab()}});mu.parentNode.insertBefore(b,mu.nextSibling)})();
@@ -1486,16 +1312,8 @@ var PDEF={'press.kick':'For galleries, dealers & press','press.title':'Pam — p
  'members.perks':'Early access to new paintings and collections, before they’re released to everyone · A signed print when you complete a collection',
  'members.early':'When Pam finishes something new, members see it first. For {window} it’s shown only to members, who can enquire about it or bid on it before it’s released to everyone. Joining is free.',
  'newart.title':'New from the studio','newart.text':'The newest works, fresh from Pam’s studio. Each will find its place in a collection soon.',
- 'prot.note':'Pam’s artwork is protected by copyright, so saving images is switched off. Would you like a print, or permission to use an image? Just ask Pam.',
- 'george.comm':'Indeed she can! Pam paints original commissions in her own style — tell her your idea, and she will reply personally with thoughts and a quote.',
- 'george.trade':'Welcome! Galleries, dealers and the press will find Pam’s statement, background, selected works and a press kit on one page.'};
-var TXN={'King George — the welcome to the realm':'King George says these aloud to first-time visitors, so write them as you would speak them. Words in {curly brackets} fill themselves in, so keep them as they are: {realm} is the realm’s name (the first box); {tap} becomes “tap” on phones and “click” on computers ({Tap} with a capital); {n} is the number of hidden eyes. Put **two stars** around words to make them bold.',
- 'King George — around the gallery':'Words in {curly brackets} fill themselves in, so keep them as they are: {painting} is the painting’s name; {number}, {collection} and {description} are the collection’s number, name and description; {room} and {title} are a room’s name and what hangs in it; {n} is the number of hidden eyes; {tap} becomes “tap” or “click”. Put **two stars** around words to make them bold.',
- 'King George — when visitors tap him':'When a visitor calls King George he offers a box to type a question in, and a tour. These are his prepared answers: he gives the one that fits the question. (Once his AI is switched on he answers in his own words from your catalogue instead; then only his first words, and the lines for when he is thinking, cannot answer or cannot hear, are still used.) {email} is your email address. Put **two stars** around words to make them bold.',
- 'Delivery, returns & authenticity page':'Please check these match what you actually offer — especially delivery and returns.'};
-/* King George's words: the owner's wording (or the original), made safe, with bold and the filled-in words */
-function GL(k,v){var t=esc(siteT(k)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'),T=TOUCH,V={tap:T?'tap':'click',Tap:T?'Tap':'Click',email:'<b>'+esc(EMAIL)+'</b>'};v=v||{};
- return t.replace(/\{(\w+)\}/g,function(m,n){return v[n]!=null?v[n]:V[n]!=null?V[n]:m})}
+ 'prot.note':'Pam’s artwork is protected by copyright, so saving images is switched off. Would you like a print, or permission to use an image? Just ask Pam.'};
+var TXN={'Delivery, returns & authenticity page':'Please check these match what you actually offer — especially delivery and returns.'};
 function applySite(c){var S=c&&c.site||{};Object.keys(S).forEach(function(k){SITE[k]=S[k]});if(SITE.email)EMAIL=SITE.email;TXT=c&&c.texts||{}}
 var TX=[['film.title','Opening film','Title','#loading .lt'],['film.sub','Opening film','Line under the title','#loading .ls'],
  ['hero.title','Entrance','Big title','#title h1'],['hero.sub','Entrance','Line under the title','#title p'],['bar.name','Top bar','Gallery name','#bar .name'],
@@ -1504,28 +1322,6 @@ var TX=[['film.title','Opening film','Title','#loading .lt'],['film.sub','Openin
  ['pr.title','Prints page','Heading','#prh'],['pr.lede','Prints page','Introduction','#prints .lede',1],
  ['enq.title','The balcony','Heading','#enqTitle'],['enq.lead','The balcony','Text','#enqPanel .lead',1],
  ['buy.done','Forms','Thank-you after an enquiry','#buyDone .note',1],['msg.done','Forms','Thank-you after a message','#msgDone .note',1],
- ['george.name','King George — his name','His name (shown above his speech and on his button)','#gBub .who'],
- ['realm.name','King George — the welcome to the realm','The realm’s name',null],['realm.greet','King George — the welcome to the realm','His greeting',null,1],
- ['realm.walkc','King George — the welcome to the realm','Step 1 (how to walk) — on computers',null,1],['realm.walkp','King George — the welcome to the realm','Step 1 (how to walk) — on phones and tablets',null,1],
- ['realm.artc','King George — the welcome to the realm','Step 2 (the paintings) — on computers',null,1],['realm.artp','King George — the welcome to the realm','Step 2 (the paintings) — on phones',null,1],
- ['realm.bar','King George — the welcome to the realm','Step 3 (the price bar)',null,1],['realm.ways','King George — the welcome to the realm','Step 4 (Walk for me, the Map and the hidden eyes)',null,1],
- ['realm.ask','King George — the welcome to the realm','Step 5 (asking him a question)',null,1],
- ['george.toure','King George — the welcome to the realm','Step 6 (collectors’ circle)',null,1],['realm.end','King George — the welcome to the realm','At the end of the welcome',null,1],
- ['george.alone','King George — the welcome to the realm','If the visitor would rather explore alone',null,1],
- ['george.skip','King George — the welcome to the realm','If the visitor skips the welcome',null,1],['george.back','King George — the welcome to the realm','Welcome back (returning visitors)',null,1],
- ['george.room','King George — around the gallery','At the start of a room (on a tour)',null,1],['george.eyes','King George — around the gallery','When a visitor finds every hidden eye',null,1],
- ['george.arta','King George — around the gallery','About a painting (1st way of saying it)',null,1],['george.artb','King George — around the gallery','About a painting (2nd way)',null,1],
- ['george.artc','King George — around the gallery','About a painting (3rd way)',null,1],['george.artd','King George — around the gallery','About a painting (4th way)',null,1],
- ['george.artwall','King George — around the gallery','Added after a painting line on phones',null],
- ['george.coll','King George — around the gallery','At the start of each collection’s room',null,1],
- 
- 
- ['george.askme','King George — when visitors tap him','What he says first (above the question box and the tour button)',null,1],
- ['george.think','King George — when visitors tap him','While he thinks about a question',null],['george.askfail','King George — when visitors tap him','If he cannot answer just now',null,1],['george.nomic','King George — when visitors tap him','If the visitor’s microphone is switched off',null,1],['george.buy','King George — when visitors tap him','Asked about buying, prices or delivery',null,1],
- ['george.prints','King George — when visitors tap him','Asked about prints (when you have prints)',null,1],['george.noprints','King George — when visitors tap him','Asked about prints (before you have prints)',null,1],
- ['george.members','King George — when visitors tap him','Asked about the collectors’ circle or joining',null,1],['george.contact','King George — when visitors tap him','Asked how to reach you',null,1],
-  ['george.who','King George — when visitors tap him','Asked who he is',null,1],['george.unsure','King George — when visitors tap him','A question he has no prepared answer for',null,1],
- ['george.wall','King George — when visitors tap him','Asked to see a painting on their wall (when not standing at one)',null,1],
  ['press.kick','Galleries & press page','Small heading',null],['press.title','Galleries & press page','Heading',null],['press.lede','Galleries & press page','Introduction',null,1],
  ['press.statement','Galleries & press page','Artist statement — a DRAFT written from your paintings; please rewrite it in your own words',null,1],['press.bio','Galleries & press page','Background (leave empty to use your About text)',null,1],
  ['press.shows','Galleries & press page','Exhibitions & shows — one per line, e.g. 2025 · Open Studios, Brighton (leave empty to hide)',null,1],
@@ -1543,10 +1339,9 @@ var TX=[['film.title','Opening film','Title','#loading .lt'],['film.sub','Openin
  ['members.perks','Collectors’ circle','The members’ perks (separate them with a · dot)',null,1],['members.early','Collectors’ circle','How early access works ({window} becomes the length you set in Settings)',null,1],
  ['newart.title','Collections page','Heading for new works that are not in a collection yet',null],['newart.text','Collections page','Introduction for those new works',null,1],
  ['prot.note','Protecting your artwork','The message people see if they try to save or copy a painting',null,1],
- ['george.comm','King George — when visitors tap him','Asked about commissions',null,1],['george.trade','King George — when visitors tap him','Asked by a gallery, dealer or journalist',null,1],
  ['seo.title','Google & link previews','Page title (shown in Google and browser tabs)',null],['seo.desc','Google & link previews','Description (shown under the title in Google)',null,1]];
 function siteT(k){var v=TXT[k];return v!=null&&String(v).trim()!==''?String(v):(TXD&&TXD[k]!=null?TXD[k]:'')}
-function txDefaults(){if(TXD)return;TXD={};TX.forEach(function(x){var e=x[3]&&document.querySelector(x[3]);TXD[x[0]]=e?e.textContent:''});Object.keys(GDEF).forEach(function(k){TXD[k]=GDEF[k]});Object.keys(PDEF).forEach(function(k){TXD[k]=PDEF[k]});TXD['seo.title']=document.title;var md=document.querySelector('meta[name=description]');TXD['seo.desc']=md?md.content:''}
+function txDefaults(){if(TXD)return;TXD={};TX.forEach(function(x){var e=x[3]&&document.querySelector(x[3]);TXD[x[0]]=e?e.textContent:''});Object.keys(PDEF).forEach(function(k){TXD[k]=PDEF[k]});TXD['seo.title']=document.title;var md=document.querySelector('meta[name=description]');TXD['seo.desc']=md?md.content:''}
 var SOC=[['instagram','Instagram'],['tiktok','TikTok'],['facebook','Facebook'],['x','X'],['pinterest','Pinterest'],['youtube','YouTube'],['threads','Threads'],['linkedin','LinkedIn'],['website','Website']];
 function CUR(){return({GBP:'£',EUR:'€',USD:'$'})[SITE.cur]||'£'}
 function money(n){return CUR()+(Math.round((+n||0)*100)/100).toLocaleString('en-GB')}
@@ -1582,7 +1377,7 @@ function pagesRender(){buyDefaults();[].forEach.call(document.querySelectorAll('
  var bs=$('cmBudget'),c=CUR(),cur=bs.value;bs.textContent='';['Not sure yet','Under '+c+'500',c+'500 – '+c+'1,000',c+'1,000 – '+c+'2,500',c+'2,500 or more'].forEach(function(t,i){var o=el('option',null,t);o.value=i?t:'';bs.appendChild(o)});bs.value=cur}
 function siteRefresh(){txDefaults();pagesRender();
  TX.forEach(function(x){if(!x[3])return;var e=document.querySelector(x[3]);if(e)e.textContent=siteT(x[0])});
- [].forEach.call(document.querySelectorAll('#prints .top .name,#collection .top .name'),function(e){e.textContent=siteT('bar.name')});var gn=siteT('george.name')||'King George',gtb=document.querySelector('#gTab span');if(gtb)gtb.textContent=gn;$('gTab').setAttribute('aria-label','Call '+gn);
+ [].forEach.call(document.querySelectorAll('#prints .top .name,#collection .top .name'),function(e){e.textContent=siteT('bar.name')});
  document.title=siteT('seo.title');var md=document.querySelector('meta[name=description]');if(md)md.content=siteT('seo.desc');
  $('enqMail').textContent=EMAIL;$('enqWrite').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Enquiry for '+siteT('bar.name'));$('aboutMail').textContent=EMAIL;$('aboutMail').href='mailto:'+EMAIL;
  $('aboutEnq').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Enquiry for '+ARTIST);$('footMail').textContent=EMAIL;$('footMail').href='mailto:'+EMAIL;
@@ -2250,7 +2045,7 @@ var GROW=[
   {id:'designers',t:'Reach interior designers and art consultants',d:'They buy art for homes, hotels, offices and restaurants — often several pieces at once. Find them on Instagram and LinkedIn and send a short message with your gallery link.'},
   {id:'opencalls',t:'Enter open calls and art prizes',d:'Submit to open exhibitions and competitions — for example the Royal Academy Summer Exhibition’s open call, and local art society shows. Being selected builds credibility with collectors and galleries — add it to your About page.'},
   {id:'markets',t:'List a few works on online art marketplaces',d:'Sites such as Saatchi Art, Artfinder and Singulart bring buyers from around the world. Mention your own gallery wherever you’re allowed to.'},
-  {id:'press',t:'Tell local press about your gallery',d:'Local papers, magazines, radio and art bloggers love a local artist story — and a walk-through 3D gallery is a great hook.',tpl:function(){return 'Subject: Local artist opens a walk-through 3D gallery online\n\nHello [name],\n\nI’m '+ARTIST+', a painter based in [your town]. I’ve just opened an online gallery where visitors walk through a marble hall to see my original paintings, guided by a crowned wood pigeon called King George: '+siteUrl()+'\n\nMy paintings are dreamlike, strange and tender — flower-faced figures, masks and glowing skies. I’d love to talk about the work, or send images.\n\nBest wishes,\n'+ARTIST+'\n'+EMAIL}},
+  {id:'press',t:'Tell local press about your gallery',d:'Local papers, magazines, radio and art bloggers love a local artist story — and a walk-through 3D gallery is a great hook.',tpl:function(){return 'Subject: Local artist opens a walk-through 3D gallery online\n\nHello [name],\n\nI’m '+ARTIST+', a painter based in [your town]. I’ve just opened an online gallery where visitors walk through a surreal, dreamlike world to see my original paintings: '+siteUrl()+'\n\nMy paintings are dreamlike, strange and tender — flower-faced figures, masks and glowing skies. I’d love to talk about the work, or send images.\n\nBest wishes,\n'+ARTIST+'\n'+EMAIL}},
   {id:'events',t:'Show your work in person',d:'Art fairs, markets, open studios and pop-ups in cafés or shops let people see the real texture of your paintings — bring your QR cards.'}]},
  {t:'6 · Measure and improve',d:'A few minutes a week shows you what’s working.',items:[
   {id:'weekly',t:'Check “Visitors” every week',d:'See which countries, devices and websites bring people to your gallery — then do more of what works.',acts:[{t:'Open Visitors',go:function(){setTab('v')}}]},
@@ -2920,8 +2715,8 @@ function boot3D(){
      10-frames.js Pam's vintage frames (wall view)  40-build.js   the rooms themselves
      20-path.js   the path, bending and twisting    50-render.js  drawing: materials, glow, the sky, hanging
      60-walk.js   walking, looking, keys            62-stick.js   the joystick
-     64-show.js   the showcase (cut-scene)          66-voice.js   King George's voice; the microphone
-     70-ui.js     price bar, King George, map, eyes 90-start.js   start-up
+     64-show.js   the showcase (cut-scene)          70-ui.js      price bar, short guide, map, eyes
+     90-start.js  start-up
    ==================================================================================================================== */
 var THREE=window.THREE;if(!THREE){fallback();return}
 var canvas=$('gl'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -3751,7 +3546,7 @@ function hangAll(){FRAMEM=FRAMEM||rigidMat({vcol:1});var soonT=null,shT=canvasTe
   if(sh.material.uniforms.uOn.value>0)placeRigid(h.sec,sh,x,h.y,h.z,ry,null,new THREE.Matrix4().makeTranslation(.03,-.055,.004).multiply(_m4b.makeScale(h.w*1.684,h.h*1.684,1)));
   var T=h.soon?null:artTex(h.k),am=artMat(h.soon?(soonT=soonT||canvasTex(soonCanvas())):T.tex,{on:h.soon||T.ok?1:0,col:p?p.bg:'#1a1430'});if(T)T.users.push(am);
   var L=new THREE.Matrix4().makeTranslation(0,0,CANVD+.0015).multiply(_m4b.makeScale(h.w,h.h,1)),q=placeRigid(h.sec,new THREE.Mesh(QUAD,am),x,h.y,h.z,ry,twinMatOf(am,h.y,h.h),L);
-  // where it is in the world, for pointing at it and for King George
+  // where it is in the world, for pointing at it
   var e=q.matrix.elements;h.c=new THREE.Vector3(e[12],e[13],e[14]);h.ax=new THREE.Vector3(e[0],e[1],e[2]).normalize();h.ay=new THREE.Vector3(e[4],e[5],e[6]).normalize();h.n=new THREE.Vector3(e[8],e[9],e[10]).normalize();
   h.hw=h.w/2;h.hh=h.h/2;h.x=x;h.ry=ry;h.T=T;h.am=am})}
 function plaqueCanvas(p){var k=mobile||LITE?.4:.55;return textCanvas(Math.round(1280*k),Math.round(720*k),function(x){x.scale(2*k,2*k);var W=640,H=360;x.fillStyle='#17122b';x.fillRect(0,0,W,H);x.strokeStyle='rgba(217,191,144,.75)';x.lineWidth=3;x.strokeRect(9,9,W-18,H-18);x.fillStyle='#f6f0ff';
@@ -3899,12 +3694,12 @@ function planStep(dir){var h=hereHang(),i;if(glide&&tgtStop!=null)i=tgtStop+dir;
  else{i=-1;var bz=dir>0?-1e9:1e9;STOPS.forEach(function(s,j){if(dir>0?(s.z<me.z-.6&&s.z>bz):(s.z>me.z+.6&&s.z<bz)){bz=s.z;i=j}});if(i<0)return null}
  return i<0||i>=STOPS.length?null:i}
 function goStop(i,o){if(i==null||!STOPS[i])return;tgtStop=i;var s=STOPS[i];goTo(s,{then:function(){tgtStop=null;if(o&&o.then)o.then()},speed:o&&o.speed})}
-function step(dir){if(window.__G)window.__G.stopTour();stopAuto();var i=planStep(dir);if(i!=null)goStop(i)}
+function step(dir){stopAuto();var i=planStep(dir);if(i!=null)goStop(i)}
 
 /* ---------- hands on: mouse, touch, keys, wheel ---------- */
 var drag=null;
 function touched(){lastIn=performance.now();dirty=Math.max(dirty,2)}
-function userTook(){if(window.__G)window.__G.stopTour();stopAuto();if(glide)stopGlide();tgtStop=null;turnBack=null}
+function userTook(){stopAuto();if(glide)stopGlide();tgtStop=null;turnBack=null}
 canvas.style.touchAction='none';
 canvas.addEventListener('pointerdown',function(e){if(e.button>0||!started)return;touched();try{canvas.setPointerCapture(e.pointerId)}catch(_){}
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now(),moved:false,touch:e.pointerType!=='mouse'}});
@@ -3939,16 +3734,15 @@ addEventListener('keydown',function(e){if(!started||covered()||typing(e)||e.meta
  else if(e.key==='m'||e.key==='M'){e.preventDefault();openMap()}
  else if(e.key==='e'||e.key==='E'){e.preventDefault();inspect()}
  else if(e.key==='z'||e.key==='Z'){var kz=hereArt();if(kz!=null){e.preventDefault();openZoom(kz,null)}}
- else if(e.key==='t'||e.key==='T'){if(window.__G){e.preventDefault();window.__G.talk()}}
  else if(e.key==='Escape'){if(show&&!showLocked())showEnd();else if(document.body.classList.contains('enqOn'))$('enqX').click()}
- else if(e.key==='Enter'||e.key===' '){if(window.__G&&window.__G.next()){e.preventDefault();return}var k=hereArt();if(k!=null){e.preventDefault();openArt(k)}}});
+ else if(e.key==='Enter'||e.key===' '){var k=hereArt();if(k!=null){e.preventDefault();openArt(k)}}});
 addEventListener('keyup',function(e){delete keys[e.code];if(show)delete show.held[e.code]});addEventListener('blur',function(){keys={};if(show)show.held={}});
 
 /* ---------- walk for me: the gallery walks you from painting to painting, pausing at each ---------- */
 var auto=null;
 function autoBtn(){var b=$('wfm');if(b){b.setAttribute('aria-pressed',auto?'true':'false');b.querySelector('.tx').textContent=auto?'Stop the walk':'Walk for me'}}
 function stopAuto(){if(!auto)return;clearTimeout(auto.t);auto=null;autoBtn()}
-function startAuto(){if(window.__G)window.__G.stopTour();stopAuto();auto={t:0};autoBtn();
+function startAuto(){stopAuto();auto={t:0};autoBtn();
  (function next(){if(!auto)return;var i=planStep(1);if(i==null){stopAuto();return}var s=STOPS[i];
   goStop(i,{speed:3.3,then:function(){if(!auto)return;auto.t=setTimeout(next,s.art!=null?(reduce?7000:4800):s.end?0:1100);if(s.end)stopAuto()}})})()}
 
@@ -4042,48 +3836,13 @@ function showTick(dt){var c;
    if(fresh){userTook();showEnd()}   // (in that order: userTook() also cancels a turn-back, and showEnd() starts one)
    else if(show.auto&&NOWS-show.t0>3.2){var held=joy.on&&show.joyHeld;for(c in WALKKEYS)if(keys[c]&&show.held[c])held=true;if(held)showEnd()}}}   // still holding 'forward' from before: the walk carries on
  else if(hh){if(hh!==showMute)showStart(hh,false)}
- else if(started&&!glide&&!quiet&&!reduce&&!auto&&!turnBack&&Math.hypot(vel.f,vel.s)>.9&&!(window.__G&&window.__G.touring())){   // walking past one not yet looked at
+ else if(started&&!glide&&!quiet&&!reduce&&!auto&&!turnBack&&Math.hypot(vel.f,vel.s)>.9){   // walking past one not yet looked at
   var S=SECS[curSec],L=S?S.hangs:[];for(var i=0;i<L.length;i++){var h=L[i];if(!h.soon&&!h.seen&&h.stop!=null&&Math.abs(me.z-h.z)<1.25){showStart(h,true);break}}}
  /* a painting that has been shown is ready to be shown again once you are a few steps past it */
  var S2=SECS[curSec];if(S2&&!show)for(var j=0;j<S2.hangs.length;j++){var q=S2.hangs[j];if(q.seen&&Math.abs(me.z-q.z)>3)q.seen=false}
  /* the view creeps a little closer while a painting is showcased, and eases back afterwards */
  var tz=show&&!glide&&!reduce?1:0;
  if(showZ!==tz||Math.abs(C3.fov-FOV0*(1-showK*sm(0,1,showZ)))>.001){showZ=tz>showZ?Math.min(1,showZ+dt/3.5):Math.max(0,showZ-dt/.4);C3.fov=FOV0*(1-showK*sm(0,1,showZ));C3.updateProjectionMatrix();dirty=Math.max(dirty,2)}}
-/* ---------- King George's voice, and the visitor's ----------
-   Speaking: the visitor's own browser reads King George's words aloud (the Web Speech API): nothing is recorded and no sound
-   file is used. A deep, slow British voice is chosen when the device has one. Visitors can turn it off with the speaker
-   button in his speech bubble; the choice is remembered on their device ('georgeVoice').
-   Listening: where the browser offers it, the microphone button turns the visitor's speech into text for the question box.
-   The browser asks the visitor's permission first, and the gallery only ever receives the text. */
-var Voice=(function(){var S=window.speechSynthesis,ok=!!(S&&window.SpeechSynthesisUtterance),on=true,voice=null,primed=false,turn=0,SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null;
- try{if(localStorage.getItem('georgeVoice')==='0')on=false}catch(e){}
- function pick(){if(!ok)return;var L=[];try{L=S.getVoices()||[]}catch(e){}if(!L.length)return;var j,i,en=function(v){return /^en/i.test(v.lang||'')};
-  var want=[/Microsoft George/i,/Google UK English Male/i,/^Daniel\b/i,/^Arthur\b/i,/Microsoft Ryan/i,/^Oliver\b/i,/Microsoft (Thomas|Ollie|Alfie|Elliot)/i,/UK English Male|British.*Male/i];
-  for(i=0;i<want.length&&!voice;i++)for(j=0;j<L.length;j++)if(want[i].test(L[j].name||'')&&en(L[j])){voice=L[j];break}
-  if(!voice)for(j=0;j<L.length;j++)if(/^en[-_]GB/i.test(L[j].lang||'')){voice=L[j];break}
-  if(!voice)for(j=0;j<L.length;j++)if(en(L[j])){voice=L[j];break}}
- if(ok){pick();try{S.addEventListener('voiceschanged',function(){voice=null;pick()})}catch(e){}}
- function stop(){turn++;if(ok)try{S.cancel()}catch(e){}}
- /* read it aloud, a sentence at a time (some browsers cut long speeches short); done(true) when it has all been said */
- function say(text,done){stop();if(!ok||!on||!text){if(done)done(false);return}
-  var my=turn,parts=String(text).replace(/\s*[—–]\s*/g,', ').replace(/\s*·\s*/g,', ').replace(/[“”"]/g,'').match(/[^.!?…]+[.!?…]*\s*/g)||[String(text)],i=0;if(!voice)pick();
-  (function next(){if(my!==turn)return;if(i>=parts.length){if(done)done(true);return}var tx=parts[i++].trim();if(!tx){next();return}
-   var u=new SpeechSynthesisUtterance(tx),fired=false,go=function(){if(fired)return;fired=true;next()};
-   if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-GB';u.rate=.9;u.pitch=.72;u.volume=1;u.onend=go;u.onerror=go;
-   try{S.speak(u)}catch(e){go()}})()}
- /* phones only let a page speak after a tap: Begin calls this, so everything he says afterwards may be heard */
- function prime(){if(!ok||!on||primed)return;primed=true;try{var u=new SpeechSynthesisUtterance(' ');u.volume=0;S.speak(u)}catch(e){}}
- function set(v){on=!!v;try{localStorage.setItem('georgeVoice',on?'1':'0')}catch(e){}if(!on)stop()}
- /* listen once: o.text(words so far), o.done(the words, or '' if nothing was heard), o.err(why) */
- function hush(){if(rec){var r=rec;rec=null;try{r.abort()}catch(e){}}}
- function listen(o){if(!SR)return false;hush();stop();
-  try{var r=new SR(),fin='',over=false;r.lang='en-GB';r.interimResults=true;r.maxAlternatives=1;r.continuous=false;
-   r.onresult=function(e){var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;fin=t;if(rec===r)o.text(t)};
-   r.onerror=function(e){if(rec===r&&o.err)o.err(e&&e.error||'')};
-   r.onend=function(){if(over)return;over=true;var mine=rec===r;if(mine)rec=null;if(mine)o.done(fin.trim())};
-   rec=r;r.start();return true}catch(e){rec=null;return false}}
- addEventListener('pagehide',function(){stop();hush()});
- return{ok:ok,hears:!!SR,on:function(){return ok&&on},set:set,say:say,stop:stop,prime:prime,listen:listen,hush:hush,listening:function(){return !!rec}}})();
 /* ---------- the price bar: the painting you are standing at, its price, and what you can do ---------- */
 var abEl=$('artBar'),abK=null;
 function artBarSet(k){if(k!=null&&!ART[k])k=null;var p=k!=null?ART[k]:null,au=p&&p.mode==='auction'&&p.auc&&!isSold(p)?aucOf(p):null,
@@ -4099,9 +3858,8 @@ function artBarSet(k){if(k!=null&&!ART[k])k=null;var p=k!=null?ART[k]:null,au=p&
  abEl.querySelector('.abs').hidden=SITE.share===false;
  abFit(); requestAnimationFrame(function(){document.documentElement.style.setProperty('--abh',abEl.offsetHeight+'px')})}
 function abFit(){abEl.classList.remove('abWrap','abStack');var t=abEl.querySelector('.abt'),c=getComputedStyle(t),f=parseFloat(c.fontSize);if(abEl.scrollWidth>abEl.clientWidth+1||t.clientWidth<(c.whiteSpace=='nowrap'?4:3)*f){abEl.classList.add('abWrap');if(abEl.scrollWidth>abEl.clientWidth+1||t.clientWidth<3*f||t.scrollWidth>t.clientWidth+1)abEl.classList.add('abStack')}abLift()}   // the price bar: .abWrap when something would stick out of it or the title would show fewer than about 8 letters; .abStack (the price under the title) when even that is not enough, or a word of the title does not fit
-function abLift(){document.body.classList.toggle('joyLift',STICK&&abK!=null&&innerWidth>700&&abEl.getBoundingClientRect().right>innerWidth-168);   // wider screens: the joystick steps up when the bar reaches its corner
- var on=abK!=null&&innerWidth>=1200;if(on){var L=abEl.offsetLeft;on=L<112||L<400&&abEl.offsetHeight>74}document.body.classList.toggle('abLift',on)}   // from 1200 px: .abLift when the bar reaches King George's corner (he stands there, 84 px wide; or his bubble over a taller bar), so he moves up above it
-function abFitNow(){if(abK!=null){abFit();document.documentElement.style.setProperty('--abh',abEl.offsetHeight+'px')}}   // after turning the phone, resizing the window or late fonts: refit, and keep King George's tab clear of the bar
+function abLift(){document.body.classList.toggle('joyLift',STICK&&abK!=null&&innerWidth>700&&abEl.getBoundingClientRect().right>innerWidth-168);}   // wider screens: the joystick steps up when the bar reaches its corner
+function abFitNow(){if(abK!=null){abFit();document.documentElement.style.setProperty('--abh',abEl.offsetHeight+'px')}}   // after turning the phone, resizing the window or late fonts: refit (--abh: the bar's height, for whatever sits above it)
 addEventListener('resize',abFitNow);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(abFitNow);
 window.abRefresh=function(){if(abK!=null){abEl.dataset.v='';artBarSet(abK)}};window.abOn=function(){return abK!=null};
 setInterval(function(){if(abK!=null&&ART[abK]&&ART[abK].mode==='auction')abRefresh()},30000);
@@ -4141,185 +3899,20 @@ function HUD(){if(!started)return;
   wt.querySelector('.wn').textContent=n?n+(n>1?' paintings':' painting')+(S.nsoon?' · more on the way':''):'Coming soon'}
  wt.classList.toggle('on',!!title);$('pnow').hidden=!!title||at}
 
-/* ---------- King George the wood pigeon: keeper of the realm, a guide who welcomes visitors, teaches the controls, offers
-   tours and tips, speaks aloud (66-voice.js) and, when Pam has switched it on, answers questions (the server's 'ask') ---------- */
-var George=(function(){var root=$('george'),svg=$('gSvg'),bub=$('gBub'),txt=$('gTxt'),opts=$('gOpts'),tab=$('gTab'),typing=null,hideT=null,touring=false,tourI=0,tourT=null,seen={},started=false,present=false,leaveT=null,muted=false,bubAt=null,moving=false,introOn=false,iStep=0,STEPS=null,ringFn=null,ringOn=false;
- var askEl=$('gAsk'),qEl=$('gQ'),micEl=$('gMic'),aiEl=$('gAi'),vEl=$('gVoice'),hist=[],asking=false,askN=0,lastSaid='';
- function aiOn(){return !!(window.CFG&&CFG.ai)}
- function RV(){return{realm:'<b>'+esc(siteT('realm.name'))+'</b>',n:String(EYES.length)}}   // the words that fill themselves in
- function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
- function act(c,ms){svg.classList.add(c);setTimeout(function(){svg.classList.remove(c)},ms)}
- (function blink(){setTimeout(function(){act('blink',140);blink()},2200+Math.random()*3800)})();
- (function idle(){setTimeout(function(){if(!bub.classList.contains('on')){var r=Math.random();act(r<.4?'tilt':r<.7?'peck':'hop',r<.7?700:500)}idle()},3500+Math.random()*4000)})();
- /* He is always there (Pam's choice, December 2026): once the visit has begun the pigeon stands in his corner and never
-    flies off; the old 'King George' tab that stood in for him is no longer used. Click or tap him to talk. */
- function enter(cb){clearTimeout(leaveT);if(present){cb();return}present=true;root.classList.add('in');act('hop',500);setTimeout(cb,reduce?0:700)}
- function arrive(){if(!present){present=true;root.classList.add('in')}}
- function leave(){}
- /* o.ask = show the question box under his words; o.quiet = not read aloud; o.busy = he is thinking about a question */
- function say(html,buttons,stay,at,o){clearTimeout(hideT);clearInterval(typing);enter(function(){speak(html,buttons,stay,at,o)})}
- function speak(html,buttons,stay,at,o){o=o||{};clearTimeout(hideT);clearInterval(typing);bubAt={x:me.x,z:me.z};moving=false;bub.classList.add('on');opts.innerHTML='';if(!o.busy)askN++;askRow(o.ask);
-  var tmp=document.createElement('div');tmp.innerHTML=html.replace(/<br>/g,' ');var full=tmp.textContent,n=0;txt.textContent='';bub.classList.toggle('think',!!o.busy);
-  if(o.quiet)Voice.stop();else{lastSaid=full;Voice.say(full)}
-  if(reduce){txt.innerHTML=html;done()}else{svg.classList.add('talk');typing=setInterval(function(){n+=2;txt.textContent=full.slice(0,n);if(n>=full.length){clearInterval(typing);txt.innerHTML=html;done()}},16)}
-  function done(){svg.classList.remove('talk');(buttons||[]).forEach(function(b){var el=document.createElement(b.href?'a':'button');el.textContent=b.t;if(b.pri)el.className='pri';if(b.skip)el.className='skip';if(b.href){el.href=b.href}else{el.type='button';el.addEventListener('click',b.go)}opts.appendChild(el)});
-   if(!stay)hideT=setTimeout(close,Math.max(4500,full.length*60)+(buttons&&buttons.length?8000:0))}}
- function close(){clearTimeout(hideT);clearInterval(typing);askN++;Voice.stop();micOff();svg.classList.remove('talk');bub.classList.remove('on');clearTimeout(leaveT);leaveT=setTimeout(leave,1500)}
- function hide(){muted=true;store('georgeAway','1');stopTour();close()}
- function show(){muted=false;store('georgeAway','0');menu()}
- function paintingLine(i){var v={painting:'<i>'+esc(ART[i].t)+'</i>'},L=['george.arta','george.artb','george.artc','george.artd'];
-  return GL(L[i%L.length],v)+(TOUCH&&siteT('george.artwall')?' '+GL('george.artwall'):'')}
- function stopTour(){touring=false;clearTimeout(tourT)}
- function hush(){clearTimeout(hideT);clearInterval(typing);askN++;Voice.stop();micOff();svg.classList.remove('talk');bub.classList.remove('on')}
- /* a tour: he walks you to each stop in turn and says a word about it; "Onward" moves on */
- function tourAt(i){if(!touring)return;if(i>=STOPS.length){stopTour();close();return}tourI=i;moving=true;hush();
-  goStop(i,{speed:4.2,then:function(){if(!touring)return;moving=false;speakStop(i,true)}})}
- function tourFrom(){stopAuto();touring=true;var h=hereHang(),a=stopNear();tourAt(h?h.stop:a.d<2.5&&a.i>0&&a.i<STOPS.length-1?a.i:1)}
- function collLine(ci){var c=COLLECTIONS[ci];return GL('george.coll',{number:roman(ci),collection:'<i>'+esc(c.t)+'</i>',description:esc(c.d||'')})}
- function roomLine(st){var S=SECS[st.sec];return GL('george.room',{room:'<b>'+esc(S.name)+'</b>',title:S.title?'<i>'+esc(S.title)+'</i>':''})}
- function speakStop(i,tour){var st=STOPS[i],last=!!st.end,next=tour?[{t:last?'Thank you, King George':'Onward',pri:1,go:function(){if(last){stopTour();close()}else tourAt(i+1)}},{t:'End the tour',go:function(){stopTour();close()}}]:null;
-  if(st.art==null&&st.coll!=null){say(collLine(st.coll),next||[{t:'See the whole collection',pri:1,go:function(){close();openCollectionAt(st.coll)}},{t:'Thanks',go:close}],!!tour,i);return}
-  if(st.art!=null){var b=next||[{t:'Show me details',pri:1,go:function(){close();openArt(st.art)}}];if(TOUCH&&!tour)b.push({t:'See it on my wall',go:function(){close();viewOnWall(st.art)}});say(paintingLine(st.art),b,!!tour,i)}
-  else if(last){if(tour)stopTour();close()}   // the balcony: the enquiry panel takes over, so he bows out quietly
-  else if(i===0)say(GL(STICK?'realm.walkp':'realm.walkc',RV()),next||[{t:'Got it',go:close}],!!tour,i)
-  else if(SECS[st.sec].kind==='balcony')say(GL('george.balcony'),next||[{t:'Thanks',go:close}],!!tour,i)
-  else say(roomLine(st),next||[{t:'Thanks',go:close}],!!tour,i)}
- /* Call him (his button, his tab, or T) and he offers two things only (Pam's choice, December 2026): a box to type a question
-    in, and a tour. With the AI switched on he answers anything (ask); until then he recognises the commonest subjects and
-    gives his prepared answers (prepared), and passes anything else to Pam. */
- function menu(){say(GL('george.askme'),[{t:'Take me on a tour',pri:1,go:tourFrom},{t:'No, thank you',go:close}],true,null,{ask:1})}
- function buy(){say(GL('george.buy'),[{t:'Delivery & returns',pri:1,go:function(){close();openPage('buying')}},{t:'Become a member',go:function(){close();window.openAcct()}}],true,null,{ask:1})}
- function prepared(q){var s=' '+q.toLowerCase().replace(/[’']/g,'')+' ',hh=hereHang(),A={ask:1},T={t:'Thanks',go:close},has=function(re){return re.test(s)};
-  if(has(/\btours?\b|show me (a)?round|guide me|walk me|take me (a)?round/)){tourFrom();return}
-  if(has(/\bprints?\b|poster|\bcop(y|ies)\b/)){if(PRINTS.length)say(GL('george.prints'),[{t:'See the prints',pri:1,go:function(){close();openPrints()}},T],true,null,A);else say(GL('george.noprints'),[{t:'Ask Pam',pri:1,go:function(){close();window.openMsg()}},T],true,null,A);return}
-  if(has(/commission|custom|bespoke|made for me|paint (me|something|my|a|our)/)){say(GL('george.comm'),[{t:'Commission a painting',pri:1,go:function(){close();openPage('commission')}},T],true,null,A);return}
-  if(has(/gallery owner|galleries|dealer|journalist|\bpress\b|exhibit|represent|stockist|wholesale/)){say(GL('george.trade'),[{t:'For galleries & press',pri:1,go:function(){close();openPage('press')}},T],true,null,A);return}
-  if(has(/member|circle|\bjoin|sign ?(up|in)|account|log ?in|early access/)){say(GL('george.members'),[{t:'Join or sign in',pri:1,go:function(){close();window.openAcct()}},T],true,null,A);return}
-  if(has(/my wall|on (a|the|my) wall|my (room|home|house)|\bar\b/)&&TOUCH){if(hh){close();viewOnWall(hh.k)}else say(GL('george.wall'),[T],true,null,A);return}
-  var about=function(){say(paintingLine(hh.k),[{t:'Show me details',pri:1,go:function(){close();openArt(hh.k)}},{t:isSold(ART[hh.k])?'Ask about it':'Enquire to buy',go:function(){close();window.act(hh.k)}}],true,null,A)};
-  if(has(/how (do|can|could|would|should) (i|we|you) (buy|pay|purchase|order)|\b(deliver|delivery|delivered|post|postage|ship|shipping|returns?|refund)\b/)){buy();return}   // how buying works
-  if(hh&&has(/how much|\bprice|\bcost|for sale|\bsold\b|available/)){about();return}   // standing at a painting: its own details answer best
-  if(has(/\b(buy|buying|bought|purchase|price|prices|priced|cost|costs|how much|pay|payment|deliver|delivery|post|postage|ship|shipping|returns?|refund|offer|auction|bid|for sale|sold)\b/)){buy();return}
-  if(has(/contact|e-?mail|message|write to|speak to|talk to|phone|reach|get in touch/)){say(GL('george.contact'),[{t:'Send a message',pri:1,go:function(){close();window.openMsg()}},T],true,null,A);return}
-  if(has(/\bmap\b|rooms?\b|halls?\b|collections?\b|where (is|are|am|can|do)|\bfind\b|\blost\b|way (out|round|around)/)){close();openMap();return}
-  if(has(/walk|\bmove|controls?|\bkeys?\b|keyboard|joystick|look (a)?round|navigate|get (a)?round|how do i (go|get|look|turn|run)|\brun\b|inspect|zoom/)){say(GL(STICK?'realm.walkp':'realm.walkc',RV()),[{t:'Teach me the controls',pri:1,go:function(){intro(1)}},T],true,null,A);return}
-  if(has(/who are you|your name|pigeon|king george|are you (real|a bot|a robot|an ai|ai|human|alive)|what are you/)){say(GL('george.who'),[{t:'Take me on a tour',pri:1,go:tourFrom},T],true,null,A);return}
-  if(hh&&has(/\bthis\b|painting|picture|artefact|artifact|\bpiece\b|artwork|tell me (more|about)|what is it|about it/)){about();return}
-  say(GL('george.unsure'),[{t:'Ask Pam',pri:1,go:function(){close();window.openMsg()}},{t:'Take me on a tour',go:tourFrom}],true,null,A)}
- $('gBtn').addEventListener('click',function(){if(introOn)return;if(bub.classList.contains('on')&&!touring){close()}else{stopTour();menu()}});
- $('gX').addEventListener('click',function(){if(introOn){endIntro('skip');return}stopTour();close()});
- /* walked away while he was talking about something: he stops */
- setInterval(function(){if(!bub.classList.contains('on')||moving||introOn||touring||!bubAt)return;if(Math.hypot(me.x-bubAt.x,me.z-bubAt.z)>4.5)close()},400);
- /* ---- the welcome to the realm: King George greets the traveller and teaches the controls, a step at a time (skippable) ---- */
- var dimEl=$('gDim'),ringEl=$('gRing'),dotsEl=$('gDots');
- function seen3(el){if(el.checkVisibility)return el.checkVisibility({opacityProperty:true,visibilityProperty:true});for(var e=el;e&&e.nodeType===1;e=e.parentElement){var cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.05)return false}return true}
- function rectOf(el){if(!el||!seen3(el))return null;var r=el.getBoundingClientRect(),x1=Math.max(0,r.left),y1=Math.max(0,r.top),x2=Math.min(innerWidth,r.right),y2=Math.min(innerHeight,r.bottom);return x2-x1>2&&y2-y1>2?{x:x1,y:y1,w:x2-x1,h:y2-y1}:null}   // hidden or off-screen things are never ringed
- function union(ids){var u=null;ids.forEach(function(id){var r=rectOf($(id));if(!r)return;if(!u)u={x:r.x,y:r.y,w:r.w,h:r.h};else{var x1=Math.min(u.x,r.x),y1=Math.min(u.y,r.y),x2=Math.max(u.x+u.w,r.x+r.w),y2=Math.max(u.y+u.h,r.y+r.h);u={x:x1,y:y1,w:x2-x1,h:y2-y1}}});return u}
- /* where a painting is on the screen (its frame's four corners), for the ring he draws round it */
- function paintRect(h){if(!h||!h.c)return null;var x1=1e9,y1=1e9,x2=-1e9,y2=-1e9,ok=true,p=new THREE.Vector3();
-  [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(q){p.copy(h.c).addScaledVector(h.ax,q[0]*(h.hw+.06)).addScaledVector(h.ay,q[1]*(h.hh+.06));var v=p.clone().applyMatrix4(C3.matrixWorldInverse);if(v.z>-.05){ok=false;return}
-   p.project(C3);var sx=(p.x*.5+.5)*innerWidth,sy=(1-(p.y*.5+.5))*innerHeight;x1=Math.min(x1,sx);y1=Math.min(y1,sy);x2=Math.max(x2,sx);y2=Math.max(y2,sy)});
-  if(!ok||x2<0||y2<0||x1>innerWidth||y1>innerHeight)return null;return{x:x1,y:y1,w:x2-x1,h:y2-y1}}
- var ringEls=[ringEl];
- function ringLoop(){if(!ringOn)return;var r=ringFn&&ringFn(),rs=(r?(Array.isArray(r)?r:[r]):[]).filter(Boolean);
-  while(ringEls.length<rs.length){var e=document.createElement('div');e.className='gRingX';e.setAttribute('aria-hidden','true');ringEl.parentNode.insertBefore(e,ringEl.nextSibling);ringEls.push(e)}
-  ringEls.forEach(function(el,i){var q=rs[i],pd=8;if(!q){el.classList.remove('on');return}el.style.left=(q.x-pd)+'px';el.style.top=(q.y-pd)+'px';el.style.width=(q.w+2*pd)+'px';el.style.height=(q.h+2*pd)+'px';el.classList.add('on')});
-  placeBub(rs);requestAnimationFrame(ringLoop)}
- function ring(fn){ringFn=fn;if(fn&&!ringOn){ringOn=true;requestAnimationFrame(ringLoop)}if(!fn){ringEls.forEach(function(e){e.classList.remove('on')});placeBub([]);setTimeout(function(){if(!ringFn)ringOn=false},400)}}
- /* his bubble goes right beside what he is pointing at (below it, or above it), with a little pointer towards it, never covering a ring */
- var plT=0,plKey='';
- function placeBub(rs){if(!introOn||!root.classList.contains('stage'))return;var now=performance.now(),vw=innerWidth,vh=innerHeight;
-  var key=rs.map(function(q){return[q.x,q.y,q.w,q.h].map(function(v){return Math.round(v/24)}).join(',')}).join(';')+'|'+txt.textContent.length+'|'+opts.childElementCount+'|'+vw+'x'+vh;if(key===plKey&&now-plT<1200)return;if(now-plT<220)return;plKey=key;plT=now;
-  root.classList.remove('tailUp','tailDown','tailR');if(!rs.length){root.style.left=root.style.top=root.style.bottom=root.style.width='';return}   // nothing ringed: back in his corner
-  var ow=root.style.width;root.style.width='';var W=root.offsetWidth,H=root.offsetHeight;if(!W||!H){root.style.width=ow;return}
-  var gb=$('gBtn'),gx=gb.offsetLeft,gy=gb.offsetTop,gw=gb.offsetWidth,gh=gb.offsetHeight,bx=bub.offsetLeft,gap=28,phone=vw<=700,c=[],bar=$('bar'),tb=bar?bar.getBoundingClientRect().bottom:0;
-  var u=rs.reduce(function(a,q){var x1=Math.min(a.x,q.x),y1=Math.min(a.y,q.y),x2=Math.max(a.x+a.w,q.x+q.w),y2=Math.max(a.y+a.h,q.y+q.h);return{x:x1,y:y1,w:x2-x1,h:y2-y1}});
-  function ext(h){var y=phone?gy:gy+h-H;return{t:Math.min(0,y),b:Math.max(h,y+gh),gy:y}}   // how far George reaches above and below a bubble h tall
-  function hx(q){return phone?12:Math.round(Math.min(Math.max(q.x+q.w/2-bx-(W-bx)/2,Math.max(24,12-gx)),vw-W-16))}
-  var e0=ext(H);(rs.length>1&&u.h<140?[u,rs[0]]:[rs[0],u]).forEach(function(q){c.push({L:hx(q),T:q.y+q.h+gap-e0.t,t:'tailUp',q:q});c.push({L:hx(q),T:q.y-gap-e0.b,t:'tailDown',q:q})});   // below it, or above it
-  if(!phone){var q=rs[0],cy=q.y+q.h/2;   // beside it (a big painting): a narrower bubble to its right with George nearest the painting, or to its left
-   var side=function(L,w,t){root.style.width=w+'px';var h=root.offsetHeight,e=ext(h);c.push({L:L,T:Math.min(Math.max(cy-h/2,tb+8-e.t),vh-8-e.b),w:w,h:h,t:t,q:q})};
-   var Ll=Math.max(24,12-gx),wl=Math.min(W,q.x-14-gap-Ll);if(wl>=320)side(Ll,wl,'tailR');var Lr=q.x+q.w+14+gap-gx,wr=Math.min(W,vw-16-Lr);if(wr>=320)side(Lr,wr,'');root.style.width=''}
-  c.push({L:0,T:vh-(phone?12:92)-H,t:'',home:1});   // or his usual corner
-  function hit(a,b){var x=Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)),y=Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));return x*y}
-  function cost(k){var h=k.h||H,w=k.w||W,e=ext(h),L=k.home?(phone?12:Math.min(80,Math.max(16,vw-W-16))):k.L,s=(k.T+e.t<tb+4||k.T+e.b>vh-4)?1e7:0;
-   [{x:L+bx,y:k.T,w:w-bx,h:h},{x:L+gx,y:k.T+e.gy,w:gw,h:gh}].forEach(function(b){rs.forEach(function(q){s+=hit(b,{x:q.x-14,y:q.y-14,w:q.w+28,h:q.h+28})})});return s}
-  var best=null,bc=1e18;c.forEach(function(k){var v=cost(k);if(v<bc-1){bc=v;best=k}});
-  if(best.home){root.style.left=root.style.top=root.style.bottom=root.style.width='';return}
-  root.style.width=best.w?best.w+'px':'';root.style.left=Math.round(best.L)+'px';
-  if(best.t==='tailDown'){root.style.top='auto';root.style.bottom=Math.round(vh-best.T-(best.h||H))+'px'}else{root.style.top=Math.round(best.T)+'px';root.style.bottom='auto'}   // anchored on the side facing the ring, so he can keep talking without covering it
-  var q2=best.q;if(best.t==='tailR')root.style.setProperty('--gty',Math.round(Math.min(Math.max(q2.y+q2.h/2-best.T,30),(best.h||H)-30))+'px');
-  else if(best.t){var tx=q2.x+q2.w/2-best.L,lo=best.t==='tailUp'&&phone?118:bx+26;root.style.setProperty('--gtx',Math.round(Math.min(Math.max(tx,lo),(best.w||W)-28))+'px')}
-  if(best.t)root.classList.add(best.t);if(!root.classList.contains('gPlaced'))requestAnimationFrame(function(){if(introOn)root.classList.add('gPlaced')})}
- function unplace(){root.classList.remove('gPlaced','tailUp','tailDown','tailR');root.style.left=root.style.top=root.style.bottom=root.style.width='';root.style.removeProperty('--gtx');root.style.removeProperty('--gty');plKey=''}
- function dots(i,n){dotsEl.innerHTML='';dotsEl.classList.toggle('on',i>=0);for(var k=0;k<n&&i>=0;k++){var d=document.createElement('span');if(k<=i)d.className='on';dotsEl.appendChild(d)}}
- function firstHang(){for(var i=0;i<HANGS.length;i++)if(!HANGS[i].soon)return HANGS[i];return null}
- function toFirst(){var h=firstHang();if(h&&hereHang()!==h&&!(glide&&tgtStop===h.stop))goStop(h.stop,{speed:4.6})}
- function steps(){var s=[],T=TOUCH,R=RV();
-  s.push({t:GL(STICK?'realm.walkp':'realm.walkc',R),ring:function(){return rectOf($('joy'))}});   // (the joystick is only there on phones and tablets)
-  s.push({t:GL(T?'realm.artp':'realm.artc',R),ring:function(){return glide?null:paintRect(firstHang())},demo:toFirst});
-  s.push({t:GL('realm.bar',R),bar:1,ring:function(){return rectOf($('artBar'))},demo:toFirst});
-  s.push({t:GL('realm.ways',R),ring:function(){return['wfm','eyes','mapBtn'].map(function(id){return rectOf($(id))})}});
-  s.push({t:GL('realm.ask',R),ring:function(){return null}});
-  s.push({t:GL('george.toure'),ring:function(){return rectOf($('navAcct'))}});
-  return s}
- function intro(from){if(introOn)return;introOn=true;stopTour();showEnd(true);STEPS=steps();hush();clearTimeout(leaveT);
-  document.body.classList.add('gIntro');dimEl.classList.add('on');root.style.transition='none';root.classList.add('stage','in');present=true;void root.offsetWidth;root.style.transition='';
-  setTimeout(function(){act('peck',700)},700);showStep(from||0)}
- function showStep(i){if(!introOn)return;iStep=i;var n=STEPS.length;ring(null);document.body.classList.remove('gBar');
-  if(i===0){dots(-1,0);say(GL('realm.greet',RV()),[{t:'Teach me the ways',pri:1,go:function(){showStep(1)}},{t:'I’ll find my own way',go:function(){endIntro('alone')}}],true);return}
-  if(i>n){dots(n-1,n);act('hop',500);say(GL('realm.end',RV()),[{t:'Take me on a tour',pri:1,go:function(){endIntro('lead')}},{t:'I’ll explore alone',go:function(){endIntro('alone')}}],true);return}
-  var st=STEPS[i-1];dots(i-1,n);act(i%2?'tilt':'hop',600);document.body.classList.toggle('gBar',!!st.bar);
-  say(st.t,[{t:i===n?'Finish':'Next',pri:1,go:function(){showStep(i+1)}},{t:'Skip the welcome',skip:1,go:function(){endIntro('skip')}}],true);
-  if(st.demo)st.demo();ring(st.ring||null)}
- function endIntro(mode){if(!introOn)return;introOn=false;store('georgeIntro','done');ring(null);document.body.classList.remove('gBar');dimEl.classList.remove('on');hush();dots(-1,0);
-  root.classList.add('fly');setTimeout(function(){root.style.transition='none';unplace();root.classList.remove('stage','fly','in');present=false;void root.offsetWidth;root.style.transition='';document.body.classList.remove('gIntro');
-   setTimeout(function(){enter(function(){
-     if(mode==='lead'){tourFrom()}
-    else{say(GL(mode==='alone'?'george.alone':'george.skip'),[],false);ring(function(){return rectOf($('gBtn'))});setTimeout(function(){if(!introOn)ring(null)},2600)}})},120)},360)}
- function start(){if(started)return;started=true;if(store('georgeAway')==='1'){muted=true;arrive();return}
-  if(/^#art-/.test(location.hash)||store('georgeIntro')==='done'){arrive();return}   // returning visitors and shared links: he waits quietly in his corner
-  setTimeout(function(){store('georgeIntro','done');if(auto||covered()||Math.hypot(me.x-STOPS[0].x,me.z-STOPS[0].z)>14){arrive();return}   // already far off exploring: he waits in his corner
-   intro(0)},reduce?300:1300)}
- function cheer(html){if(muted||introOn||touring)return;say(html,[{t:'Thank you',go:close}],false)}
- /* ---- questions: the visitor types (or speaks) one, the server asks the AI, and he gives the answer ---- */
- function askRow(v){var on=!!v&&!introOn;askEl.hidden=!on;aiEl.hidden=!(on&&aiOn());micEl.hidden=!Voice.hears;if(!on)micOff()}
- function micSet(v){micEl.setAttribute('aria-pressed',v?'true':'false');micEl.classList.toggle('on',!!v);qEl.placeholder=v?'Listening…':'Type your question…'}
- function micOff(){if(Voice.listening()){Voice.hush()}micSet(false)}
- function kOf(id){for(var i=0;i<ART.length;i++)if(ART[i].id===id)return i;return -1}
- function toArt(k){var h=null;HANGS.forEach(function(q){if(!q.soon&&q.k===k&&(!h||SECS[q.sec].kind!=='twist'&&SECS[h.sec].kind==='twist'))h=q});if(!h)return;stopTour();stopAuto();if(Math.abs(h.sec-curSec)<=1)goStop(h.stop);else jumpTo(STOPS[h.stop])}
- /* the buttons under an answer: only things the gallery already offers, and only when the visitor presses one */
- function actBtns(acts){var b=[],T=function(k){return '“'+ART[k].t+'”'};(acts||[]).slice(0,3).forEach(function(a){var k=a.id?kOf(a.id):-1;
-   if(a.k==='go'&&k>=0){var hh=hereHang();if(!hh||hh.k!==k)b.push({t:'Take me to '+T(k),pri:!b.length,go:function(){close();toArt(k)}})}   // (not offered when you are already standing at it)
-   else if(a.k==='details'&&k>=0)b.push({t:'Details of '+T(k),pri:!b.length,go:function(){close();openArt(k)}});
-   else if(a.k==='enquire'&&k>=0)b.push({t:(isSold(ART[k])?'Ask about ':'Enquire about ')+T(k),pri:!b.length,go:function(){close();window.act(k)}});
-   else if(a.k==='tour')b.push({t:'Take me on a tour',pri:!b.length,go:tourFrom});
-   else if(a.k==='map')b.push({t:'Open the map',pri:!b.length,go:function(){close();openMap()}});
-   else if(a.k==='prints')b.push({t:PRINTS.length?'See the prints':'Ask Pam about prints',pri:!b.length,go:function(){close();if(PRINTS.length)openPrints();else window.openMsg()}});
-   else if(a.k==='commission')b.push({t:'Commission a painting',pri:!b.length,go:function(){close();openPage('commission')}});
-   else if(a.k==='buying')b.push({t:'Delivery & returns',pri:!b.length,go:function(){close();openPage('buying')}});
-   else if(a.k==='members')b.push({t:'Join or sign in',pri:!b.length,go:function(){close();window.openAcct()}});
-   else if(a.k==='welcome')b.push({t:'Teach me the controls',pri:!b.length,go:function(){intro(1)}});
-   else if(a.k==='press')b.push({t:'For galleries & press',pri:!b.length,go:function(){close();openPage('press')}});
-   else if(a.k==='contact')b.push({t:'Ask Pam',pri:!b.length,go:function(){close();window.openMsg()}})});return b}
- function ask(q){q=String(q||'').replace(/\s+/g,' ').trim().slice(0,300);if(!q||asking)return;stopTour();stopAuto();qEl.value='';micOff();if(!aiOn()){prepared(q);return}asking=true;
-  var hh=hereHang(),S=SECS[curSec],body={a:'ask',q:q,hist:hist.slice(-8),at:hh&&ART[hh.k]?ART[hh.k].id:'',room:S?S.name:''};
-  say('<span class="gThink">'+GL('george.think')+'</span>',[],true,null,{ask:1,quiet:1,busy:1});var my=askN;
-  api(body).then(function(j){asking=false;if(my!==askN)return;   // he was sent away, or asked something else, while he thought
-   if(!j||j.error||!j.text){say(j&&j.error&&(j._s===429||j._s===503)?esc(j.error):GL('george.askfail'),[{t:'Ask Pam',pri:1,go:function(){close();window.openMsg()}},{t:'OK',go:close}],true,null,{ask:1});return}
-   hist.push({r:'u',t:q},{r:'a',t:String(j.text).slice(0,700)});if(hist.length>12)hist=hist.slice(-12);
-   say(esc(String(j.text)).replace(/\n+/g,'<br>'),actBtns(j.acts),true,null,{ask:1})})}
- askEl.addEventListener('submit',function(e){e.preventDefault();ask(qEl.value)});
- micEl.addEventListener('click',function(){if(Voice.listening()){micOff();return}clearTimeout(hideT);
-  micSet(Voice.listen({text:function(t){qEl.value=t},done:function(t){micSet(false);if(t)ask(t)},err:function(k){micSet(false);if(k==='not-allowed'||k==='service-not-allowed')say(GL('george.nomic'),[],true,null,{ask:1,quiet:1})}}))});
- $('gAiPam').addEventListener('click',function(){close();window.openMsg()});
- function vShow(){vEl.hidden=!Voice.ok;vEl.setAttribute('aria-pressed',Voice.on()?'true':'false');vEl.classList.toggle('off',!Voice.on())}
- vEl.addEventListener('click',function(){Voice.set(!Voice.on());vShow();if(Voice.on()&&lastSaid&&bub.classList.contains('on'))Voice.say(lastSaid)});vShow();
- /* T (or his tab): call him over, ready for a question */
- function talk(){if(introOn)return;stopTour();muted=false;menu();setTimeout(function(){try{qEl.focus({preventScroll:true})}catch(e){}},reduce?60:820)}
- /* Enter or Space during the welcome = its main button */
- function next(){if(!introOn)return false;var b=opts.querySelector('.pri');if(!b)return false;b.click();return true}
- return{start:start,stopTour:stopTour,intro:intro,cheer:cheer,talk:talk,next:next,ask:ask,touring:function(){return touring},introOn:function(){return introOn}}})();window.__G=George;
+/* ---------- the short guide: on a first visit, just after Begin, a small card in the world's dark glass shows how to walk round
+   and how to open a painting. It is shown once per device ('pgHelp'), never for a shared link to a painting, and not when the
+   visitor is already busy (Walk for me, the Map, a painting's window). Its button, or Escape, puts it away.
+   (King George the pigeon, who used to welcome visitors and teach the controls, was removed in December 2026.
+   His tour is covered by Walk for me, the Map and previous / next.) ---------- */
+var helpD=$('helpD');
+try{['georgeIntro','georgeAway','georgeVoice'].forEach(function(k){localStorage.removeItem(k)})}catch(e){}   // what King George used to keep on visitors' devices
+function helpShow(){var seen=null;try{seen=localStorage.getItem('pgHelp')}catch(e){}if(seen==='1'||/^#art-/.test(location.hash))return;
+ setTimeout(function(){if(auto||covered())return;try{localStorage.setItem('pgHelp','1')}catch(e){}
+  var L=STICK?['Push the <b>joystick</b> to walk, or <b>tap the floor</b> where you want to stand','<b>Drag</b> anywhere to look around','Walk past a painting and the view turns to it. <b>Tap</b> it for its details and price','<b>Walk for me</b>, the <b>Map</b> and the arrows at the foot of the screen take you anywhere']
+   :['<b>W</b> and <b>S</b> (or the <b>up and down arrows</b>) walk forward and back; <b>A</b> and <b>D</b> (or <b>left and right</b>) turn','Hold <b>Shift</b> to hurry, <b>drag</b> to look around, or <b>click the floor</b> to walk there','Walk past a painting and the view turns to it. <b>E</b> opens it, with its price; <b>Z</b> shows its close-up','<b>Walk for me</b>, the <b>Map</b> and the arrows at the foot of the screen take you anywhere'];
+  $('helpL').innerHTML=L.map(function(t){return'<li>'+t+'</li>'}).join('');helpD.showModal();try{$('helpX').focus({preventScroll:true})}catch(e){}},reduce?300:1300)}
+$('helpX').addEventListener('click',function(){helpD.close()});
+helpD.addEventListener('close',function(){try{canvas.focus({preventScroll:true})}catch(e){}});
 
 /* ---------- the map: the whole walk on one card; tap a place to go there ---------- */
 var mapD=$('mapD');
@@ -4338,7 +3931,7 @@ function buildMap(){var box=$('mapBox'),W=300,H=Math.max(SECS.length*50+40,Math.
  function sAt(y){return S0+(H-pad-y)/(H-2*pad)*(S1-S0)}
  SECS.forEach(function(S){var s=sAt(ys[S.i]),b=el('button','mpb'+(S.i===curSec?' here':''));b.type='button';b.style.left=X(s)+'px';b.style.top=ys[S.i]+'px';
   b.appendChild(el('span','dot'));var lb=el('span','lb');lb.appendChild(el('b',null,S.kind==='court'?'Start':S.name));if(S.title)lb.appendChild(el('small',null,S.title));if(S.i===curSec)lb.appendChild(el('em',null,'you are here'));b.appendChild(lb);
-  b.addEventListener('click',function(){mapD.close();stopAuto();if(window.__G)window.__G.stopTour();var st=STOPS[entryStop(S.i)];jumpTo(st)});box.appendChild(b)});
+  b.addEventListener('click',function(){mapD.close();stopAuto();var st=STOPS[entryStop(S.i)];jumpTo(st)});box.appendChild(b)});
  var you=el('span','you');you.style.left=X(-me.z)+'px';you.style.top=Y(clamp(-me.z,S0,S1))+'px';box.appendChild(you)}
 function openMap(){if(!started||mapD.open)return;userTook();buildMap();mapD.showModal();var h=mapD.querySelector('.mpb.here');if(h)h.focus()}
 $('mapBtn').addEventListener('click',openMap);$('mapX').addEventListener('click',function(){mapD.close()});
@@ -4361,15 +3954,14 @@ function planEyes(){var T=canvasTex(eyeCanvas()),saved=0;try{saved=+sessionStora
 function eyeCount(){var e=$('eyes');if(!e)return;e.hidden=!EYES.length;e.querySelector('b').textContent=eyesFound+' / '+EYES.length;e.setAttribute('aria-label','Hidden eyes found: '+eyesFound+' of '+EYES.length);e.title='Little eyes are hidden around the gallery. Tap one when you spot it.'}
 function eyeFound(E){if(E.found)return;E.found=true;eyesFound++;E.m.uniforms.uCol.value=c3('#ffd76a');E.m.uniforms.uGlow.value=5;setTimeout(function(){E.m.uniforms.uGlow.value=2.4;dirty=3},900);eyeCount();dirty=3;
  var bits=0;EYES.forEach(function(q){if(q.found)bits|=1<<q.i});try{sessionStorage.setItem('pgEyes',String(bits))}catch(e){}
- var e=$('eyes');e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');
- if(eyesFound===EYES.length)George.cheer(GL('george.eyes',{n:String(EYES.length)}))}
+ var e=$('eyes');e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');}
 function eyeAt(cx,cy){rayAt(cx,cy);var best=null,bt=16;EYES.forEach(function(E){if(Math.abs(E.sec-curSec)>1)return;_p.copy(E.c).sub(_o);var t=_p.dot(_d);if(t<=0||t>=bt)return;if(_p.lengthSq()-t*t<E.r*E.r){bt=t;best=E}});return best}
 
 /* ---------- the entrance: the gallery's name over the world, and Begin ---------- */
 var titleEl=$('title');
 function begin(quiet){if(started)return;started=true;document.documentElement.classList.add('in');titleEl.setAttribute('aria-hidden','true');$('begin').tabIndex=-1;canvas.style.cursor='grab';lastIn=performance.now();
- if(!quiet){goTo(STOPS[0],{dur:reduce?0:2.6});George.start()}else George.start()}
-$('begin').addEventListener('click',function(){Voice.prime();begin(false);try{canvas.focus({preventScroll:true})}catch(e){}});
+ if(!quiet){goTo(STOPS[0],{dur:reduce?0:2.6});helpShow()}}
+$('begin').addEventListener('click',function(){begin(false);try{canvas.focus({preventScroll:true})}catch(e){}});
 $('beginHow').textContent=STICK?'Push the joystick to walk · drag to look · tap a painting to inspect it · or choose “Walk for me”':'W A S D or the arrow keys to walk · Shift to hurry · drag to look · E to inspect a painting · or choose “Walk for me”';
 /* a shared link to one painting: step straight to it */
 window.goArt=function(k){var h=null;HANGS.forEach(function(q){if(!q.soon&&q.k===k&&(!h||SECS[q.sec].kind!=='twist'&&SECS[h.sec].kind==='twist'))h=q});if(!h)return false;begin(true);jumpTo(STOPS[h.stop]);return true};

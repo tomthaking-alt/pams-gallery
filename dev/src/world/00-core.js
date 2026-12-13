@@ -14,8 +14,8 @@
      10-frames.js Pam's vintage frames (wall view)  40-build.js   the rooms themselves
      20-path.js   the path, bending and twisting    50-render.js  drawing: materials, glow, the sky, hanging
      60-walk.js   walking, looking, keys            62-stick.js   the joystick
-     64-show.js   the showcase (cut-scene)          66-voice.js   King George's voice; the microphone
-     70-ui.js     price bar, King George, map, eyes 90-start.js   start-up
+     64-show.js   the showcase (cut-scene)          70-ui.js      price bar, short guide, map, eyes
+     90-start.js  start-up
    ==================================================================================================================== */
 var THREE=window.THREE;if(!THREE){fallback();return}
 var canvas=$('gl'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;

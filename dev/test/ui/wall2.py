@@ -12,7 +12,7 @@ def ready(pg):
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream'])
     for label,kw in [('desktop',dict(viewport={'width':1200,'height':800})),('phone',dict(viewport={'width':390,'height':844},is_mobile=True,has_touch=True))]:
-        ctx=b.new_context(permissions=['camera'],**kw);ctx.add_init_script("try{localStorage.setItem('georgeIntro','done');localStorage.setItem('georgeAway','1');localStorage.setItem('pgFilm','1')}catch(e){}")
+        ctx=b.new_context(permissions=['camera'],**kw);ctx.add_init_script("try{localStorage.setItem('pgHelp','1');localStorage.setItem('pgFilm','1')}catch(e){}")
         pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
         pg.goto('http://localhost:8794/lab/dbg.html?q=low',wait_until='commit');ready(pg);pg.evaluate("window.__freeze=true")
         k=pg.evaluate("ART.findIndex(function(a){return a.id==='p7'})")
@@ -39,7 +39,7 @@ with sync_playwright() as p:
         print(label,'chooser -> camera:',pg.evaluate("[wallEl.dataset.mode,!!$('wallV').srcObject,!$('wallArt').hidden].join(' / ')"))
         pg.evaluate("wallClose()");print(label,'errors',errs[:3]);ctx.close()
     ctx=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
-    ctx.add_init_script("try{localStorage.setItem('georgeIntro','done');localStorage.setItem('georgeAway','1');localStorage.setItem('pgFilm','1')}catch(e){};if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=function(){return Promise.reject(Object.assign(new Error('denied'),{name:'NotAllowedError'}))}")
+    ctx.add_init_script("try{localStorage.setItem('pgHelp','1');localStorage.setItem('pgFilm','1')}catch(e){};if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=function(){return Promise.reject(Object.assign(new Error('denied'),{name:'NotAllowedError'}))}")
     pg=ctx.new_page();pg.goto('http://localhost:8794/lab/dbg.html?q=low',wait_until='commit');ready(pg);pg.evaluate("window.__freeze=true")
     k=pg.evaluate("ART.findIndex(function(a){return a.id==='p7'})");pg.evaluate("openArt(%d)"%k);time.sleep(.4);pg.evaluate("$('arBtn').click()");time.sleep(.4)
     pg.evaluate("[].find.call(document.querySelectorAll('#wallMsg button'),function(b){return /camera/.test(b.textContent)}).click()");time.sleep(1)

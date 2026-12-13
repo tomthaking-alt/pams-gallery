@@ -12,7 +12,7 @@ def ready(pg):
         time.sleep(.5)
 def page(b,tok,w=1100,h=800):
     ctx=b.new_context(viewport={'width':w,'height':h})
-    ctx.add_init_script("try{localStorage.setItem('georgeIntro','done');localStorage.setItem('georgeAway','1');"+("localStorage.setItem('pgTok','%s');"%tok if tok else "")+"}catch(e){}")
+    ctx.add_init_script("try{localStorage.setItem('pgHelp','1');"+("localStorage.setItem('pgTok','%s');"%tok if tok else "")+"}catch(e){}")
     pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('http://localhost:8794/lab/dbg.html?q=low',wait_until='commit');ready(pg);pg.evaluate("window.__freeze=true");return ctx,pg,errs
 with sync_playwright() as p:

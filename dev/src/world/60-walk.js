@@ -79,12 +79,12 @@ function planStep(dir){var h=hereHang(),i;if(glide&&tgtStop!=null)i=tgtStop+dir;
  else{i=-1;var bz=dir>0?-1e9:1e9;STOPS.forEach(function(s,j){if(dir>0?(s.z<me.z-.6&&s.z>bz):(s.z>me.z+.6&&s.z<bz)){bz=s.z;i=j}});if(i<0)return null}
  return i<0||i>=STOPS.length?null:i}
 function goStop(i,o){if(i==null||!STOPS[i])return;tgtStop=i;var s=STOPS[i];goTo(s,{then:function(){tgtStop=null;if(o&&o.then)o.then()},speed:o&&o.speed})}
-function step(dir){if(window.__G)window.__G.stopTour();stopAuto();var i=planStep(dir);if(i!=null)goStop(i)}
+function step(dir){stopAuto();var i=planStep(dir);if(i!=null)goStop(i)}
 
 /* ---------- hands on: mouse, touch, keys, wheel ---------- */
 var drag=null;
 function touched(){lastIn=performance.now();dirty=Math.max(dirty,2)}
-function userTook(){if(window.__G)window.__G.stopTour();stopAuto();if(glide)stopGlide();tgtStop=null;turnBack=null}
+function userTook(){stopAuto();if(glide)stopGlide();tgtStop=null;turnBack=null}
 canvas.style.touchAction='none';
 canvas.addEventListener('pointerdown',function(e){if(e.button>0||!started)return;touched();try{canvas.setPointerCapture(e.pointerId)}catch(_){}
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now(),moved:false,touch:e.pointerType!=='mouse'}});
@@ -119,16 +119,15 @@ addEventListener('keydown',function(e){if(!started||covered()||typing(e)||e.meta
  else if(e.key==='m'||e.key==='M'){e.preventDefault();openMap()}
  else if(e.key==='e'||e.key==='E'){e.preventDefault();inspect()}
  else if(e.key==='z'||e.key==='Z'){var kz=hereArt();if(kz!=null){e.preventDefault();openZoom(kz,null)}}
- else if(e.key==='t'||e.key==='T'){if(window.__G){e.preventDefault();window.__G.talk()}}
  else if(e.key==='Escape'){if(show&&!showLocked())showEnd();else if(document.body.classList.contains('enqOn'))$('enqX').click()}
- else if(e.key==='Enter'||e.key===' '){if(window.__G&&window.__G.next()){e.preventDefault();return}var k=hereArt();if(k!=null){e.preventDefault();openArt(k)}}});
+ else if(e.key==='Enter'||e.key===' '){var k=hereArt();if(k!=null){e.preventDefault();openArt(k)}}});
 addEventListener('keyup',function(e){delete keys[e.code];if(show)delete show.held[e.code]});addEventListener('blur',function(){keys={};if(show)show.held={}});
 
 /* ---------- walk for me: the gallery walks you from painting to painting, pausing at each ---------- */
 var auto=null;
 function autoBtn(){var b=$('wfm');if(b){b.setAttribute('aria-pressed',auto?'true':'false');b.querySelector('.tx').textContent=auto?'Stop the walk':'Walk for me'}}
 function stopAuto(){if(!auto)return;clearTimeout(auto.t);auto=null;autoBtn()}
-function startAuto(){if(window.__G)window.__G.stopTour();stopAuto();auto={t:0};autoBtn();
+function startAuto(){stopAuto();auto={t:0};autoBtn();
  (function next(){if(!auto)return;var i=planStep(1);if(i==null){stopAuto();return}var s=STOPS[i];
   goStop(i,{speed:3.3,then:function(){if(!auto)return;auto.t=setTimeout(next,s.art!=null?(reduce?7000:4800):s.end?0:1100);if(s.end)stopAuto()}})})()}
 

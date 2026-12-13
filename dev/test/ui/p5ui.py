@@ -22,7 +22,7 @@ AUDIT="""(function(){var out={};function vis(e){var r=e.getBoundingClientRect(),
 with sync_playwright() as p:
     b=p.chromium.launch(args=GL)
     # first visit and a return visit: how long the opening takes
-    ctx=b.new_context(viewport={'width':1100,'height':760});ctx.add_init_script("try{localStorage.setItem('georgeIntro','done');localStorage.setItem('georgeAway','1')}catch(e){}")
+    ctx=b.new_context(viewport={'width':1100,'height':760});ctx.add_init_script("try{localStorage.setItem('pgHelp','1')}catch(e){}")
     pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(URL,wait_until='commit');time.sleep(1.2)
     print('loading text',pg.evaluate("document.querySelector('#loading .lmsg').textContent"),'| progressbar',pg.evaluate("document.getElementById('ldpb').getAttribute('aria-valuenow')"))
@@ -37,7 +37,7 @@ with sync_playwright() as p:
     print('errors',errs[:3]);ctx.close()
     # the wall, on a phone with the camera refused
     ctx=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,permissions=[])
-    ctx.add_init_script("try{localStorage.setItem('georgeIntro','done');localStorage.setItem('georgeAway','1');localStorage.setItem('pgFilm','1')}catch(e){};if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=function(){return Promise.reject(Object.assign(new Error('denied'),{name:'NotAllowedError'}))}")
+    ctx.add_init_script("try{localStorage.setItem('pgHelp','1');localStorage.setItem('pgFilm','1')}catch(e){};if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=function(){return Promise.reject(Object.assign(new Error('denied'),{name:'NotAllowedError'}))}")
     pg=ctx.new_page();pg.goto(URL,wait_until='commit');wait_loaded(pg);pg.evaluate("window.__freeze=true")
     pg.evaluate("wallCam(1)");time.sleep(1)
     print('wall message:',pg.evaluate("$('wallMsg').innerText.replace(/\\n+/g,' | ')"))

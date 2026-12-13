@@ -1,14 +1,13 @@
 """The walk-around world, tested in a real (headless) browser on a computer-sized and a phone-sized screen.
 usage: python3 dev/test/ui/world.py            (needs the local site running: see CLAUDE.md, 'Build, test, publish')
-It checks: the world opens and Begin starts it; King George's welcome to the realm; walking with the keys (and, on the phone,
+It checks: the world opens and Begin starts it; the short guide a first-time visitor gets (and that King George is gone);
+walking with the keys (and, on the phone,
 the joystick, which computers do not show), dragging to look, clicking the floor (and that the mouse wheel no longer walks);
 that the walk is the collections only, the first in the Twisting Hall, each painting hung once; the Map; Walk for me; next and previous; the
 price bar and a painting's details (E opens them); that paintings hang without frames; the showcase when you walk past a
-painting (and that visitors who ask for less motion are never taken over); that calling King George offers just a question
-box and a tour, his voice button, and his answers (his prepared ones when the server has no AI key; start the local site with
-the pretend AI, dev/test/mockai.js, to check an AI answer instead); the Enquiries card on the balcony (the world's dark look,
+painting (and that visitors who ask for less motion are never taken over); the Enquiries card on the balcony (the world's dark look,
 its close button and the button that brings it back); 'View on your wall' still builds a 3D frame; a shared link walks to its painting; and a
-browser without 3D graphics gets the simple list of works instead.
+browser without 3D graphics gets the simple list of works instead. Also that the site no longer asks for the microphone.
 Screenshots go to dev/out/shots/world_*.png. It takes a few minutes: the browser draws the 3D without a graphics card."""
 import os, sys, time, json
 from playwright.sync_api import sync_playwright
@@ -66,19 +65,17 @@ def run(b, phone):
     check(T + ': Begin starts the walk', s['started'] and abs(s['z'] + 6) < .2, s)
     check(T + ': the room bubble at the foot of the screen wears the world’s dark look', pg.evaluate("(function(){var w=document.getElementById('walk'),c=getComputedStyle(w),n=getComputedStyle(document.getElementById('now')),m=/rgba?\\((\\d+), ?(\\d+), ?(\\d+)/.exec(n.color);return c.display!=='none'&&/gradient/.test(c.backgroundImage)&&m&&+m[1]>200&&+m[3]>200})()"),
           pg.evaluate("getComputedStyle(document.getElementById('now')).color+' '+getComputedStyle(document.getElementById('walk')).backgroundImage.slice(0,40)"))
-    check(T + ': King George welcomes a first-time visitor to the realm', wait_for(pg, "document.getElementById('gBub').classList.contains('on')&&/Greetings, traveller/.test(document.getElementById('gTxt').textContent)&&document.body.classList.contains('gIntro')", 12),
-          pg.evaluate("document.getElementById('gTxt').textContent"))
+    check(T + ': a first-time visitor gets the short guide to walking round, in the world’s dark glass', wait_for(pg, "document.getElementById('helpD').open", 12)
+          and pg.evaluate("/gradient/.test(getComputedStyle(document.getElementById('helpD')).backgroundImage)&&document.activeElement===document.getElementById('helpX')"))
     pg.screenshot(path=SH + 'world_%s_welcome.png' % T)
-    pg.evaluate("document.querySelector('#gOpts .pri').click()"); time.sleep(1.2)
+    guide = pg.evaluate("document.getElementById('helpL').textContent")
     if phone:
-        check(T + ': his first lesson is how to walk, and he points at the joystick', pg.evaluate("/joystick/.test(document.getElementById('gTxt').textContent)&&!!document.querySelector('#gRing.on,.gRingX.on')"),
-              pg.evaluate("document.getElementById('gTxt').textContent"))
+        check(T + ': the guide teaches the joystick, tapping the floor and tapping a painting', 'joystick' in guide and 'tap the floor' in guide and 'Tap' in guide, guide)
     else:
-        check(T + ': his first lesson is how to walk with the keys (no joystick on a computer)', pg.evaluate("/W A S D/.test(document.getElementById('gTxt').textContent)&&!/joystick/i.test(document.getElementById('gTxt').textContent)"),
-              pg.evaluate("document.getElementById('gTxt').textContent"))
-    check(T + ': the question box is not offered during the welcome', pg.evaluate("document.getElementById('gAsk').hidden"))
-    pg.evaluate("document.getElementById('gX').click()"); time.sleep(1.5)
-    pg.evaluate("document.getElementById('gX').click()"); wait_for(pg, "!document.getElementById('gBub').classList.contains('on')&&!document.body.classList.contains('gIntro')", 10)   # (and his parting word)
+        check(T + ': the guide teaches the keys (no joystick on a computer)', 'W' in guide and 'A' in guide and 'E' in guide and 'joystick' not in guide, guide)
+    check(T + ': King George is gone: no pigeon, no tab, no speech bubble, no question box', pg.evaluate("!document.getElementById('george')&&!document.getElementById('gTab')&&!document.getElementById('gBub')&&!document.getElementById('gAsk')&&!window.__G"))
+    pg.click('#helpX'); time.sleep(.4)
+    check(T + ': the guide puts itself away, and is not shown again on this device', pg.evaluate("!document.getElementById('helpD').open&&localStorage.getItem('pgHelp')==='1'"))
     pg.evaluate('__world.set({x:0,z:-6,yaw:0,pitch:0})'); z0 = -6
     push = """(function(){var j=document.getElementById('joy'),r=j.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,ev=function(t,dy){j.dispatchEvent(new PointerEvent(t,{pointerId:41,clientX:x,clientY:y+dy,bubbles:true,button:0,pointerType:'touch'}))};
       ev('pointerdown',0);ev('pointermove',-r.height*.33);window.__joyUp=function(){ev('pointerup',-r.height*.33)}})()"""
@@ -157,33 +154,10 @@ def run(b, phone):
         pg.keyboard.press('e'); time.sleep(.6)
         check(T + ': E opens the details of the painting you are at', pg.evaluate("document.getElementById('dlg').open&&document.getElementById('dt').textContent===ART[%d].t" % k))
     pg.evaluate("if($('dlg').open)$('dlg').close()")
-    check(T + ': King George stays in his corner (the pigeon himself, no tab in his place)', pg.evaluate("(function(){var g=document.getElementById('george'),r=document.getElementById('gBtn').getBoundingClientRect();return g.classList.contains('in')&&r.width>40&&r.top>=0&&r.bottom<=innerHeight+2&&r.left>=0&&getComputedStyle(document.getElementById('gTab')).display==='none'})()"))
-    pg.evaluate("document.getElementById('gBtn').click()"); time.sleep(1)
-    opts = pg.evaluate("[].map.call(document.querySelectorAll('#gOpts button'),function(b){return b.textContent}).join(' / ')")
-    check(T + ': calling King George offers just a question box and a tour', opts == 'Take me on a tour / No, thank you' and pg.evaluate("!document.getElementById('gAsk').hidden&&getComputedStyle(document.getElementById('gQ')).display!=='none'"), opts)
-    if pg.evaluate("!!(window.speechSynthesis&&window.SpeechSynthesisUtterance)"):
-        pg.evaluate("document.getElementById('gVoice').click()"); time.sleep(.2)
-        check(T + ': his voice can be switched off, and the choice is remembered', pg.evaluate("document.getElementById('gVoice').getAttribute('aria-pressed')==='false'&&localStorage.getItem('georgeVoice')==='0'"))
-    ai = pg.evaluate("!!(window.CFG&&CFG.ai)")
-    ask = lambda q: pg.evaluate("document.getElementById('gQ').value=%s;document.getElementById('gSend').click()" % json.dumps(q))
-    said = lambda: pg.evaluate("document.getElementById('gTxt').textContent+' || '+[].map.call(document.querySelectorAll('#gOpts button'),function(b){return b.textContent}).join(' / ')")
-    if not ai:
-        check(T + ': no AI key on the server: no small print about AI', pg.evaluate("document.getElementById('gAi').hidden"))
-        ask('How do I buy a painting, and what does delivery cost?'); time.sleep(1.2)
-        check(T + ': …a question about buying gets his prepared answer', 'Enquire to buy' in said() and 'Delivery & returns' in said() and pg.evaluate("!document.getElementById('gAsk').hidden"), said())
-        ask('Can Pam paint something for me?'); time.sleep(1.2)
-        check(T + ': …and one about commissions gets that answer', 'commissions' in said() and 'Commission a painting' in said(), said())
-        ask('What is the airspeed of an unladen swallow?'); time.sleep(1.2)
-        check(T + ': …and anything he has no answer for is passed to Pam', 'Pam will know' in said() and 'Ask Pam' in said(), said())
-        pg.screenshot(path=SH + 'world_%s_question.png' % T)
-    else:
-        check(T + ': with an AI key: the question box is offered, with its small print', pg.evaluate("!document.getElementById('gAsk').hidden&&/written by an AI/.test(document.getElementById('gAi').textContent)"))
-        pg.evaluate("document.getElementById('gQ').value='What is this painting?';document.getElementById('gSend').click()")
-        check(T + ': a question gets an answer, with buttons for what it suggests', wait_for(pg, "/pretend answer/.test(document.getElementById('gTxt').textContent)&&document.querySelectorAll('#gOpts button').length>0", 20),
-              pg.evaluate("document.getElementById('gTxt').textContent"))
-        pg.screenshot(path=SH + 'world_%s_answer.png' % T)
+    pg.evaluate("document.getElementById('gl').focus()"); pg.keyboard.press('t'); time.sleep(.4)
+    check(T + ': T no longer calls anyone (nothing opens)', pg.evaluate("!document.querySelector('dialog[open]')"))
     # the Enquiries card on the balcony: in the world's dark look, and it can be closed and brought back
-    pg.evaluate("document.getElementById('gX').click();__world.go(__world.STOPS.length-1)"); time.sleep(1.5)
+    pg.evaluate("__world.go(__world.STOPS.length-1)"); time.sleep(1.5)
     check(T + ': on the balcony the Enquiries card appears, in the world’s dark look', pg.evaluate("(function(){var p=document.getElementById('enqPanel'),c=getComputedStyle(p),m=/rgba?\\((\\d+), ?(\\d+), ?(\\d+)/.exec(c.color);return document.body.classList.contains('enqOn')&&c.visibility==='visible'&&m&&+m[1]>200&&+m[3]>200&&/gradient/.test(c.backgroundImage)})()"),
           pg.evaluate("getComputedStyle(document.getElementById('enqPanel')).color"))
     pg.screenshot(path=SH + 'world_%s_enquiries.png' % T)
@@ -199,13 +173,15 @@ with sync_playwright() as p:
     b = p.chromium.launch(args=GL)
     run(b, False)
     run(b, True)
+    pol = [h['value'] for r in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'vercel.json'))).get('headers', []) for h in r.get('headers', []) if h.get('key', '').lower() == 'permissions-policy']
+    check('the site no longer asks for the microphone (the camera is still allowed for View on your wall)', pol and all('microphone=()' in v and 'camera=(self)' in v for v in pol), pol)
     # a shared link to one painting walks straight to it
     pg, errs = open_page(b, False, '#art-p9')
     ok = wait_for(pg, "!!window.__world&&__world.state().started", 120); time.sleep(2)
     check('shared link: goes to its painting', ok and state(pg)['at'] == pg.evaluate("ART.findIndex(function(a){return a.id==='p9'})"), state(pg) if ok else '')
     pg.context.close()
     # the hall really does twist when motion is allowed (and stays level for visitors who ask for less motion)
-    pg, errs = open_page(b, False, init="try{localStorage.setItem('pgFilm','1');localStorage.setItem('georgeIntro','done')}catch(e){}", reduced=False)
+    pg, errs = open_page(b, False, init="try{localStorage.setItem('pgFilm','1');localStorage.setItem('pgHelp','1')}catch(e){}", reduced=False)
     wait_for(pg, "!!window.__world&&document.documentElement.classList.contains('ready')")
     check('the Twisting Hall turns a whole turn', pg.evaluate("__world.twist()>6.2"))
     # the showcase: walk past a painting and the camera turns to it, holds, and lets go on a fresh press of a walking key
@@ -229,7 +205,7 @@ with sync_playwright() as p:
     check('…and walking past the same painting again showcases it again', again, state(pg))
     check('no errors on the page (showcase)', not errs, errs[:3])
     pg.context.close()
-    pg, errs = open_page(b, False, init="try{localStorage.setItem('pgFilm','1');localStorage.setItem('georgeIntro','done')}catch(e){}")
+    pg, errs = open_page(b, False, init="try{localStorage.setItem('pgFilm','1');localStorage.setItem('pgHelp','1')}catch(e){}")
     wait_for(pg, "!!window.__world&&document.documentElement.classList.contains('ready')")
     check('reduced motion: the hall stays level', pg.evaluate("__world.twist()===0"))
     pg.evaluate("__world.begin(true)"); time.sleep(.5)

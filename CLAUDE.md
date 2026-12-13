@@ -1,9 +1,8 @@
 # Pam's Gallery — itsamepameo.com
 
 Pam is an artist; this repo is her portfolio and shop: a walk-around 3D world in the surreal spirit of her paintings (a hall
-that twists like a corkscrew, glossy mirror floors, a room made of sky), in the manner of pamsaviary.com, with King George the
-pigeon as guide: he welcomes visitors to the realm of "Pameo" in a spoken voice, teaches the controls, and (once Pam adds an AI
-key) answers their questions.
+that twists like a corkscrew, glossy mirror floors, a room made of sky), in the manner of pamsaviary.com. (King George, the pigeon guide who
+used to welcome visitors, was removed in December 2026: see "Things to keep true".)
 It's her "dream job" site, so polish matters. She is not a developer: explain things in plain English,
 give a time estimate before longer jobs, and send a short progress report when each piece goes live.
 
@@ -21,8 +20,8 @@ give a time estimate before longer jobs, and send a short progress report when e
     painting hangs (from Pam's catalogue, so it grows by itself), `40-build.js` draws the rooms on a straight "ribbon",
     `20-path.js` bends and twists the ribbon on to the real path, `50-render.js` draws it (three.js) and hangs the paintings,
     `60-walk.js` is walking, looking and the keys, `62-stick.js` the joystick, `64-show.js` the showcase (the cut-scene when you
-    walk past a painting), `66-voice.js` King George's voice and the microphone, `70-ui.js` the price bar, King George (welcome,
-    tours, questions), the map and the hidden eyes, `90-start.js` start-up. Edit these. These files are mostly long one-line
+    walk past a painting), `70-ui.js` the price bar, the short guide shown on a first visit, the map and the hidden eyes,
+    `90-start.js` start-up. Edit these. These files are mostly long one-line
     functions: never add a `//` comment in the middle of a line (it swallows the rest of the line), only at its very end.
   - `dev/api/app.src.js`: the server (catalogue, enquiries, bids, accounts, emails, analytics, painting pages). Edit this.
   - `dev/api/pages.reference.js`: an older standalone copy of the page-rendering code, for reference only (already merged into app.src.js).
@@ -43,7 +42,6 @@ python3 dev/test/mockredis.py 8793 &               # pretend Upstash database (i
 node dev/test/devserver.js &                       # local site on http://localhost:8794 (same rewrites as vercel.json)
 node dev/test/api3.js && node dev/test/demo.js     # once per fresh database: test accounts + demo catalogue
 node dev/test/sec5.js; node dev/test/p3api.js; node dev/test/p4api.js; node dev/test/p3mail.js; node dev/test/antest.js
-node dev/test/george.js                            # King George's questions, against a pretend AI (no key, no cost)
 node dev/test/path.js                              # the winding and twisting halls stay straight where paintings hang (no browser, seconds)
 python3 dev/test/ui/world.py                       # the world itself, on a computer-sized and a phone-sized screen (a few minutes)
 git add -A && git commit -m "…" && git push        # Vercel publishes main automatically
@@ -56,10 +54,6 @@ git add -A && git commit -m "…" && git push        # Vercel publishes main aut
 - In the test copy (`/lab/dbg.html`) and on the live site, `window.__world` helps with checks: `state()` (where you are, and
   `show`/`cine`/`fov` for the showcase), `go(stop)`, `set({x,z,yaw,pitch})`, `draw()`, `info()`, `joy`. `?q=low` / `?q=high` fix
   the graphics quality; `?debug` reports shader errors.
-- To try King George's questions on your own computer: `node dev/test/mockai.js &` (a pretend AI), then start the local site as
-  `ANTHROPIC_API_KEY=test GEORGE_TEST_URL=http://127.0.0.1:8795/v1/messages node dev/test/devserver.js &`. `world.py` then
-  checks an AI answer; without them it checks his prepared answers instead. (`GEORGE_TEST_URL` is
-  only honoured for an address on the same computer.)
 - The share card and watermarks use the fonts Lora Italic and Inter. Their paths are hard-coded in `dev/build/sharecard.py`
   and `dev/build/wmlib.py` (Linux paths). Point them at local copies if those steps fail.
 - Test logins (pretend database only): owner `pts98@hotmail.co.uk` / `testpass123`; member `bob@example.com` / `bobpass123`.
@@ -74,9 +68,8 @@ git add -A && git commit -m "…" && git push        # Vercel publishes main aut
 - `RESEND_API_KEY`, `MAIL_FROM`: email. **Not set yet.** Until it is, the site sends no buyer confirmations,
   sign-up confirmations or members' "new work" emails, and enquiries appear only in the dashboard.
 - `STRIPE_SECRET_KEY`: card payment links (not set yet). `GOOGLE_CLIENT_ID`: Google sign-in. `SESSION_SECRET`: optional.
-- `ANTHROPIC_API_KEY`: King George's AI answers to visitors' questions. **Not set yet.** Until it is, his question box
-  gives his prepared answers instead (see "Things to keep true"). Optional: `GEORGE_DAILY_MAX` (most questions answered in a day,
-  all visitors together; 400 unless set) and `GEORGE_MODEL` (which Claude model answers; `claude-haiku-5-5` unless set).
+- `ANTHROPIC_API_KEY`, `GEORGE_DAILY_MAX`, `GEORGE_MODEL`: no longer used (they were for King George's questions). If they were ever
+  added in Vercel, Pam can delete them.
 - Never put keys, passwords or tokens in the code or in chat. Pam enters them in Vercel herself.
 
 ## Things to keep true
@@ -96,7 +89,7 @@ git add -A && git commit -m "…" && git push        # Vercel publishes main aut
   `app.src.js`) are still used by 'View on your wall' (through `window.__frame3`), by the plain pages (`/works`, `/art/…`,
   where each is drawn as a ring) and by the dashboard's frame chooser. The phones' AR models carry the earlier plain gilt frame.
 - The world (December 2026, Pam's brief: "like pamsaviary.com", surreal, a trippy twisting hallway, a faintly mirrored floor,
-  keep King George and every shop feature):
+  keep King George and every shop feature; King George was later removed, December 2026):
   - Paintings are shown in their true colours: no room light, glow or tint is ever applied to a painting.
   - The Twisting Hall turns only between paintings, and the Hall of Doors winds only between them: wherever a painting hangs,
     the hall is level and straight along its whole panel and name plaque (`planWorld()` in 30-plan.js), because paintings,
@@ -104,7 +97,7 @@ git add -A && git commit -m "…" && git push        # Vercel publishes main aut
     than 4 m across; a hall crowded with large paintings winds more gently. `node dev/test/path.js` checks all of this.
   - Visitors who ask their device for less motion get a hall that doesn't twist or wind, walks that arrive at once, and no
     drifting or flickering. Keep that true for anything new that moves.
-  - Everything can be reached without walking: Walk for me, the Map, previous/next, and King George's tour. Keep it so.
+  - Everything can be reached without walking: Walk for me, the Map, and previous/next. Keep it so.
   - The walk is the collections only: the Courtyard, then one room per collection (the first in the Twisting Hall, then the
     Cloud Room, the Hall of Doors, the Starlit Arches, the Stair Room, the Ripple Room, and round again), then the Balcony.
     Paintings in no collection hang in a last room, "New from the studio", so nothing is left out. There is no "This Month's
@@ -113,7 +106,7 @@ git add -A && git commit -m "…" && git push        # Vercel publishes main aut
   - Walking: W and S (or the up and down arrows) walk forward and back, A and D (or the left and right arrows) turn (Pam's
     choice: no sidestep), Shift to hurry, a click or tap on the floor, and on phones and tablets only an
     on-screen joystick (shown when the main pointer is a finger, `pointer:coarse`; computers never show it: Pam's choice).
-    The mouse wheel does not walk (Pam's choice). E opens the painting you are at, Z its close-up, T calls King George.
+    The mouse wheel does not walk (Pam's choice). E opens the painting you are at, Z its close-up. (T no longer does anything.)
   - The showcase: walking past a painting turns the camera briskly to it and holds, every time you pass it (Pam's choice:
     it is ready again once you are a few steps away); a fresh press of a walking key (or the joystick, a drag, Escape) lets go and the view turns back the way you were
     heading. It never takes over for visitors who ask for less motion, and it never draws anything over a painting (the bars
@@ -122,26 +115,19 @@ git add -A && git commit -m "…" && git push        # Vercel publishes main aut
     small "Enquiries" button brings it back, and it returns by itself the next time the visitor walks out there.
   - The controls that float over the world wear its dark glass (night purple, white edge, a soft pink-violet glow): the top
     pills, the Map, the room bubble at the foot of the screen, the phone's card naming each room, the Enquiries card, and
-    the price bubble under each painting (its "Enquire to buy" is the one bright button). Still in the earlier cream
-    "paper" look: King George's bubble and tab, and the pop-up forms (painting details, the Enquire to buy form, Contact,
-    Account). Pam is restyling piece by piece; ask before changing those.
+    the price bubble under each painting (its "Enquire to buy" is the one bright button), and the short guide. Still in the
+    earlier cream "paper" look: the pop-up forms (painting details, the Enquire to buy form, Contact, Account). Pam is
+    restyling piece by piece; ask before changing those.
+  - The entrance (the Courtyard's great door, and the same door seen from the Balcony) is in royal purple and gold, with gold
+    edge lights: no rainbow (December 2026).
   - The little hidden eyes are only a game: no prize, discount or sign-up may ever be attached to them.
   - A new room kind needs: an entry in `KINDS` and `ROOMS` (30-plan.js), a builder in `BUILDERS` (40-build.js), its air in
     `AIR` (60-walk.js) and a panel colour in `SLABS` (50-render.js).
-- King George is always on screen once the visit has begun (Pam's choice): the pigeon stands in his corner and never flies
-  off, and the old "King George" tab that stood in for him is no longer shown. Click or tap him (or press T) to talk.
-- King George's voice is the visitor's own browser reading his words aloud (no recordings); the speaker button in his bubble
-  turns it off, and the choice is kept on their device. His welcome to the realm (first visit, after Begin) teaches the
-  controls; its words are Pam's to edit in Dashboard → Site text ("King George — the welcome to the realm").
-- Calling King George (his button, his tab, or T) offers two things only (Pam's choice, December 2026): a box to type a
-  question in, and a tour ("Take me on a tour" / "No, thank you"). No list of ready-made questions. Until the AI is switched
-  on, a typed question gets the prepared answer that fits it (`prepared()` in 70-ui.js: buying, prints, commissions, the
-  collectors' circle, contact, the way round, the controls, the painting you are at), and anything else is passed to Pam; the
-  question never leaves the visitor's browser. Those prepared answers are Pam's to edit in Dashboard → Site text.
-- King George's questions (the server's `ask`, only when `ANTHROPIC_API_KEY` is set): the AI is given the published catalogue
-  and Pam's confirmed buying details and nothing else (`georgeFacts`, `georgeSystem` in app.src.js). Keep its rules: only state
-  what is in those facts, never invent, no discounts, promises, reservations or investment talk, say it is an AI if asked. Its
-  suggestions come back as buttons the visitor must press; it never acts by itself. Nothing a visitor asks is stored (only a
-  daily count, which caps the cost). The small print under the question box ("written by an AI and can be wrong") stays.
-- `vercel.json` allows the microphone for the site itself (`microphone=(self)`) so visitors can speak a question; the browser
-  still asks each visitor first. Keep the camera and microphone limited to `self`.
+- King George (the pigeon guide: his welcome, spoken voice, tour and question box, and the server's AI answers) was removed in
+  December 2026 at Tom's request, although Pam's original brief had asked to keep him; check with Pam before bringing him
+  back. His code is in the git history up to commit `231ae88` on `surreal-world`. In his place, a first-time visitor gets a
+  short guide after Begin (`helpShow()` in 70-ui.js, the `#helpD` card): how to walk and how to open a painting, shown once
+  per device (`pgHelp`), never for a shared link to a painting, and it tidies away the keys he used to store on visitors'
+  devices. The Privacy page no longer mentions him.
+- `vercel.json` allows the camera for the site itself (`camera=(self)`, for View on your wall) and turns the microphone off
+  (`microphone=()`): nothing uses it since King George's spoken questions went. Keep it so.

@@ -26,7 +26,7 @@ STEPS=[
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     for label,kw in [('desktop',dict(viewport={'width':1280,'height':800})),('phone',dict(viewport={'width':390,'height':844},is_mobile=True,has_touch=True))]:
-        ctx=b.new_context(**kw);ctx.add_init_script("try{localStorage.setItem('georgeIntro','done');localStorage.setItem('georgeAway','1');localStorage.setItem('pgFilm','1')}catch(e){}")
+        ctx=b.new_context(**kw);ctx.add_init_script("try{localStorage.setItem('pgHelp','1');localStorage.setItem('pgFilm','1')}catch(e){}")
         pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append('ERR '+str(e)[:160]));pg.on('console',lambda m:errs.append('console '+m.text[:160]) if m.type=='error' and 'fonts.g' not in m.text and 'ERR_TUNNEL' not in m.text and 'ERR_CONNECTION' not in m.text else None)
         pg.goto('http://localhost:8794/lab/dbg.html?q=low',wait_until='commit');t=ready(pg);pg.evaluate("window.__freeze=true")
         print(label,'opened in %.0fs'%t)

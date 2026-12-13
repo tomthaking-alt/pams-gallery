@@ -52,12 +52,17 @@ feature stay. The branch replaces the Greek hall with a walk-around world:
   right, left, right between them (a little more gently in rooms of many large paintings). The Twisting Hall had the same
   weakness for paintings wider than about half a metre (not visible yet, as no sizes are set): its level stretches now
   grow with the painting. A new quick check, `dev/test/path.js`, covers both halls.
-- **Checked**: the browser checks (`dev/test/ui/world.py`), King George's questions (`dev/test/george.js`) and the server
+- **Sixth round (13 December, Tom's request)**: *the entrance in royal purple and gold*: the great door's rings (and the
+  same door seen from the Balcony), the terrace's edge lights and the columns' rings; no rainbow. *King George removed
+  completely*: the pigeon, his welcome, voice, tour and question box, the server's AI answers, his boxes under Site text, his
+  bird in the opening film, and his part of the Privacy page; the site no longer asks for the microphone. Instead, a
+  first-time visitor gets a short guide after Begin (how to walk, how to open a painting), in the world's dark glass. Pam's
+  original brief asked to keep him, so check she is happy; he can be brought back from the git history (commit `231ae88`).
+- **Checked**: the browser checks (`dev/test/ui/world.py`), the halls' shape (`dev/test/path.js`) and the server
   tests pass on the local copy.
 - **Not done yet / to decide with Pam**: her look at the preview on her own phone and computer (walking speed, the feel of
-  the joystick and the showcase, and how King George sounds, can only be judged on a real device); real-device speed on an
-  older phone; whether to keep the hidden eyes; the realm's name and the wording of King George's lines (Dashboard → Site
-  text); whether to switch his questions on; the phones' AR models and the share picture still show the earlier look.
+  the joystick, the showcase and the short guide, can only be judged on a real device); real-device speed on an
+  older phone; whether to keep the hidden eyes; whether she is happy without King George; the phones' AR models and the share picture still show the earlier look.
 - **To put it live**: merge `surreal-world` into `main` (Vercel publishes `main`). To go back: revert that merge.
 
 ## What the site does today (live at itsamepameo.com: the earlier gallery, until the world above is approved)
@@ -97,8 +102,7 @@ feature stay. The branch replaces the Greek hall with a walk-around world:
 2. Check the buying details Claude filled in as placeholders (Settings → Buying & delivery). Most important:
    the certificate of authenticity. There is a printable certificate template in her Claude artifacts.
 3. Switch on email in Vercel (`RESEND_API_KEY` + `MAIL_FROM`), and Stripe (`STRIPE_SECRET_KEY`) for card payments.
-   To let visitors ask King George questions: make an Anthropic account at platform.claude.com, add a little credit, create
-   an API key, and add it in Vercel as `ANTHROPIC_API_KEY` (then redeploy). It is pay-as-you-go: a fraction of a penny a question.
+   (`ANTHROPIC_API_KEY` is no longer needed: it was for King George's questions, and he has been removed.)
 4. Read the Privacy page once (it was written as a draft).
 5. Optional: add a site credit (Site text → About this site), and real testimonials and press when she has them.
 

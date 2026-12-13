@@ -5,7 +5,7 @@ SH=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','out','shot
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream'])
     for label,kw in [('phone',dict(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=2)),('desktop',dict(viewport={'width':1280,'height':800}))]:
-        ctx=b.new_context(permissions=['camera'],**kw);ctx.add_init_script("try{localStorage.setItem('georgeIntro','done');localStorage.setItem('georgeAway','1');localStorage.setItem('pgFilm','1')}catch(e){}")
+        ctx=b.new_context(permissions=['camera'],**kw);ctx.add_init_script("try{localStorage.setItem('pgHelp','1');localStorage.setItem('pgFilm','1')}catch(e){}")
         pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:200]));pg.on('console',lambda m:errs.append('console '+m.text[:150]) if m.type=='error' and 'fonts' not in m.text and 'TUNNEL' not in m.text else None)
         pg.goto('http://localhost:8794/lab/dbg.html?q=low',wait_until='commit')
         t0=time.time()

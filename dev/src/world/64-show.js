@@ -46,7 +46,7 @@ function showTick(dt){var c;
    if(fresh){userTook();showEnd()}   // (in that order: userTook() also cancels a turn-back, and showEnd() starts one)
    else if(show.auto&&NOWS-show.t0>3.2){var held=joy.on&&show.joyHeld;for(c in WALKKEYS)if(keys[c]&&show.held[c])held=true;if(held)showEnd()}}}   // still holding 'forward' from before: the walk carries on
  else if(hh){if(hh!==showMute)showStart(hh,false)}
- else if(started&&!glide&&!quiet&&!reduce&&!auto&&!turnBack&&Math.hypot(vel.f,vel.s)>.9&&!(window.__G&&window.__G.touring())){   // walking past one not yet looked at
+ else if(started&&!glide&&!quiet&&!reduce&&!auto&&!turnBack&&Math.hypot(vel.f,vel.s)>.9){   // walking past one not yet looked at
   var S=SECS[curSec],L=S?S.hangs:[];for(var i=0;i<L.length;i++){var h=L[i];if(!h.soon&&!h.seen&&h.stop!=null&&Math.abs(me.z-h.z)<1.25){showStart(h,true);break}}}
  /* a painting that has been shown is ready to be shown again once you are a few steps past it */
  var S2=SECS[curSec];if(S2&&!show)for(var j=0;j<S2.hangs.length;j++){var q=S2.hangs[j];if(q.seen&&Math.abs(me.z-q.z)>3)q.seen=false}
