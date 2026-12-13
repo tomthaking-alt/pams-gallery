@@ -1,4 +1,4 @@
-# Pam's Gallery: where things stand (2 December 2026)
+# Pam's Gallery: where things stand (13 December 2026)
 
 ## The surreal world (branch `surreal-world`: a preview, not yet live)
 
@@ -47,6 +47,11 @@ feature stay. The branch replaces the Greek hall with a walk-around world:
 - **Fourth round (2 December)**: the price bubble under each painting in the dark look; A and D turn (no sidestep); King
   George always stands in his corner (no "King George" tab in his place); the showcase happens every time you walk past a
   painting, and is quicker (the camera turns in under a second).
+- **Fifth round (13 December)**: in the winding Hall of Doors the curved wall cut through the end of some paintings' cream
+  panels and name plaques. Now the winding pauses along each painting, so the wall there is straight; the hall still winds
+  right, left, right between them (a little more gently in rooms of many large paintings). The Twisting Hall had the same
+  weakness for paintings wider than about half a metre (not visible yet, as no sizes are set): its level stretches now
+  grow with the painting. A new quick check, `dev/test/path.js`, covers both halls.
 - **Checked**: the browser checks (`dev/test/ui/world.py`), King George's questions (`dev/test/george.js`) and the server
   tests pass on the local copy.
 - **Not done yet / to decide with Pam**: her look at the preview on her own phone and computer (walking speed, the feel of

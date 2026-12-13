@@ -44,6 +44,7 @@ node dev/test/devserver.js &                       # local site on http://localh
 node dev/test/api3.js && node dev/test/demo.js     # once per fresh database: test accounts + demo catalogue
 node dev/test/sec5.js; node dev/test/p3api.js; node dev/test/p4api.js; node dev/test/p3mail.js; node dev/test/antest.js
 node dev/test/george.js                            # King George's questions, against a pretend AI (no key, no cost)
+node dev/test/path.js                              # the winding and twisting halls stay straight where paintings hang (no browser, seconds)
 python3 dev/test/ui/world.py                       # the world itself, on a computer-sized and a phone-sized screen (a few minutes)
 git add -A && git commit -m "…" && git push        # Vercel publishes main automatically
 ```
@@ -97,7 +98,10 @@ git add -A && git commit -m "…" && git push        # Vercel publishes main aut
 - The world (December 2026, Pam's brief: "like pamsaviary.com", surreal, a trippy twisting hallway, a faintly mirrored floor,
   keep King George and every shop feature):
   - Paintings are shown in their true colours: no room light, glow or tint is ever applied to a painting.
-  - The Twisting Hall turns only between paintings; where a painting hangs the hall is level and still.
+  - The Twisting Hall turns only between paintings, and the Hall of Doors winds only between them: wherever a painting hangs,
+    the hall is level and straight along its whole panel and name plaque (`planWorld()` in 30-plan.js), because paintings,
+    panels and plaques are rigid and a curved or twisted wall would cut into them. The Hall of Doors never bends tighter
+    than 4 m across; a hall crowded with large paintings winds more gently. `node dev/test/path.js` checks all of this.
   - Visitors who ask their device for less motion get a hall that doesn't twist or wind, walks that arrive at once, and no
     drifting or flickering. Keep that true for anything new that moves.
   - Everything can be reached without walking: Walk for me, the Map, previous/next, and King George's tour. Keep it so.

@@ -33,14 +33,22 @@ function planWorld(){var z=0,i;SECS.length=0;HANGS.length=0;
  if(!groups.length)groups.push({id:'twist',title:'',desc:'',works:[]});   // a gallery with nothing in it yet still has its hall
  groups.forEach(function(g,gi){hall(ROOMS[gi%ROOMS.length],g)});
  add({id:'balcony',kind:'balcony',name:'The Balcony',W:9,H:0,len:20,open:true});
- /* the path's shape: the Twisting Hall turns one full turn about its own middle; the Hall of Doors winds from side to side */
+ /* the path's shape: the Twisting Hall turns one full turn about its own middle; the Hall of Doors winds from side to side.
+    Paintings (and their panels and plaques) are rigid and flat, so wherever one hangs the hall must be level and straight:
+    the Twisting Hall turns only between paintings, and the Hall of Doors' winding pauses along each one. */
  HEADS.length=0;TWISTS.length=0;
  SECS.forEach(function(S){var s0=-S.z0,s1=-S.z1;
   if(S.kind==='twist'){   // one whole turn, made between the paintings: the hall is level and still wherever a painting hangs
-   var fl=S.hangs.map(function(h){return[-h.z-1.35,-h.z+1.35]}).sort(function(p,q){return p[0]-q[0]}),kn=[[s0+6,0]],nr=fl.length+1;   // (the first six metres stay level: the hall's name hangs there)
+   var fl=[];S.hangs.map(function(h){var r=Math.max(1.35,h.ow/2+.89);return[-h.z-r,-h.z+r]}).sort(function(p,q){return p[0]-q[0]}).forEach(function(f){var l=fl[fl.length-1];if(l&&f[0]<=l[1]+2)l[1]=Math.max(l[1],f[1]);else fl.push(f)});   // level along the whole panel and plaque of each painting (two close together share one level stretch)
+   var kn=[[s0+6,0]],nr=fl.length+1;   // (the first six metres stay level: the hall's name hangs there)
    fl.forEach(function(f,j){var a=Math.PI*2*(j+1)/nr;kn.push([f[0],a],[f[1],a])});kn.push([s1-2,Math.PI*2]);
    TWISTS.push({s0:s0+6,s1:s1-2,f:function(u){var s=s0+6+u*(s1-s0-8);for(var j=0;j<kn.length-1;j++)if(s<=kn[j+1][0])return kn[j][1]+(kn[j+1][1]-kn[j][1])*sm(kn[j][0],kn[j+1][0],s);return Math.PI*2}})}
-  if(S.kind==='doors')HEADS.push({s0:s0+2,s1:s1-2,f:function(u){return .62*Math.sin(u*Math.PI*3)*Math.sin(u*Math.PI)}})});          // right, left, right, and straight again at both ends
+  if(S.kind==='doors'){   // right, left, right, and straight again at both ends. The winding pauses along each painting (its panel and name plaque too), so the wall there is straight and the curve never cuts into them
+   var a=s0+2,b=s1-2,run=[];S.hangs.map(function(h){var r=h.ow/2+.89;return[Math.max(a,-h.z-r),Math.min(b,-h.z+r)]}).sort(function(p,q){return p[0]-q[0]}).forEach(function(f){var l=run[run.length-1];if(l&&f[0]<=l[1]+1)l[1]=Math.max(l[1],f[1]);else run.push(f)});   // the straight stretches (two close together share one): the panel reaches .28 m past one side of the painting and .84 m past the other (the plaque's side)
+   var moved=function(s){var m=s-a;run.forEach(function(f){if(s>f[0])m-=Math.min(s,f[1])-f[0]});return m},Lm=moved(b);   // how much of the winding has been walked by s: it stands still along each straight stretch
+   var wind=function(s){var u=Lm>.5?moved(s)/Lm:0;return .62*Math.sin(u*Math.PI*3)*Math.sin(u*Math.PI)},bend=0,t;
+   for(t=a;t<b;t+=.05)bend=Math.max(bend,Math.abs(wind(t+.05)-wind(t))/.05);var k=bend>.25?.25/bend:1;   // no bend tighter than 4 m across (the hall is 4.6 m wide): a hall crowded with large paintings winds more gently
+   HEADS.push({s0:a,s1:b,f:function(u){return k*wind(a+u*(b-a))}})}});
  buildPath(-z+TH)}
 /* where to stand to look at a painting, for this screen's shape: close enough that the painting fills most of the height
    of a wide screen (its little plaque still in view beside it), or most of the width of a phone held upright */
