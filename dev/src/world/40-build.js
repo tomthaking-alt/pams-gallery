@@ -67,7 +67,7 @@ function sign(S,z,y,kick,title,desc,o){o=o||{};RIGID.push({kind:'sign',sec:S.i,x
 var CM=null;
 function commonMats(){if(CM)return CM;
  CM={marble:M({col:'#efe9f5',pat:'marble',a:'#f4eefa',b:'#b9a9d6',uvs:[1.1,1.1]}),gold:M({col:'#d9b45c',metal:1,glow:.0}),
-  neonC:M({a:'#35f2ff',glow:3.2}),neonM:M({a:'#ff3df0',glow:3.2}),neonY:M({a:'#ffd84a',glow:2.6}),neonW:M({a:'#fff6e6',glow:2.4}),
+  neonC:M({a:'#35f2ff',glow:3.2}),neonM:M({a:'#ff3df0',glow:3.2}),goldL:M({a:'#ffcf6a',glow:2.2}),neonY:M({a:'#ffd84a',glow:2.6}),neonW:M({a:'#fff6e6',glow:2.4}),
   lamp:M({a:'#fff1d6',glow:1.7})};
  return CM}
 /* the wall behind each painting: a plain panel, so nothing busy sits next to the picture. It is part of the rigid frame, so it
@@ -75,25 +75,24 @@ function commonMats(){if(CM)return CM;
 function hangLights(S,L,col,pow){S.hangs.forEach(function(h){var x=h.side*(S.W-1.25),y=Math.min(S.H-.25,CY+1.9);L.add([x,y,h.z],v3.sc(col||[1,.9,.74],pow||1.5),2.3,[h.side*.55,-.83,0,.25,.8])})}
 function titleSign(S,o){o=o||{};var kick=S.name+(S.coll!=null?' · Collection '+roman(S.coll):''),t=S.title||S.name;sign(S,S.z0-(o.dz||9),o.y||Math.min(S.H-1.2,2.7),S.title?kick:'Pam’s Gallery',t,S.desc,{w:Math.min(o.w||4.4,S.W*2-1),col:o.col,glow:o.glow,ink:o.ink})}
 
-/* ---------- the Courtyard: a checkered terrace on a mirror lake, floating columns, and the rainbow door ---------- */
-function facade(S,z,nz,o){   // a tall wall right across the world with a great arched door: ring inside ring of colour, like the mouth of a rainbow
- var dw=o.dw,dh=o.dh,Wd=170,Hh=7.2,wall=M({pat:'stripeU',a:'#2b2060',b:'#1c1444',uvs:[2.2,1]}),i;box(commonMats().gold,B0,[0,Hh+.1,z],[2*Wd,.2,.5]);tube(commonMats().neonM,[-Wd,Hh+.26,z],[Wd,Hh+.26,z],.04);
+/* ---------- the Courtyard: a checkered terrace on a mirror lake, floating columns, and the great door in royal purple and gold ---------- */
+function facade(S,z,nz,o){   // a tall wall right across the world with a great arched door: rings of royal purple and gold, stepping in to the door (December 2026: Pam's entrance in regal colours, no rainbow)
+ var dw=o.dw,dh=o.dh,Wd=170,Hh=7.2,wall=M({pat:'stripeU',a:'#35185e',b:'#22103f',uvs:[2.2,1]}),i;box(commonMats().gold,B0,[0,Hh+.1,z],[2*Wd,.2,.5]);tube(commonMats().goldL,[-Wd,Hh+.26,z],[Wd,Hh+.26,z],.04);
  wallZ(wall,z,-Wd,-dw,0,Hh,nz);wallZ(wall,z,dw,Wd,0,Hh,nz);wallZ(wall,z,-dw,dw,dh,Hh,nz);
- var cols=['#ff3d6e','#ff8a3d','#ffd84a','#4be38a','#35d7ff','#7a6bff','#d05cff'],r0=dw,hs=dh-dw;
- cols.forEach(function(c,k){var t=.42,m=k%2?M({col:c}):M({a:c,glow:1.15}),r=r0+k*t;   // every other ring shines
-  arch(m,0,z+nz*(.5-k*.07)/2,2*r,hs+r,t,.5-k*.07,{seg:22})})}
+ var rings=[M({a:'#ffd98a',glow:.9}),M({col:'#3b1670'}),commonMats().gold,M({col:'#4a1d8c'}),commonMats().gold,M({col:'#2c0f58'}),commonMats().goldL],r0=dw,hs=dh-dw;   // from the door outwards: a lit gold lining, purple, gold, purple, gold, deep purple, a glowing gold edge
+ rings.forEach(function(m,k){var t=.42,r=r0+k*t;arch(m,0,z+nz*(.5-k*.07)/2,2*r,hs+r,t,.5-k*.07,{seg:22})})}
 function buildCourt(S){var C=commonMats(),L=Lset([[.5,.46,.78],[.2,.16,.36]]),z0=S.z0,z1=S.z1,W=S.W;
  var floor=M({pat:'checker',a:'#0b0a14',b:'#e9e4f2',uvs:[1.5,1.5],floor:{aA:.5,aB:.9,sheen:.35}}),lake=M({a:'#070a1c',pat:'flat',floor:{aA:.34,aB:.34,sheen:.5,water:1},big:1});
  slabY(floor,0,-W,W,z1,z0+3,1);
  slabY(lake,0,-420,-W,z1,z0+420,1);slabY(lake,0,W,420,z1,z0+420,1);slabY(lake,0,-W,W,z0+3,z0+420,1);
- // an edge of light round the terrace
- tube(C.neonM,[-W,.03,z0+3],[-W,.03,z1],.03);tube(C.neonM,[W,.03,z0+3],[W,.03,z1],.03);tube(C.neonC,[-W,.03,z0+3],[W,.03,z0+3],.03);
+ // an edge of gold light round the terrace
+ tube(C.goldL,[-W,.03,z0+3],[-W,.03,z1],.03);tube(C.goldL,[W,.03,z0+3],[W,.03,z1],.03);tube(C.goldL,[-W,.03,z0+3],[W,.03,z0+3],.03);
  facade(S,z1,1,{dw:S.dOut[0],dh:S.dOut[1]});
  // two rows of columns that have come loose from the ground
  var cm=M({col:'#f1ecf8',pat:'marble',a:'#f6f1fb',b:'#a99bcf',uvs:[.9,.9]});
- [[-5.6,-5.5,.0,0],[5.6,-5.5,.28,.9],[-5.6,-11,.42,1.6],[5.6,-11,.0,0],[-5.6,-16.5,.16,-.8],[5.6,-16.5,.55,2.2]].forEach(function(q,i){column(cm,q[0],z0+q[1],5.2,.36,{y0:q[2],turn:q[3],ring:q[2]?C.neonC:null,cap:cm});
+ [[-5.6,-5.5,.0,0],[5.6,-5.5,.28,.9],[-5.6,-11,.42,1.6],[5.6,-11,.0,0],[-5.6,-16.5,.16,-.8],[5.6,-16.5,.55,2.2]].forEach(function(q,i){column(cm,q[0],z0+q[1],5.2,.36,{y0:q[2],turn:q[3],ring:q[2]?C.goldL:null,cap:cm});
   L.add([q[0]*.7,3.2,z0+q[1]],[.5,.42,.9],5)});
- L.add([0,4.5,z1+2],[1.5,.9,1.3],9).add([0,2.2,z0-4],[.5,.5,.85],8);
+ L.add([0,4.5,z1+2],[1.5,1.15,.75],9).add([0,2.2,z0-4],[.5,.5,.85],8);
  // pedestals for Pam's two figures, either side of the door
  [-3.3,3.3].forEach(function(px,i){lathe(cm,B([px,0,z1+3.2]),[0,0,0],[[.36,0],[.36,.06],[.3,.1],[.25,.16],[.25,.86],[.3,.92],[.36,.96],[.36,1],[0,1]],40);SOLIDS.push({x:px,z:z1+3.2,r:.55});
   RIGID.push({kind:'statue',sec:S.i,name:i?'statue-blue-v2':'statue-yellow-v2',x:px,y:1,z:z1+3.2,ry:i?-.5:.45,tall:i?1.15:.64})});

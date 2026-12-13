@@ -6,7 +6,7 @@ Pam asked for the gallery to look and navigate like pamsaviary.com, in a surreal
 "Art exhibition": above all a trippy twisting hallway and a glossy, faintly mirrored floor. King George and every shop
 feature stay. The branch replaces the Greek hall with a walk-around world:
 
-- **The walk**: the Courtyard (a rainbow door on a mirror lake) → one room per collection (the first in the Twisting Hall,
+- **The walk**: the Courtyard (a great door in royal purple and gold, on a mirror lake) → one room per collection (the first in the Twisting Hall,
   then the Cloud Room, the Hall of Doors, the Starlit Arches, the Stair Room, the Ripple Room, then round again; paintings in
   no collection hang in a last room, "New from the studio") → the Balcony (enquiries, under the moon). Rooms are made from the catalogue, so new works and collections appear by themselves.
 - **Getting about**: Begin; W A S D or arrow keys (Shift to hurry); an on-screen joystick on phones and tablets only; drag to
